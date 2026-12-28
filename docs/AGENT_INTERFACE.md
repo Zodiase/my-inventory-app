@@ -238,3 +238,87 @@ separation as the existing commands.
 # Structural locks
 
 Inventory items expose a dedicated `locked` system flag. `lock` and `unlock` are audited, version-checked agent mutations requiring `itemId` and `expectedVersion`. A locked item remains editable for metadata and contents, but shared move and delete operations reject it until an explicit unlock; creation is unaffected.
+
+## Optional device details
+
+Items and containers support the same optional fields under `properties`:
+
+| Field          | Value                                                  | Stored limit                    |
+| -------------- | ------------------------------------------------------ | ------------------------------- |
+| `make`         | Manufacturer text                                      | 200 characters                  |
+| `model`        | One free-text model: name, number, or both             | 200 characters                  |
+| `serialNumber` | Text, including leading zeros                          | 500 characters                  |
+| `macAddresses` | `[{"label":"Ethernet","address":"AA:BB:CC:DD:EE:FF"}]` | 32 rows; label 1–100 characters |
+
+MAC addresses accept colon, hyphen, contiguous or dotted 48-bit hex forms,
+case-insensitively, and store uppercase colon notation. Both the interface label
+and address are required for each supplied row. Entries are retained independently;
+removing one does not discard other addresses. Invalid/non-string identifiers fail
+with `invalid_input` before reserving a write. Scalars are trimmed; absent or blank
+values are omitted. There are no stored null or empty-array device placeholders.
+
+Create example (ordinary requestId/source/preconditions still apply):
+
+```json
+{
+    "op": "create",
+    "requestId": "synthetic-device-create",
+    "source": { "system": "synthetic-example", "reference": "device-observation" },
+    "item": {
+        "name": "Router",
+        "isContainer": true,
+        "properties": {
+            "make": "Harbor",
+            "model": "Harbor ZX-04",
+            "serialNumber": "00001234",
+            "macAddresses": [
+                { "label": "Ethernet", "address": "aa-bb-cc-dd-ee-ff" },
+                { "label": "Wi-Fi", "address": "1122.3344.5566" }
+            ]
+        }
+    }
+}
+```
+
+Agent `changes.properties` is a field-level patch: omitted keys preserve stored
+values exactly. Explicit `null` clears one of the three device scalars; `[]` or
+`null` clears the MAC list. A supplied MAC list replaces that list, so preserve
+other rows when editing or removing one interface. Other supplied property keys
+replace only their own value (shallow patch); omission no longer clears unrelated
+metadata. `{}` preserves all properties. The UI's existing full-form replacement
+method remains separate from the agent patch boundary. Identity bindings, tags,
+physical parent, audit history, request replay and optimistic preconditions are
+unchanged.
+
+```json
+{
+    "op": "update",
+    "requestId": "synthetic-device-correct",
+    "source": { "system": "synthetic-example", "reference": "device-correction" },
+    "itemId": "<item app ID>",
+    "expectedVersion": "<get result.version>",
+    "changes": { "properties": { "model": "ZX-05", "serialNumber": null } }
+}
+```
+
+`get`/mutation readbacks return populated properties; older records with no device
+fields remain valid without backfill. Display names remain independent of these
+identifiers.
+
+Global UI text search and agent `search` first require successful ranked service
+retrieval, then union escaped literal Mongo substring matches on manufacturer,
+model and serial number with canonical MAC matches. Results are deduplicated by
+item ID, retain current containment paths and preserve ranked order before any
+additional ID-ordered literal hits. Literal-only evidence uses `matchedFields:
+["deviceDetails"]` and score 1; this is a literal-match marker, not an engine
+relevance estimate. Thus `Harbor` or `ZX-04` finds `Harbor ZX-04`, and
+`aabb.ccdd.eeff`, `AA-BB-CC-DD-EE-FF` or `aabbccddeeff` finds the same interface.
+Each MAC independently locates its owning item. `lookup.name` remains name-only.
+
+A failed search service still returns `search_unavailable`, never a partial Mongo
+answer. After editing/clearing fields through the agent, use the returned
+`journalId` on search and wait for success; `search_not_caught_up` remains a 503
+until indexing reaches that completed write. After that barrier, removed terms
+no longer match the edited item unless retained in another searchable field.
+UI writes remain eventually indexed; they do not acquire an agent-journal barrier.
+No household records are automatically changed or backfilled by this feature.

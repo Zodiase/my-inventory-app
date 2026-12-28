@@ -15,6 +15,8 @@ import type { TracedInventorySearch } from '/imports/model/TracedInventorySearch
 import { InventorySearchUnavailableError, searchInventoryIndex } from '/imports/search/InventorySearchProvider';
 import { syncInventorySearchDelete, syncInventorySearchUpsert } from '/imports/search/InventorySearchSync';
 import detectCircularReference, { getAncestorChain } from '/imports/utility/circularReference';
+import { normalizeDeviceProperties, patchDeviceProperties, type PropertiesPatch } from '/imports/utility/deviceDetails';
+import { deviceSearchSelector } from '/imports/utility/deviceSearch';
 import createLogger from '/imports/utility/Logger';
 import asMeteorMethods from '/imports/utility/MeteorMethods';
 import { NamedCollection } from '/imports/utility/NamedCollection';
@@ -181,6 +183,7 @@ export const createInventoryItem = async (
         }
     }
 
+    const normalizedProperties = normalizeDeviceProperties(properties);
     const now = new Date();
     const newItem: NoId<InventoryItem> = {
         name: name.trim(),
@@ -188,7 +191,7 @@ export const createInventoryItem = async (
         containerId: typeof containerId !== 'undefined' && containerId !== '' ? containerId : undefined,
         isContainer,
         tagIds: [...tagIds], // Create a copy to avoid mutations
-        properties,
+        ...(normalizedProperties === undefined ? {} : { properties: normalizedProperties }),
         createdAt: now,
         modifiedAt: now,
     };
@@ -215,10 +218,27 @@ export const createInventoryItem = async (
  * For optimistic locking (to prevent race conditions), use safelyUpdateInventoryItem instead.
  * containerId changes should use moveItem instead for proper validation.
  */
+type ItemUpdate = Partial<Pick<InventoryItem, 'name' | 'description' | 'isContainer' | 'tagIds' | 'properties'>>;
+type ItemPatch = Omit<ItemUpdate, 'properties'> & { properties?: PropertiesPatch };
+
 export const updateInventoryItem = async (
     itemId: string,
-    updates: Partial<Pick<InventoryItem, 'name' | 'description' | 'isContainer' | 'tagIds' | 'properties'>>,
+    updates: ItemUpdate,
     expected?: InventoryItem
+): Promise<number> => await updateInventoryItemCore(itemId, updates, expected, false);
+
+/** Agent patches preserve omitted property keys; UI full-replacement semantics stay unchanged. */
+export const patchInventoryItem = async (
+    itemId: string,
+    updates: ItemPatch,
+    expected: InventoryItem
+): Promise<number> => await updateInventoryItemCore(itemId, updates, expected, true);
+
+const updateInventoryItemCore = async (
+    itemId: string,
+    updates: ItemPatch,
+    expected: InventoryItem | undefined,
+    patchProperties: boolean
 ): Promise<number> => {
     const item = await InventoryItemsCollection.findOneAsync({ _id: itemId });
 
@@ -241,10 +261,17 @@ export const updateInventoryItem = async (
     }
 
     // Prepare the update object
-    const updateFields: Partial<InventoryItem> = {
-        ...updates,
-        modifiedAt: new Date(),
-    };
+    const { properties, ...fields } = updates;
+    const updateFields: Partial<InventoryItem> = { ...fields, modifiedAt: new Date() };
+
+    const replacesProperties = Object.hasOwn(updates, 'properties');
+    if (replacesProperties) {
+        updateFields.properties =
+            patchProperties && properties !== undefined
+                ? patchDeviceProperties(item.properties, properties)
+                : normalizeDeviceProperties(properties);
+        if (updateFields.properties === undefined) delete updateFields.properties;
+    }
 
     // Trim string fields
     if (typeof updateFields.name !== 'undefined') {
@@ -258,6 +285,7 @@ export const updateInventoryItem = async (
         expected === undefined ? { _id: itemId } : snapshotSelector(expected),
         {
             $set: updateFields,
+            ...(replacesProperties && updateFields.properties === undefined ? { $unset: { properties: 1 } } : {}),
         }
     );
 
@@ -642,6 +670,20 @@ export const searchInventory = async (fragments: SearchFragment[]): Promise<Inve
             }
             offset += page.hits.length;
             if (offset >= page.estimatedTotalHits) break;
+        }
+        // Only augment a successful ranked retrieval; dependency failures still fail closed.
+        const deviceItems = await InventoryItemsCollection.find(
+            {
+                $and: [structuredSelector, deviceSearchSelector(textQuery) as Mongo.Selector<InventoryItem>],
+            },
+            { sort: { _id: 1 } }
+        ).fetchAsync();
+        const seen = new Set(ordered.map((item) => item._id));
+        for (const item of deviceItems) {
+            if (seen.has(item._id)) continue;
+            seen.add(item._id);
+            ordered.push(item);
+            evidenceById.set(item._id, { score: 1, matchedFields: ['deviceDetails'] });
         }
     }
 

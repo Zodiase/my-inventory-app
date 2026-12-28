@@ -24,6 +24,10 @@ export const ItemProperties = ({ properties }: { properties?: PropertyValues }):
     add('Manufacturer', properties.make);
     add('Model', properties.model);
     add('Serial number', properties.serialNumber);
+    properties.macAddresses?.forEach(({ label, address }, index) => {
+        add(`MAC address ${index + 1} — ${label}`, address);
+    });
+    const deviceEntries = entries.splice(0);
     if (properties.purchaseDate !== undefined)
         add('Purchase date', new Date(properties.purchaseDate).toISOString().slice(0, ISO_DATE_LENGTH));
     add('Purchased from', properties.purchaseFrom);
@@ -65,24 +69,36 @@ export const ItemProperties = ({ properties }: { properties?: PropertyValues }):
         add('Placement position', placement.position);
         add('Placement slot', placement.slotId);
     }
-    if (entries.length === 0) return null;
+    const sections = [
+        { heading: 'Device details', entries: deviceEntries },
+        { heading: 'Properties', entries },
+    ].filter((section) => section.entries.length > 0);
+    if (sections.length === 0) return null;
     return (
-        <Box flex={false} gap="small">
-            <Heading level={3} margin="none">
-                Properties
-            </Heading>
-            <Box as="dl" margin="none" gap="small">
-                {entries.map(([label, value]) => (
-                    <Box key={label} flex={false}>
-                        <Text as="dt" size="small" color="text-weak">
-                            {label}
-                        </Text>
-                        <Text as="dd" margin="none" style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}>
-                            {value}
-                        </Text>
+        <>
+            {sections.map((section) => (
+                <Box key={section.heading} flex={false} gap="small">
+                    <Heading level={3} margin="none">
+                        {section.heading}
+                    </Heading>
+                    <Box as="dl" margin="none" gap="small">
+                        {section.entries.map(([label, value]) => (
+                            <Box key={label} flex={false}>
+                                <Text as="dt" size="small" color="text-weak" style={{ overflowWrap: 'anywhere' }}>
+                                    {label}
+                                </Text>
+                                <Text
+                                    as="dd"
+                                    margin="none"
+                                    style={{ whiteSpace: 'pre-wrap', overflowWrap: 'anywhere' }}
+                                >
+                                    {value}
+                                </Text>
+                            </Box>
+                        ))}
                     </Box>
-                ))}
-            </Box>
-        </Box>
+                </Box>
+            ))}
+        </>
     );
 };

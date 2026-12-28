@@ -53,6 +53,9 @@ export interface PropertyValues {
     /** Product model or version, max 200 chars */
     model?: string;
 
+    /** Labeled 48-bit interface addresses, stored in uppercase colon notation. */
+    macAddresses?: Array<{ label: string; address: string }>;
+
     /** Date of purchase, ISO 8601 format */
     purchaseDate?: Date;
 
