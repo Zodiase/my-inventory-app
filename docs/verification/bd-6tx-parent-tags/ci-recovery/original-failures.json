@@ -1,0 +1,110 @@
+{
+    "head": "b408cc282fd03f856b6a35388e76b246a581930f",
+    "jobs": [
+        {
+            "job": 161572228050,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930416/job/161572228050",
+            "logSha256": "884a740f68f892aec17c8b5cde5889affe5cee6f4ed1d1c45a123015c66a9bee",
+            "logBytes": 39253,
+            "failureExcerpt": [
+                "2026-12-28T07:27:32.0158045Z ##[group]Operating System",
+                "2026-12-28T07:27:32.0158741Z 26.04.1",
+                "2026-12-28T07:27:32.0160102Z Image: ubuntu-26.04",
+                "2026-12-28T07:28:42.8311287Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:28:42.8349922Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64",
+                "2026-12-28T07:28:42.8561464Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572227987,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930416/job/161572227987",
+            "logSha256": "8115dfe1f73a3394da8638451d3c92abc2a5ec075009a2fc7f9078cc19179c08",
+            "logBytes": 41235,
+            "failureExcerpt": [
+                "2026-12-28T07:27:32.2262361Z ##[group]Operating System",
+                "2026-12-28T07:27:32.2263203Z 26.04.1",
+                "2026-12-28T07:27:32.2264597Z Image: ubuntu-26.04",
+                "2026-12-28T07:28:47.6823594Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:28:47.6864702Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64",
+                "2026-12-28T07:28:47.7066800Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572227953,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930416/job/161572227953",
+            "logSha256": "e688b9bc229e7e439b85f8214f0830be3bb3c76269254f07bde9487bc7e22c39",
+            "logBytes": 43329,
+            "failureExcerpt": [
+                "2026-12-28T07:27:33.7828237Z ##[group]Operating System",
+                "2026-12-28T07:27:33.7829557Z 26.04.1",
+                "2026-12-28T07:27:33.7831949Z Image: ubuntu-26.04",
+                "2026-12-28T07:29:11.4937515Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:29:11.4997024Z Error: ERROR: Playwright does not support webkit on ubuntu26.04-x64",
+                "2026-12-28T07:29:11.5223523Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572228311,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930416/job/161572228311",
+            "logSha256": "75a4daa70b1ed299bd7d22a89f45abed6c8f341a70616ba703b65e9472edc053",
+            "logBytes": 41632,
+            "failureExcerpt": [
+                "2026-12-28T07:27:44.5324061Z ##[group]Operating System",
+                "2026-12-28T07:27:44.5324937Z 26.04.1",
+                "2026-12-28T07:27:44.5326903Z Image: ubuntu-26.04",
+                "2026-12-28T07:29:03.3998931Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:29:03.4042923Z Error: ERROR: Playwright does not support webkit on ubuntu26.04-x64",
+                "2026-12-28T07:29:03.4187943Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572228078,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930416/job/161572228078",
+            "logSha256": "db529667563947c2c6299a605f193f15e5207f00fcc3fe1b09bfd240f18067df",
+            "logBytes": 21164,
+            "failureExcerpt": [
+                "2026-12-28T07:27:32.3453349Z ##[group]Operating System",
+                "2026-12-28T07:27:32.3454080Z 26.04.1",
+                "2026-12-28T07:27:32.3455533Z Image: ubuntu-26.04",
+                "2026-12-28T07:28:19.1423519Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:28:19.1461424Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64",
+                "2026-12-28T07:28:19.1664314Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572398948,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930621/job/161572398948",
+            "logSha256": "c6edf24994a64b8677fb8f8b74316619b7b388433afb6ade3dcd6873efcdb26e",
+            "logBytes": 59021,
+            "failureExcerpt": [
+                "2026-12-28T07:28:05.6564881Z ##[group]Operating System",
+                "2026-12-28T07:28:05.6565710Z 26.04.1",
+                "2026-12-28T07:28:05.6567241Z Image: ubuntu-26.04",
+                "2026-12-28T07:29:33.0381414Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:29:33.0446718Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64",
+                "2026-12-28T07:29:33.0578223Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        },
+        {
+            "job": 161572399050,
+            "url": "https://github.com/Zodiase/my-inventory-app/actions/runs/52247930621/job/161572399050",
+            "logSha256": "1d7becdcda8e8041c1bcf64aaffa409bc5ebe9429a1b7a68b92344dda03b1581",
+            "logBytes": 39961,
+            "failureExcerpt": [
+                "2026-12-28T07:27:54.9420308Z ##[group]Operating System",
+                "2026-12-28T07:27:54.9421659Z 26.04.1",
+                "2026-12-28T07:27:54.9423865Z Image: ubuntu-26.04",
+                "2026-12-28T07:29:07.5130438Z Cannot install dependencies for ubuntu26.04-x64 with Playwright 1.56.1!",
+                "2026-12-28T07:29:07.5173302Z Error: ERROR: Playwright does not support chromium on ubuntu26.04-x64",
+                "2026-12-28T07:29:07.5376916Z ##[error]Process completed with exit code 1."
+            ],
+            "testAssertionsExecuted": false
+        }
+    ]
+}
