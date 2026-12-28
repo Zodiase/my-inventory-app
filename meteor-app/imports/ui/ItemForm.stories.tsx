@@ -1,7 +1,14 @@
+/**
+ * Synthetic item-form states for editing, validation and submission behavior.
+ * Visual expectations stay in story metadata and the verification contract,
+ * outside the product render tree; storage and search use app tests.
+ */
 import type { Meta, StoryObj } from '@storybook/react';
-import { useState } from 'react';
+import { Grommet } from 'grommet';
+import React, { useState } from 'react';
 
 import { ItemForm } from '/imports/ui/ItemForm';
+import { DesignSystemGlobalStyle, theme } from '/imports/ui/theme';
 
 /**
  * ItemForm is a touch-optimized form for creating and editing inventory items.
@@ -18,8 +25,35 @@ import { ItemForm } from '/imports/ui/ItemForm';
 const meta: Meta<typeof ItemForm> = {
     title: 'UI/ItemForm',
     component: ItemForm,
+    decorators: [
+        (Story) => (
+            <Grommet theme={theme} style={{ width: 'min(48rem, calc(100vw - 2rem))', maxWidth: '100%' }}>
+                <DesignSystemGlobalStyle />
+                <Story />
+            </Grommet>
+        ),
+    ],
     parameters: {
         layout: 'centered',
+        visualReview: {
+            contract: 'docs/verification/device-details/STORY_EXPECTATIONS.md#legacy-item-form-stories',
+            purpose:
+                'Existing form states include the optional device group without changing their original validation/submission contract.',
+            composition:
+                'Required fields first; blank device fields grouped and independently editable; original errors, counters and action states stay visible and reachable; no horizontal overflow.',
+            viewports: [
+                { width: 390, height: 844 },
+                { width: 390, height: 480 },
+                { width: 768, height: 1024 },
+                { width: 1280, height: 720 },
+                { width: 1600, height: 1000 },
+            ],
+            textScales: [1, 1.25],
+            interactions:
+                'Scroll to optional fields and actions; preserve original save/cancel behavior. Submitting disables new fields too.',
+            exclusions:
+                'No persistence or household data in Storybook. See per-story source descriptions and state expectation table.',
+        },
     },
     tags: ['autodocs'],
     // Default args for all stories

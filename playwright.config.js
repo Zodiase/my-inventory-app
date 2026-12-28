@@ -58,6 +58,8 @@ const appWebServer = {
     stderr: 'pipe',
     cwd: './meteor-app',
     env: {
+        // Public synthetic credential for the disposable loopback test app.
+        INVENTORY_AGENT_TOKEN: 'inventory-playwright-synthetic-agent-token',
         INVENTORY_SEARCH_URL: searchUrl,
         INVENTORY_SEARCH_API_KEY: searchApiKey,
         INVENTORY_SEARCH_INDEX: searchIndex,

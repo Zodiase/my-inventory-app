@@ -13,6 +13,7 @@ import {
     InventoryItemsCollection,
     createInventoryItem,
     updateInventoryItem,
+    patchInventoryItem,
     moveItem,
     deleteInventoryItem,
     lockInventoryItem,
@@ -203,6 +204,90 @@ describe('items', function () {
                 async () => await createInventoryItem({ name: 'Item', containerId: nonContainerId }),
                 /Parent must be a container/
             );
+        });
+    });
+
+    describe('literal device retrieval', function () {
+        it('preserves omitted legacy values exactly while patching or clearing one property', async function () {
+            const id = await createTestItemDirect('Legacy metadata', true, undefined, {
+                properties: {
+                    make: 'Legacy',
+                    model: '  original spacing  ',
+                    serialNumber: '00001234',
+                    fixtureType: 'rack',
+                },
+            });
+            const before = await InventoryItemsCollection.findOneAsync(id);
+            assert(before !== undefined);
+            assert.strictEqual(await patchInventoryItem(id, { properties: { make: 'New maker' } }, before), 1);
+            const patched = await InventoryItemsCollection.findOneAsync(id);
+            assert(patched !== undefined);
+            assert.deepStrictEqual(patched.properties, { ...before.properties, make: 'New maker' });
+            assert.strictEqual(await patchInventoryItem(id, { properties: { model: null } }, patched), 1);
+            const cleared = await InventoryItemsCollection.findOneAsync(id);
+            assert.deepStrictEqual(cleared?.properties, {
+                make: 'New maker',
+                serialNumber: '00001234',
+                fixtureType: 'rack',
+            });
+        });
+
+        it('finds metadata substrings and either MAC without inventing assignments or paths', async function () {
+            const parent = await createTestItemDirect('Device room', true);
+            const id = await createTestItemDirect('Short name', false, parent, {
+                properties: {
+                    make: 'Harbor',
+                    model: 'Harbor ZX-04',
+                    serialNumber: '00001234',
+                    macAddresses: [
+                        { label: 'Ethernet', address: 'AA:BB:CC:DD:EE:FF' },
+                        { label: 'Wi-Fi', address: '11:22:33:44:55:66' },
+                    ],
+                },
+            });
+            const restore = registerInventorySearchProvider({
+                search: async () => ({ hits: [], estimatedTotalHits: 0 }),
+                health: async () => {
+                    /* Synthetic healthy provider; retrieval is stubbed above. */
+                },
+            });
+            try {
+                for (const query of [
+                    'arbor',
+                    'X-04',
+                    '00001234',
+                    'aa-bb-cc-dd-ee-ff',
+                    '112233445566',
+                    'AABB.CCDD.EEFF',
+                ]) {
+                    const results = await searchInventory([{ type: 'text', value: query }]);
+                    assert.deepStrictEqual(
+                        results.map((result) => result.item._id),
+                        [id]
+                    );
+                    assert.deepStrictEqual(
+                        results[0].path.map((item) => item._id),
+                        [parent, id]
+                    );
+                }
+                assert.deepStrictEqual(await searchInventory([{ type: 'text', value: '.*' }]), []);
+            } finally {
+                restore();
+            }
+        });
+        it('does not return partial identifier hits when ranked search is unavailable', async function () {
+            await createTestItemDirect('Unavailable identifier', true, undefined, {
+                properties: { model: 'Harbor ZX-04' },
+            });
+            const restore = registerInventorySearchProvider(undefined);
+            try {
+                await assert.rejects(
+                    async () => await searchInventoryMethod([{ type: 'text', value: 'Harbor' }]),
+                    (error: unknown) => error instanceof Meteor.Error && error.error === 'search-unavailable'
+                );
+            } finally {
+                restore();
+            }
         });
     });
 

@@ -1,13 +1,21 @@
+/**
+ * Stateful create/edit form for inventory items and containers. Optional device
+ * metadata is edited independently while preserving unrelated supplied properties.
+ * Persistence and optimistic preconditions belong to the data-backed owner.
+ */
 import { Box, CheckBox, Form, FormField, Text, TextArea, TextInput } from 'grommet';
 import type { FormExtendedEvent } from 'grommet';
-import React, { useState, useRef, type ReactElement } from 'react';
+import React, { useState, useRef, useLayoutEffect, type ReactElement } from 'react';
 
 import type { InventoryItem } from '/imports/model/InventoryItem';
 import { MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_NAME_LENGTH } from '/imports/model/ItemConstants';
+import type { PropertyValues } from '/imports/model/PropertyValues';
 import type { TagRecord } from '/imports/model/TagRecord';
+import { DeviceDetailsEditor, type DeviceDraft } from '/imports/ui/DeviceDetailsEditor';
 import { LoadingSpinner } from '/imports/ui/LoadingSpinner';
 import { TagSelector } from '/imports/ui/TagSelector';
 import { TouchButton } from '/imports/ui/TouchButton';
+import { DeviceDetailsError, normalizeDeviceProperties } from '/imports/utility/deviceDetails';
 import type RecordInput from '/imports/utility/RecordInput';
 
 /**
@@ -73,6 +81,37 @@ export const ItemForm = ({
     const [selectedTagIds, setSelectedTagIds] = useState<string[]>(initialValues.tagIds ?? []);
     const [validationError, setValidationError] = useState<string>('');
     const [internalSubmitting, setInternalSubmitting] = useState(false);
+    const [device, setDevice] = useState<DeviceDraft>({
+        make: initialValues.properties?.make ?? '',
+        model: initialValues.properties?.model ?? '',
+        serialNumber: initialValues.properties?.serialNumber ?? '',
+        macAddresses: (initialValues.properties?.macAddresses ?? []).map((row, key) => ({ ...row, key })),
+    });
+    const nextMacKey = useRef(device.macAddresses.length);
+    const [deviceErrors, setDeviceErrors] = useState<Record<string, string>>({});
+    const formRef = useRef<HTMLFormElement>(null);
+    const pendingDeviceFocus = useRef<string | null>(null);
+
+    // Wait for the inline error's committed layout. Native focus scrolling can
+    // otherwise position an input before its label/error change the field height.
+    useLayoutEffect(() => {
+        const id = pendingDeviceFocus.current;
+        if (id === null) return;
+        pendingDeviceFocus.current = null;
+        const input = formRef.current?.querySelector<HTMLElement>(`#${id}`);
+        if (input === null || input === undefined) return;
+        let scrollFrame = 0;
+        const focusFrame = requestAnimationFrame(() => {
+            input.focus({ preventScroll: true });
+            scrollFrame = requestAnimationFrame(() => {
+                input.closest('[data-device-field]')?.scrollIntoView({ block: 'center', inline: 'nearest' });
+            });
+        });
+        return () => {
+            cancelAnimationFrame(focusFrame);
+            cancelAnimationFrame(scrollFrame);
+        };
+    }, [deviceErrors]);
 
     /**
      * Double-submission prevention using synchronous ref check.
@@ -132,6 +171,31 @@ export const ItemForm = ({
             return;
         }
 
+        let properties: PropertyValues | undefined = undefined;
+        try {
+            properties = normalizeDeviceProperties({
+                ...initialValues.properties,
+                make: device.make,
+                model: device.model,
+                serialNumber: device.serialNumber,
+                macAddresses: device.macAddresses.map(({ label, address }) => ({ label, address })),
+            });
+            setDeviceErrors({});
+        } catch (error) {
+            if (error instanceof DeviceDetailsError) {
+                setDeviceErrors({ [error.field]: error.message });
+                const match = /^macAddresses\.(\d+)\.(label|address)$/u.exec(error.field);
+                const id =
+                    match === null
+                        ? `device-${error.field}`
+                        : `mac-${match[2]}-${device.macAddresses[Number(match[1])]?.key}`;
+                pendingDeviceFocus.current = id;
+            } else setValidationError('Check the device details.');
+            setInternalSubmitting(false);
+            isSubmittingRef.current = false;
+            return;
+        }
+
         // Build the item data
         const itemData: RecordInput<InventoryItem> = {
             name: name.trim(),
@@ -148,9 +212,10 @@ export const ItemForm = ({
             itemData.containerId = initialValues.containerId;
         }
 
-        if (typeof initialValues.properties !== 'undefined') {
-            itemData.properties = initialValues.properties;
-        }
+        if (properties !== undefined) itemData.properties = properties;
+        // Undefined is omitted by Meteor transport; an explicit empty replacement
+        // tells the UI write method to unset the last cleared property object.
+        else if (initialValues.properties !== undefined) itemData.properties = {};
 
         try {
             await onSubmit(itemData);
@@ -169,12 +234,14 @@ export const ItemForm = ({
 
     return (
         <Form
+            ref={formRef}
+            style={{ width: '100%', maxWidth: '48rem', minWidth: 0, margin: '0 auto' }}
             onSubmit={(event) => {
                 void handleSubmit(event);
             }}
             validate="blur"
         >
-            <Box gap="medium" pad="medium" width="large">
+            <Box gap="medium" pad="medium" width="100%" style={{ minWidth: 0 }}>
                 {/* Show loading spinner overlay during submission */}
                 {isActuallySubmitting && (
                     <Box
@@ -284,6 +351,37 @@ export const ItemForm = ({
                     />
                 </Box>
 
+                <DeviceDetailsEditor
+                    value={device}
+                    errors={deviceErrors}
+                    disabled={isActuallySubmitting}
+                    onChange={(value) => {
+                        setDeviceErrors((previous) => {
+                            const next = { ...previous };
+                            for (const field of ['make', 'model', 'serialNumber'] as const) {
+                                if (device[field] !== value[field]) Reflect.deleteProperty(next, field);
+                            }
+                            for (const key of Object.keys(previous).filter((key) => key.startsWith('macAddresses'))) {
+                                const match = /^macAddresses\.(\d+)\.(label|address)$/u.exec(key);
+                                if (match === null) {
+                                    if (device.macAddresses.length !== value.macAddresses.length)
+                                        Reflect.deleteProperty(next, key);
+                                    continue;
+                                }
+                                const oldRow = device.macAddresses[Number(match[1])];
+                                const newIndex = value.macAddresses.findIndex((row) => row.key === oldRow.key);
+                                const field = match[2] as 'label' | 'address';
+                                Reflect.deleteProperty(next, key);
+                                if (newIndex >= 0 && oldRow[field] === value.macAddresses[newIndex][field])
+                                    next[`macAddresses.${newIndex}.${field}`] = previous[key];
+                            }
+                            return next;
+                        });
+                        setDevice(value);
+                    }}
+                    nextKey={() => nextMacKey.current++}
+                />
+
                 {availableTags !== undefined && (
                     <TagSelector
                         availableTags={availableTags}
@@ -300,7 +398,7 @@ export const ItemForm = ({
                     />
                 )}
 
-                <Box direction="row" gap="medium" justify="end">
+                <Box direction="row" wrap gap="medium" justify="end">
                     {onCancel !== undefined && (
                         <TouchButton
                             type="button"

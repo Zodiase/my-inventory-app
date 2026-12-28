@@ -6,6 +6,7 @@
 import { createHash } from 'node:crypto';
 
 import type { PropertyValues } from '/imports/model/PropertyValues';
+import { normalizeDeviceProperties, type PropertiesPatch } from '/imports/utility/deviceDetails';
 
 export interface Item {
     _id: string;
@@ -77,7 +78,7 @@ export interface Request {
         containerId?: string;
         properties?: PropertyValues;
     };
-    changes?: { name?: string; description?: string; tagIds?: string[]; properties?: PropertyValues };
+    changes?: { name?: string; description?: string; tagIds?: string[]; properties?: PropertiesPatch };
     containerId?: string | null;
     externalIdentity?: Identity;
     name?: string;
@@ -307,6 +308,12 @@ export const parseRequest = (input: unknown): Request => {
     if (r.op === 'search') {
         string(r.query, 'query');
         if (r.journalId !== undefined) string(r.journalId, 'journalId', LIMIT_ID);
+    }
+    try {
+        if (r.op === 'create') normalizeDeviceProperties((r.item as Record<string, unknown>).properties);
+        if (r.op === 'update') normalizeDeviceProperties((r.changes as Record<string, unknown>).properties, true);
+    } catch (error) {
+        fail('invalid_input', error instanceof Error ? error.message : 'Invalid device details');
     }
     return r as unknown as Request;
 };
