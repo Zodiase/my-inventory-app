@@ -42,7 +42,7 @@ export const DeviceDetailsEditor = ({
                 ['serialNumber', 'Serial number', '00001234'],
             ] as Array<[DeviceScalar, string, string]>
         ).map(([field, label, placeholder]) => (
-            <FormField key={field} label={label} htmlFor={`device-${field}`} error={errors[field]}>
+            <FormField data-device-field key={field} label={label} htmlFor={`device-${field}`} error={errors[field]}>
                 <TextInput
                     id={`device-${field}`}
                     name={field}
@@ -59,6 +59,7 @@ export const DeviceDetailsEditor = ({
         {value.macAddresses.map((row, index) => (
             <Box key={row.key} gap="small" pad="small" border style={{ minWidth: 0 }}>
                 <FormField
+                    data-device-field
                     label={`Interface ${index + 1}`}
                     htmlFor={`mac-label-${row.key}`}
                     error={errors[`macAddresses.${index}.label`]}
@@ -80,6 +81,7 @@ export const DeviceDetailsEditor = ({
                     />
                 </FormField>
                 <FormField
+                    data-device-field
                     label={`MAC address ${index + 1}`}
                     htmlFor={`mac-address-${row.key}`}
                     error={errors[`macAddresses.${index}.address`]}

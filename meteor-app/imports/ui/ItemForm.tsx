@@ -5,7 +5,7 @@
  */
 import { Box, CheckBox, Form, FormField, Text, TextArea, TextInput } from 'grommet';
 import type { FormExtendedEvent } from 'grommet';
-import React, { useState, useRef, type ReactElement } from 'react';
+import React, { useState, useRef, useLayoutEffect, type ReactElement } from 'react';
 
 import type { InventoryItem } from '/imports/model/InventoryItem';
 import { MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_NAME_LENGTH } from '/imports/model/ItemConstants';
@@ -89,6 +89,29 @@ export const ItemForm = ({
     });
     const nextMacKey = useRef(device.macAddresses.length);
     const [deviceErrors, setDeviceErrors] = useState<Record<string, string>>({});
+    const formRef = useRef<HTMLFormElement>(null);
+    const pendingDeviceFocus = useRef<string | null>(null);
+
+    // Wait for the inline error's committed layout. Native focus scrolling can
+    // otherwise position an input before its label/error change the field height.
+    useLayoutEffect(() => {
+        const id = pendingDeviceFocus.current;
+        if (id === null) return;
+        pendingDeviceFocus.current = null;
+        const input = formRef.current?.querySelector<HTMLElement>(`#${id}`);
+        if (input === null || input === undefined) return;
+        let scrollFrame = 0;
+        const focusFrame = requestAnimationFrame(() => {
+            input.focus({ preventScroll: true });
+            scrollFrame = requestAnimationFrame(() => {
+                input.closest('[data-device-field]')?.scrollIntoView({ block: 'center', inline: 'nearest' });
+            });
+        });
+        return () => {
+            cancelAnimationFrame(focusFrame);
+            cancelAnimationFrame(scrollFrame);
+        };
+    }, [deviceErrors]);
 
     /**
      * Double-submission prevention using synchronous ref check.
@@ -166,7 +189,7 @@ export const ItemForm = ({
                     match === null
                         ? `device-${error.field}`
                         : `mac-${match[2]}-${device.macAddresses[Number(match[1])]?.key}`;
-                document.getElementById(id)?.focus();
+                pendingDeviceFocus.current = id;
             } else setValidationError('Check the device details.');
             setInternalSubmitting(false);
             isSubmittingRef.current = false;
@@ -211,6 +234,7 @@ export const ItemForm = ({
 
     return (
         <Form
+            ref={formRef}
             style={{ width: '100%', maxWidth: '48rem', minWidth: 0, margin: '0 auto' }}
             onSubmit={(event) => {
                 void handleSubmit(event);

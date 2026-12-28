@@ -160,3 +160,62 @@ for (const viewport of modalViews)
             await expect(frame.getByRole('button', { name: 'Create Item', exact: true })).toBeVisible();
         });
     }
+
+// Validate the actual post-submit viewport before any diagnostic scroll/capture.
+for (const viewport of views)
+    for (const scale of [1, 1.25]) {
+        test(`device validation context ${viewport.width}x${viewport.height} text ${scale}`, async ({ page }, info) => {
+            await page.setViewportSize(viewport);
+            await page.goto(`${manager}/?path=/story/ui-devicedetails--invalid-mac&nav=false`);
+            await page.addLocatorHandler(
+                page.getByRole('button', { name: 'Dismiss notification', exact: true }),
+                async (notification) => {
+                    await notification.click();
+                }
+            );
+            const frame = page.frameLocator('#storybook-preview-iframe');
+            await expect(frame.getByLabel('MAC address 1', { exact: true })).toBeVisible();
+            await frame.locator('body').evaluate((body, factor) => {
+                const nodes = [...body.querySelectorAll<HTMLElement>('*')];
+                const sizes = nodes.map((node) => ({ node, size: parseFloat(getComputedStyle(node).fontSize) }));
+                if (factor !== 1)
+                    for (const { node, size } of sizes)
+                        node.style.setProperty('font-size', `${size * factor}px`, 'important');
+            }, scale);
+            const save = frame.getByRole('button', { name: 'Save Changes', exact: true });
+            await save.scrollIntoViewIfNeeded();
+            await save.click();
+            const input = frame.getByLabel('MAC address 1', { exact: true });
+            await expect(input).toBeFocused();
+            const bounds = () =>
+                input.evaluate((element) => {
+                    const group = element.closest('[data-device-field]')!;
+                    const rect = group.getBoundingClientRect();
+                    let top = 0,
+                        bottom = innerHeight;
+                    for (let parent = group.parentElement; parent !== null; parent = parent.parentElement) {
+                        if (/(auto|scroll|hidden|clip)/u.test(getComputedStyle(parent).overflowY)) {
+                            const parentRect = parent.getBoundingClientRect();
+                            top = Math.max(top, parentRect.top + parent.clientTop);
+                            bottom = Math.min(bottom, parentRect.top + parent.clientTop + parent.clientHeight);
+                        }
+                    }
+                    return { top: rect.top, bottom: rect.bottom, visibleTop: top, visibleBottom: bottom };
+                });
+            await expect
+                .poll(async () => {
+                    const box = await bounds();
+                    return box.top >= box.visibleTop - 1 && box.bottom <= box.visibleBottom + 1;
+                })
+                .toBe(true);
+            await expect(frame.getByText('Enter a valid 48-bit MAC address.', { exact: true })).toBeVisible();
+            await expect(frame.getByLabel('Interface 2', { exact: true })).toHaveValue('Wi-Fi');
+            await expect(frame.getByLabel('Model', { exact: true })).toHaveValue('Harbor ZX-04');
+            const fs = await import('node:fs/promises');
+            await fs.writeFile(
+                info.outputPath('validation-context.json'),
+                JSON.stringify({ viewport, scale, bounds: await bounds() }, null, 2)
+            );
+            await page.screenshot({ path: info.outputPath('validation-context.png'), fullPage: true });
+        });
+    }
