@@ -214,8 +214,9 @@ creating it. Names are trimmed at creation; regex punctuation is treated literal
     substring. Returns `{tags:[{tag,version}], nextCursor}`. Continue with identical
     filters until nextCursor is null. Default/max page size 100, sorted by ID.
 -   `taggedItems`: required `tagId`, optional `after`/`limit`; returns paginated
-    `{items:[Readback], nextCursor}`. Matches only explicitly assigned tag IDs.
-    It does not implicitly include child tags or items inside tagged containers.
+    `{items:[Readback], nextCursor}`. Matches explicit assignments to the selected tag or any descendant tag at
+    any depth, once per item. Assignments are not changed. Physical containment
+    is independent: untagged items inside tagged containers are not included.
 -   Item `create.item.tagIds` and `update.changes.tagIds` accept up to 100 unique
     existing tag IDs. An update replaces the whole list; read first, preserve other
     tags, and supply expectedVersion. An empty list removes all assignments.

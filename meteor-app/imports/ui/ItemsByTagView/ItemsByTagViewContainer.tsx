@@ -11,6 +11,7 @@ import { TagsCollection, type TagRecord } from '/imports/api/tags';
 import { LoadingState } from '/imports/ui/common/LoadingState';
 import { ItemsByTagViewPresentation } from '/imports/ui/ItemsByTagView/ItemsByTagViewPresentation';
 import { useSubscribe, useTracker } from '/imports/utility/reactMeteorData';
+import { tagIdsIncludingDescendants } from '/imports/utility/tagHierarchy';
 import { usePageTitle } from '/imports/utility/usePageTitle';
 
 const findTagById = (tagId: string): TagRecord | undefined => {
@@ -40,7 +41,13 @@ export const ItemsByTagViewContainer = (): ReactElement => {
     const { tagId } = useParams<{ tagId: string }>();
 
     const isLoadingTags = useSubscribe('tags.all');
-    const isLoadingItems = useSubscribe('items.byTags', tagId !== '' ? [tagId] : []);
+    // Reactively re-subscribe when hierarchy edits change the selected subtree.
+    const matchingTagIds = useTracker(
+        () => tagIdsIncludingDescendants(tagId !== '' ? [tagId] : [], TagsCollection.find().fetch()),
+        [tagId]
+    );
+    const matchingTagIdsKey = JSON.stringify(matchingTagIds);
+    const isLoadingItems = useSubscribe('items.byTags', matchingTagIds);
 
     usePageTitle('Tag Filter - My Inventory');
 
@@ -55,7 +62,7 @@ export const ItemsByTagViewContainer = (): ReactElement => {
         if (tagId === '') return [];
 
         return InventoryItemsCollection.find(
-            { tagIds: { $in: [tagId] } },
+            { tagIds: { $in: matchingTagIds } },
             {
                 sort: [
                     ['name', 'asc'],
@@ -63,7 +70,7 @@ export const ItemsByTagViewContainer = (): ReactElement => {
                 ],
             }
         ).fetch();
-    }, [tagId]);
+    }, [matchingTagIdsKey]);
 
     // Fetch container paths for items (simplified - doesn't recursively build full path)
     const containerPaths = useTracker(() => {
