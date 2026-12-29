@@ -1,0 +1,12 @@
+{
+  "expectedRed": true,
+  "actualExit": 1,
+  "result": {
+    "baseline": "f058e49",
+    "completed": 1,
+    "immutableHistoryCount": 0
+  },
+  "baseline": "f058e49c4b238243fec0bef77bb548306a42cd95",
+  "sourceOverride": "red-harness compiles prototype from git show f058e49, NOT working-tree prototype",
+  "actualBaselinePrototypeSha256": "c85f392f0bf4f4c4f08dd34076a651cfc5dc2619f884435ffb2555dd66613688"
+}

@@ -11,7 +11,7 @@ writer remains intact. No household connection/read/write, deployment, migration
 old ledger repair, index inspection, auth/network change or consumer was performed.
 
 Only database names beginning `inventory_prepared_prototype_`, explicit isolated-
-participant mode, a fresh version2 capability marker and replica-set capability
+participant mode, a fresh version2 capability marker with evidenceSchema=1 and replica-set capability
 are accepted. Nonempty unversioned namespaces (including legacy collections),
 unknown capability fields, standalone Mongo and nonparticipant/household modes
 fail closed. These are prototype misuse gates, not authorization to connect to a
@@ -88,7 +88,18 @@ completed receipt may resolve a lost domain acknowledgement without body replay.
 Read errors or other unresolved outcomes retain original-key/fingerprint/scope
 error evidence backed by durable intent ownership.
 
-## Actual disposable Mongo acceptance
+## Immutable audit-history repair after f058e49
+
+The frozen f058 reference retained ownership but overwrote attempt projection
+state without a separate immutable event trail. That required-contract gap is
+repaired in [the audit-history contract](AGENT_PREPARED_HISTORY.md). Attempts remain
+a mutable projection; `prepared_evidence` is insert-only and authoritative for
+historical reservation, terminal, observed uncertainty and resolution facts.
+Old f058 capability markers are refused, not backfilled or silently upgraded.
+The historical 29-check receipts below stay unchanged; repaired exact-source
+receipts are in `docs/verification/bd-1fp-resource-contract/history-repair/`.
+
+## Historical f058 disposable Mongo acceptance
 
 Evidence: `docs/verification/bd-1fp-resource-contract/prepared-v2/`. Final exact
 source hashes match both positive and negative fixtures. Existing local Mongo

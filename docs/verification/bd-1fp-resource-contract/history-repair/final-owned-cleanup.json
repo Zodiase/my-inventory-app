@@ -1,0 +1,88 @@
+{
+  "verifiedOwnedContainersAbsent": 9,
+  "capturedVolumeCount": 12,
+  "records": [
+    {
+      "run": "positive",
+      "id": "7f1905bbd3965c543dea036e8aad40b447c915452ac643b0a7fd28504f0199a0",
+      "absent": true,
+      "capturedVolumes": [
+        "3c49bffa8279dbf62287b9f89eeebdad6dd8ec7a86cdb5ed730d8c270135a0b5",
+        "b18d1516ca5eb293a2cefaf709e0f046c7f81d0cef17b601ce2e8227750b1f50"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "positive",
+      "id": "bcd34d9dca9694cbc3eb7bba62750d7ca80e397974dc126eaaadc9a3825c6f03",
+      "absent": true,
+      "capturedVolumes": [
+        "84a9d157c410a9c30beaf8a8099ae2bc00f779c3aa825dcc791bda429dca910f",
+        "cc63e81da59d1816519cd2f71fd1485fbd40894eeae42a990a187c2a70e65c93"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "positive",
+      "id": "404f2a5509959bda85bde7521ce01286cc487a21b0e423bdb1871904df1782e1",
+      "absent": true,
+      "capturedVolumes": [],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "negative",
+      "id": "30c64898cd30ace5c708d8e1f5c0ea439491f6a3dfc84195bbf5dc2533f7b03e",
+      "absent": true,
+      "capturedVolumes": [
+        "54eaf40e522fb7f709b4d2270e1ffe488bcafe353e6846a76a0b3d006dec7e63",
+        "a5f9f601635b72519f53ef861d6d224f3ad196f9d1f3df07204889aaac3695ee"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "negative",
+      "id": "ad6868cc587cf6b66b4a8b239a7a37f3c4f8256c28efd3dc2499caccc4d503b9",
+      "absent": true,
+      "capturedVolumes": [
+        "bda69aeefe125f5863ef0e3e84a7e03ba48c0449b76c37cedffbd22b839b4050",
+        "a74d9cf9e3d53b3ddaccddbea28ca672fcd6f48b0612cc5bb767f737288fea52"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "negative",
+      "id": "e6fade68919c65a778eac6a088c9df0dde7cb11d2fa6e7815970df6b008327cd",
+      "absent": true,
+      "capturedVolumes": [],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "red",
+      "id": "e740a4cabf7892374b9984432e18b60b619e93a1c3aaee7d89fe00e91d6f020a",
+      "absent": true,
+      "capturedVolumes": [
+        "476b2089813d88579fa6df26cc297840e68ce95264203ae289a5609df0c2ec8d",
+        "439e9c74578884da73789b55e4d00c1d62695ef39017757f078e874c469893d7"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "red",
+      "id": "88383d33d128395e8fb6e629f0e01729bbf49082c6eefbcce82fc26907eda0a6",
+      "absent": true,
+      "capturedVolumes": [
+        "196e78acf58e566e80310299ec039dffac869d53e78b3634fbf5c39da667f5f0",
+        "5fcfc12ce81d603fc07ef1baa34a44d24963fdeb17080c178f8353dfa26e7bfc"
+      ],
+      "allCapturedVolumesAbsent": true
+    },
+    {
+      "run": "red",
+      "id": "c750d6deb5c31c09e6a00ee4a7727d83fdd7044e00fa48bb126bdd0687f94300",
+      "absent": true,
+      "capturedVolumes": [],
+      "allCapturedVolumesAbsent": true
+    }
+  ],
+  "scope": "Only exact IDs/mounts from these owned receipts checked; no pruning or unrelated asset removal"
+}

@@ -809,8 +809,16 @@ const ownerCount = async (db, id) =>
             'prepared_claims',
             'prepared_outbox',
             'prepared_attempts',
+            'prepared_evidence',
         ],
-        ['prepared_tags', 'prepared_requests', 'prepared_intents', 'prepared_claims', 'prepared_outbox'],
+        [
+            'prepared_tags',
+            'prepared_requests',
+            'prepared_intents',
+            'prepared_claims',
+            'prepared_outbox',
+            'prepared_evidence',
+        ],
     ])
         assert(
             [...groups.values()].some(
@@ -844,6 +852,7 @@ const ownerCount = async (db, id) =>
     await rejects(schema.api.prepare(create('unknown-schema-op')), ['compatibility_required']);
     assert.equal(await schema.db.collection('prepared_intents').countDocuments({}), 0);
     checks.push('unreviewed capability fields fail closed before reservation; no schema normalization or repair');
+    checks.push(...(await require('/fixture/prepared-history-checks.cjs').run()));
     const topology = await f.db.admin().command({ isMaster: 1 }),
         build = await f.db.admin().command({ buildInfo: 1 });
     console.log(

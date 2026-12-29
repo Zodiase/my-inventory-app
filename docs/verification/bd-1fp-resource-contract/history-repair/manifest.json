@@ -1,0 +1,132 @@
+{
+  "baseline": "f058e49c4b238243fec0bef77bb548306a42cd95",
+  "protocolVersion": 2,
+  "evidenceSchema": 1,
+  "status": "PARTIAL prototype; author verification; independent review pending",
+  "source": {
+    "meteor-app/server/agent/preparedMutationPrototype.ts": {
+      "bytes": 50877,
+      "sha256": "0c7d63f981de35987c8af1be6d5583a550476daeb5471816567eff7d41292c0b"
+    },
+    "meteor-app/server/agent/preparedMutationBackend.ts": {
+      "bytes": 6830,
+      "sha256": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779"
+    },
+    "scripts/support/prepared-mutation-acceptance.cjs": {
+      "bytes": 39665,
+      "sha256": "f5d78187df3d51dd4a97095ddc9aa42e72e520a38ef524bd2909d8ab763921ed"
+    },
+    "scripts/support/prepared-history-checks.cjs": {
+      "bytes": 16403,
+      "sha256": "570226b358f2c70cb6d61a1b17c86b2523d22b225dc3624c5126b8bf8deaeb19"
+    },
+    "scripts/support/prepared-history-red.cjs": {
+      "bytes": 1495,
+      "sha256": "90f4d455c18412cf9da025f2e47f229b9c9e338c0dbc7edcfcedcddff698c1f8"
+    },
+    "scripts/support/prepared-mutation-crash-child.cjs": {
+      "bytes": 1168,
+      "sha256": "11117c41188fc10ca58df486bf985a9eab7998ca5bf235b22a5a65b6975cd516"
+    },
+    "scripts/support/prepared-mutation-negative.cjs": {
+      "bytes": 6760,
+      "sha256": "88f96e2aadb6431eaba315aab957842758a2a33542a58a97517ec44063a21526"
+    },
+    "docs/AGENT_PREPARED_HISTORY.md": {
+      "bytes": 5891,
+      "sha256": "e6cb5a9d4c04532dc8bf76907c36cced60b395e49bd308b89dd1e792a69436b4"
+    },
+    "docs/AGENT_PREPARED_MUTATION_PROTOTYPE.md": {
+      "bytes": 12516,
+      "sha256": "6a3b2d10eedfe3c0c61b367f63f53f59bab313f133723ab16e637aed2d0eab7e"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 2742,
+      "sha256": "4bb0bea0eb3be6ae936d9c203b803b1e8b5d5289f7e78cc1bee0edfdcb59c56f"
+    },
+    "eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final-owned-cleanup.json": {
+      "bytes": 3003,
+      "sha256": "ab61927b558537a5a8e99e3bcc35ef9532ae7708bbf51bcf2ccd1fef54fc11b2"
+    },
+    "first-after-body-fence-timing.json": {
+      "bytes": 4246,
+      "sha256": "33d4d96de4484a8a1784ec815ca0ff9457ee94306d22856f0e17739a25abb53d"
+    },
+    "format-typescript.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "format.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "harness.mjs": {
+      "bytes": 7918,
+      "sha256": "7286a3bff49ede15991a772654bc9009e45adb3bdb0eac736d75f68a4435e282"
+    },
+    "negative-controls.json": {
+      "bytes": 1849,
+      "sha256": "92e891375be1730ee46fcaa1d3cf73d98c1668b904bfb0b84170e1b5f1679ebd"
+    },
+    "negative-harness.mjs": {
+      "bytes": 8460,
+      "sha256": "424733645f2f6d7e8124bcaff305635b3881f39e1686d831fcf2ce25b79af2d3"
+    },
+    "negative-runtime-and-cleanup.json": {
+      "bytes": 3467,
+      "sha256": "a9be7e13fbb7a8a3f4b2a540d5008ad3478d29595c4413824701674822b4f967"
+    },
+    "positive-checks.json": {
+      "bytes": 5641,
+      "sha256": "7e4b949ee7e5b22c3612aa030abd7f77447bdef56c10a111044a42c8b836428d"
+    },
+    "positive-runtime-and-cleanup.json": {
+      "bytes": 3720,
+      "sha256": "2dee3f9aa340cf8e6b51942473e571fd3970c707e06b7e600242bd5af2ef9b81"
+    },
+    "red-harness.mjs": {
+      "bytes": 8012,
+      "sha256": "94774cf666d3f504dc2bece87de10cafedb71bd44cfcbd60d359fefa839cf53a"
+    },
+    "red-result.json": {
+      "bytes": 407,
+      "sha256": "45d188ba675a7bedb479e99342170667c9c163896653e852bacecf1b72ce9dd8"
+    },
+    "red-runtime-and-cleanup.json": {
+      "bytes": 3779,
+      "sha256": "84156e88ce975c1cc548cace460990907fb29429ee007bb895fb9a88ad31d82a"
+    },
+    "runtime-source-parity.json": {
+      "bytes": 1584,
+      "sha256": "288abdbbb65a800de3b704cb5fd9a5397d97bd30308da03d24b2940776afde43"
+    },
+    "scripts.log": {
+      "bytes": 19591,
+      "sha256": "f115b82aea8763fee60fcb604ca04b5b7b4edd5c3494e7a9fb8e3f960b9c8a2d"
+    },
+    "session-commands.jsonl": {
+      "bytes": 812564,
+      "sha256": "a053e3e619b6aff3a2512e992d511e29f8b62443d9081154951e67b09e352e5c"
+    },
+    "types.log": {
+      "bytes": 61,
+      "sha256": "007c6cd71da267cccaa1b17890d21bce7ea0018c4ab291521626eaf3a505fa3f"
+    },
+    "unchanged-reference-and-runtime.json": {
+      "bytes": 1025,
+      "sha256": "09d96a2b41c11d426f291d780ba863370d7317976354edfec24dbc27f4f6059a"
+    }
+  },
+  "limits": [
+    "unimported/nondefault",
+    "real wire loss and failover unexecuted",
+    "mixed writers/legacy/business parity/journal/readiness unresolved",
+    "no live deployment or data operation"
+  ]
+}

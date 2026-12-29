@@ -19,6 +19,7 @@ interface Context {
     fingerprint: string;
     generation?: number;
     scope?: ResourceScope;
+    attemptCorrelation?: string;
 }
 interface HookView extends Context {
     phase: Phase;
@@ -30,6 +31,7 @@ interface Hooks {
     afterBegin?: (view: Context) => Promise<void>;
     afterDomainSnapshot?: (view: Context) => Promise<void>;
     bodyEntered?: (view: Context) => Promise<void>;
+    beforeEvidenceAppend?: (kind: string) => Promise<void>;
 }
 interface Owner {
     requestId: string;
@@ -90,6 +92,33 @@ export interface PreparedView extends Context {
     fenceReceipt?: FenceReceipt;
 }
 const PROTOCOL = 2;
+const EVIDENCE_SCHEMA = 1;
+const MAX_OBSERVATION = 500;
+const EVIDENCE_TIMEOUT_MS = 5000;
+type EvidenceKind =
+    | 'phase_reserved'
+    | 'prepared'
+    | 'begin_reserved'
+    | 'completed'
+    | 'fenced'
+    | 'outcome_unknown'
+    | 'resolution_observed';
+interface Evidence {
+    _id: string;
+    protocolVersion: number;
+    evidenceSchema: number;
+    requestId: string;
+    fingerprint: string;
+    generation: number;
+    scopeDigest: string;
+    scope: ResourceScope;
+    kind: EvidenceKind;
+    phase: Phase;
+    correlation: string;
+    attemptCorrelation?: string;
+    observation: string;
+    createdAt: Date;
+}
 const TUPLE_PARTS = 2;
 const TAG_COLLATION_STRENGTH = 2;
 const MAX_ID = 200;
@@ -256,13 +285,18 @@ const validateGuard = (input: unknown): ClaimDocument => {
     return input as unknown as ClaimDocument;
 };
 export class PreparedOutcomeUnknown extends AgentError {
-    readonly evidence: Context & { phase: Phase };
-    constructor(phase: Phase, ctx: Context) {
+    readonly evidence: Context & { phase: Phase; phaseCorrelation?: string; auditPersistence: 'confirmed' | 'failed' };
+    constructor(
+        phase: Phase,
+        ctx: Context,
+        phaseCorrelation?: string,
+        auditPersistence: 'confirmed' | 'failed' = 'confirmed'
+    ) {
         super(
             'indeterminate',
-            'Retain the original key and durable ownership; do not rerun the body or use a new request ID'
+            'Retain the original key and durable outcome evidence; do not rerun the body or use a new request ID'
         );
-        this.evidence = { ...ctx, phase };
+        this.evidence = { ...ctx, phase, phaseCorrelation, auditPersistence };
     }
 }
 const hasLabel = (value: unknown, name: string): boolean =>
@@ -287,6 +321,7 @@ export const createPreparedMutationPrototype = (
     const claims = db.collection<ClaimDocument>('prepared_claims');
     const ledger = db.collection<Ledger>('prepared_requests');
     const attempts = db.collection<Attempt>('prepared_attempts');
+    const evidence = db.collection<Evidence>('prepared_evidence');
     const outbox = db.collection<{
         _id: string;
         protocolVersion: typeof PROTOCOL;
@@ -294,9 +329,12 @@ export const createPreparedMutationPrototype = (
         itemId?: string;
         tagId?: string;
     }>('prepared_outbox');
-    const capability = db.collection<{ _id: string; protocolVersion: number; isolatedParticipants: boolean }>(
-        'prepared_capability'
-    );
+    const capability = db.collection<{
+        _id: string;
+        protocolVersion: number;
+        isolatedParticipants: boolean;
+        evidenceSchema: number;
+    }>('prepared_capability');
     const names = [
         'prepared_items',
         'prepared_tags',
@@ -307,6 +345,7 @@ export const createPreparedMutationPrototype = (
         'prepared_attempts',
         'prepared_outbox',
         'prepared_capability',
+        'prepared_evidence',
     ];
     const namespace = (): void => {
         if (!db.databaseName.startsWith('inventory_prepared_prototype_') || !options.isolatedParticipants)
@@ -318,7 +357,8 @@ export const createPreparedMutationPrototype = (
         if (
             cap?.protocolVersion !== PROTOCOL ||
             !cap.isolatedParticipants ||
-            !closed({ ...cap }, ['_id', 'protocolVersion', 'isolatedParticipants'])
+            cap.evidenceSchema !== EVIDENCE_SCHEMA ||
+            !closed({ ...cap }, ['_id', 'protocolVersion', 'isolatedParticipants', 'evidenceSchema'])
         )
             fail('compatibility_required', 'Version2 capability marker required');
     };
@@ -333,6 +373,7 @@ export const createPreparedMutationPrototype = (
         )
             fail('transactions_required', 'Replica-set transaction capability required');
         const cap = await capability.findOne({ _id: 'protocol' });
+        if (cap !== null) await gate();
         if (cap === null) {
             for (const collection of await db.listCollections().toArray())
                 if ((await db.collection(collection.name).countDocuments({})) > 0)
@@ -345,7 +386,12 @@ export const createPreparedMutationPrototype = (
         if (cap === null) {
             try {
                 await capability.insertOne(
-                    { _id: 'protocol', protocolVersion: PROTOCOL, isolatedParticipants: true },
+                    {
+                        _id: 'protocol',
+                        protocolVersion: PROTOCOL,
+                        isolatedParticipants: true,
+                        evidenceSchema: EVIDENCE_SCHEMA,
+                    },
                     { writeConcern: { w: 'majority' } }
                 );
             } catch (cause) {
@@ -354,10 +400,161 @@ export const createPreparedMutationPrototype = (
         }
         await gate();
     };
+    const eventId = (ctx: Context, kind: EvidenceKind, correlation: string): string =>
+        JSON.stringify([ctx.requestId, ctx.generation, kind, correlation]);
+    const validEvidence = (row: Evidence): boolean =>
+        closed({ ...row }, [
+            '_id',
+            'protocolVersion',
+            'evidenceSchema',
+            'requestId',
+            'fingerprint',
+            'generation',
+            'scopeDigest',
+            'scope',
+            'kind',
+            'phase',
+            'correlation',
+            'attemptCorrelation',
+            'observation',
+            'createdAt',
+        ]) &&
+        row.protocolVersion === PROTOCOL &&
+        row.evidenceSchema === EVIDENCE_SCHEMA &&
+        typeof row.requestId === 'string' &&
+        row.requestId.length > 0 &&
+        row.requestId.length <= MAX_ID &&
+        hash(row.fingerprint) &&
+        integer(row.generation) &&
+        validScope(row.scope) &&
+        row.scopeDigest === version(normalizeScope(row.scope)) &&
+        [
+            'phase_reserved',
+            'prepared',
+            'begin_reserved',
+            'completed',
+            'fenced',
+            'outcome_unknown',
+            'resolution_observed',
+        ].includes(row.kind) &&
+        ['prepare', 'begin', 'domain', 'fence'].includes(row.phase) &&
+        typeof row.correlation === 'string' &&
+        row.correlation.length > 0 &&
+        row.correlation.length <= MAX_ID &&
+        (row.attemptCorrelation === undefined || hash(row.attemptCorrelation)) &&
+        typeof row.observation === 'string' &&
+        row.observation.length > 0 &&
+        row.observation.length <= MAX_OBSERVATION &&
+        row.createdAt instanceof Date &&
+        Number.isFinite(row.createdAt.getTime()) &&
+        row._id ===
+            eventId(
+                { requestId: row.requestId, fingerprint: row.fingerprint, generation: row.generation },
+                row.kind,
+                row.correlation
+            );
+    const appendEvidence = async (
+        ctx: Context,
+        phase: Phase,
+        entry: { kind: EvidenceKind; correlation: string; observation: string },
+        session?: ClientSession
+    ): Promise<void> => {
+        const { kind, correlation, observation } = entry;
+        if (ctx.scope === undefined || ctx.generation === undefined)
+            fail('audit_unavailable', 'Evidence requires authoritative scope and generation');
+        const row: Evidence = clean({
+            _id: eventId(ctx, kind, correlation),
+            protocolVersion: PROTOCOL,
+            evidenceSchema: EVIDENCE_SCHEMA,
+            requestId: ctx.requestId,
+            fingerprint: ctx.fingerprint,
+            generation: ctx.generation,
+            scopeDigest: version(normalizeScope(ctx.scope)),
+            scope: ctx.scope,
+            kind,
+            phase,
+            correlation,
+            attemptCorrelation: ctx.attemptCorrelation,
+            observation,
+            createdAt: new Date(),
+        });
+        await options.hooks?.beforeEvidenceAppend?.(kind);
+        // Outside a transaction only: exact duplicate is idempotent, never an update/upsert.
+        if (session === undefined) {
+            const existing = await evidence.findOne({ _id: row._id }, { readConcern: { level: 'majority' } });
+            if (existing !== null) {
+                if (
+                    !validEvidence(existing) ||
+                    version({ ...existing, createdAt: null }) !== version({ ...row, createdAt: null })
+                )
+                    fail('migration_required', 'Immutable evidence identity conflicts');
+                return;
+            }
+        }
+        try {
+            await evidence.insertOne(
+                row,
+                session !== undefined ? { session } : { writeConcern: { w: 'majority', wtimeout: EVIDENCE_TIMEOUT_MS } }
+            );
+        } catch (cause) {
+            if (!duplicate(cause) || session !== undefined) throw cause;
+            const existing = await evidence.findOne({ _id: row._id }, { readConcern: { level: 'majority' } });
+            if (
+                existing === null ||
+                !validEvidence(existing) ||
+                version({ ...existing, createdAt: null }) !== version({ ...row, createdAt: null })
+            )
+                fail('migration_required', 'Immutable evidence identity conflicts');
+        }
+    };
+    const resolution = async (ctx: Context, phase: Phase, correlation: string, observation: string): Promise<void> => {
+        try {
+            await appendEvidence(ctx, phase, {
+                kind: 'resolution_observed',
+                correlation,
+                observation,
+            });
+        } catch {
+            throw new PreparedOutcomeUnknown(phase, ctx, correlation, 'failed');
+        }
+    };
+    const observedUnknown = async (
+        phase: Phase,
+        ctx: Context,
+        observation: string,
+        correlation = randomUUID()
+    ): Promise<PreparedOutcomeUnknown> => {
+        let persisted = true;
+        try {
+            await appendEvidence(ctx, phase, {
+                kind: 'outcome_unknown',
+                correlation,
+                observation,
+            });
+        } catch {
+            persisted = false;
+        }
+        return new PreparedOutcomeUnknown(phase, ctx, correlation, persisted ? 'confirmed' : 'failed');
+    };
+    const reserveEvidence = async (ctx: Context, phase: Phase, correlation: string): Promise<void> => {
+        try {
+            await appendEvidence(ctx, phase, {
+                kind: 'phase_reserved',
+                correlation,
+                observation: 'Outcome may be unacknowledged or unobserved after crash',
+            });
+        } catch {
+            throw new PreparedOutcomeUnknown(phase, ctx, correlation, 'failed');
+        }
+    };
     const tx = async <T>(phase: Phase, ctx: Context, body: (session: ClientSession) => Promise<T>): Promise<T> => {
         for (let attempt = 1; attempt <= MAX_TRIES; attempt++) {
-            const session = client.startSession();
             const state = { commitStarted: false };
+            const correlation = randomUUID();
+            // Durable before any potentially ambiguous commit. For PREPARE the authoritative
+            // footprint is derived inside its transaction, so reserve after body, before commit.
+            if (phase === 'begin' || phase === 'domain') await reserveEvidence(ctx, phase, correlation);
+            const session = client.startSession();
             try {
                 session.startTransaction({
                     readConcern: { level: 'snapshot' },
@@ -366,13 +563,21 @@ export const createPreparedMutationPrototype = (
                 });
                 await gate(session);
                 const result = await body(session);
+                if (phase === 'prepare' || phase === 'fence') await reserveEvidence(ctx, phase, correlation);
                 await options.hooks?.beforeCommit?.({ ...ctx, phase });
                 state.commitStarted = true;
                 await session.commitTransaction();
                 await options.hooks?.afterCommit?.({ ...ctx, phase });
                 return result;
             } catch (cause) {
-                if (state.commitStarted) throw new PreparedOutcomeUnknown(phase, ctx);
+                if (state.commitStarted) {
+                    throw await observedUnknown(
+                        phase,
+                        ctx,
+                        'Service observed commit/acknowledgment uncertainty; server outcome is not inferred',
+                        correlation
+                    );
+                }
                 if (session.inTransaction()) await session.abortTransaction();
                 if (
                     phase !== 'domain' &&
@@ -436,6 +641,34 @@ export const createPreparedMutationPrototype = (
                 attempt.state !== expectedState
             )
                 fail('migration_required', 'Active attempt reservation is missing or inconsistent');
+        }
+        const historyGeneration = intent.state === 'fenced' ? intent.generation - 1 : intent.generation;
+        const required: Array<[EvidenceKind, string]> = [['prepared', 'prepared']];
+        if (intent.activeAttempt !== undefined) required.push(['begin_reserved', 'begin']);
+        if (intent.state !== 'prepared') required.push([intent.state, intent.state]);
+        for (const [kind, correlation] of required) {
+            const row = await evidence.findOne(
+                { _id: eventId({ ...ctx, generation: historyGeneration }, kind, correlation) },
+                opts
+            );
+            if (
+                row === null ||
+                !validEvidence(row) ||
+                row.protocolVersion !== PROTOCOL ||
+                row.evidenceSchema !== EVIDENCE_SCHEMA ||
+                row.requestId !== intent._id ||
+                row.fingerprint !== intent.fingerprint ||
+                row.scopeDigest !== intent.scopeDigest ||
+                row.generation !== historyGeneration ||
+                row.kind !== kind ||
+                row.correlation !== correlation ||
+                !validScope(row.scope) ||
+                version(normalizeScope(row.scope)) !== intent.scopeDigest ||
+                (kind !== 'prepared' &&
+                    intent.activeAttempt !== undefined &&
+                    row.attemptCorrelation !== version(intent.activeAttempt))
+            )
+                fail('migration_required', 'Immutable atomic history is missing or inconsistent');
         }
         return intent;
     };
@@ -540,6 +773,8 @@ export const createPreparedMutationPrototype = (
         const prepared = await tx('prepare', ctx, async (session) => {
             const existing = await original(mutation, session);
             if (existing !== undefined) {
+                ctx.scope = existing.scope;
+                ctx.generation = existing.generation;
                 if (existing.state === 'prepared') await ownership(existing, session);
                 return existing;
             }
@@ -582,15 +817,31 @@ export const createPreparedMutationPrototype = (
             };
             await intents.insertOne(clean(intent), { session });
             await grant(intent, session);
+            await appendEvidence(
+                ctx,
+                'prepare',
+                {
+                    kind: 'prepared',
+                    correlation: 'prepared',
+                    observation: 'Durable intent and resource ownership reserved atomically',
+                },
+                session
+            );
             return intent;
         });
         ctx.generation = prepared.generation;
         ctx.scope = prepared.scope;
-        const confirmed = await original(mutation).catch(() => {
-            throw new PreparedOutcomeUnknown('prepare', ctx);
+        const confirmed = await original(mutation).catch(async () => {
+            throw await observedUnknown('prepare', ctx, 'Service could not confirm original PREPARE outcome');
         });
         if (confirmed?.generation !== prepared.generation || confirmed.scopeDigest !== prepared.scopeDigest)
-            throw new PreparedOutcomeUnknown('prepare', ctx);
+            throw await observedUnknown('prepare', ctx, 'Service could not confirm matching PREPARE ownership');
+        await resolution(
+            ctx,
+            'prepare',
+            'ownership-confirmed',
+            'Original intent and ownership outcome positively observed'
+        );
         return confirmed;
     };
     const prepare = async (input: unknown): Promise<PreparedView> =>
@@ -613,6 +864,7 @@ export const createPreparedMutationPrototype = (
             ctx.generation = intent.generation;
             ctx.scope = intent.scope;
             if (intent.state !== 'prepared') return;
+            if (intent.activeAttempt !== undefined) ctx.attemptCorrelation = version(intent.activeAttempt);
             await ownership(intent, session);
             const receipt: FenceReceipt = {
                 requestId: intent._id,
@@ -643,6 +895,16 @@ export const createPreparedMutationPrototype = (
                 { session }
             );
             if (changed.matchedCount !== 1) fail('resource_busy', 'Positive fence lost generation CAS');
+            await appendEvidence(
+                ctx,
+                'fence',
+                {
+                    kind: 'fenced',
+                    correlation: 'fenced',
+                    observation: 'Positive generation CAS and claim release committed atomically',
+                },
+                session
+            );
             await release(intent, session);
             if (intent.activeAttempt !== undefined)
                 await attempts.updateOne(
@@ -651,19 +913,41 @@ export const createPreparedMutationPrototype = (
                     { session }
                 );
         });
-        return await inspect(input);
+        const result = await inspect(input).catch(async () => {
+            throw await observedUnknown('fence', ctx, 'Service could not confirm original fence outcome');
+        });
+        await resolution(
+            ctx,
+            'fence',
+            'fence-confirmed',
+            'Original key terminal outcome positively observed after fence'
+        );
+        return result;
     };
     // Domain wiring follows the approved durable single-invocation BEGIN contract.
     const execute = async (input: unknown): Promise<Response> => {
         const mutation = parseScopedMutation(input);
         const prepared = await prepareIntent(mutation);
-        const ctx: Context = { ...context(mutation), generation: prepared.generation, scope: prepared.scope };
-        if (prepared.state === 'completed')
+        const ctx: Context = {
+            ...context(mutation),
+            generation: prepared.generation,
+            scope: prepared.scope,
+            ...(prepared.activeAttempt !== undefined ? { attemptCorrelation: version(prepared.activeAttempt) } : {}),
+        };
+        if (prepared.state === 'completed') {
+            await resolution(ctx, 'domain', 'replay-confirmed', 'Completed original receipt observed; body not rerun');
             return { ...(prepared.receipt ?? fail('migration_required', 'Missing completed receipt')), replayed: true };
+        }
         if (prepared.state === 'fenced') return fail('fenced', 'Positive fence is terminal; no automatic body rerun');
-        if (prepared.activeAttempt !== undefined) throw new PreparedOutcomeUnknown('domain', ctx);
+        if (prepared.activeAttempt !== undefined)
+            throw await observedUnknown(
+                'domain',
+                ctx,
+                'New invocation cannot resume durable attempt; original body outcome unresolved'
+            );
         await options.hooks?.afterPrepare?.(ctx);
         const token = randomUUID();
+        ctx.attemptCorrelation = version(token);
         try {
             await tx('begin', ctx, async (session) => {
                 const intent = await original(mutation, session);
@@ -673,7 +957,12 @@ export const createPreparedMutationPrototype = (
                     intent.scopeDigest !== prepared.scopeDigest
                 )
                     fail('fenced', 'BEGIN no longer owns prepared generation');
-                if (intent.activeAttempt !== undefined) throw new PreparedOutcomeUnknown('begin', ctx);
+                if (intent.activeAttempt !== undefined)
+                    throw await observedUnknown(
+                        'begin',
+                        ctx,
+                        'Another durable BEGIN reservation exists; this invocation cannot resume it'
+                    );
                 await ownership(intent, session);
                 const result = await intents.updateOne(
                     {
@@ -689,6 +978,16 @@ export const createPreparedMutationPrototype = (
                     { session }
                 );
                 if (result.matchedCount !== 1) fail('resource_busy', 'BEGIN ownership CAS lost');
+                await appendEvidence(
+                    ctx,
+                    'begin',
+                    {
+                        kind: 'begin_reserved',
+                        correlation: 'begin',
+                        observation: 'Single-invocation authorization reserved; crash never authorizes resumption',
+                    },
+                    session
+                );
                 await attempts.insertOne(
                     {
                         _id: JSON.stringify([intent._id, intent.generation]),
@@ -702,6 +1001,7 @@ export const createPreparedMutationPrototype = (
                 );
             });
         } catch (cause) {
+            if (cause instanceof PreparedOutcomeUnknown && cause.evidence.auditPersistence === 'failed') throw cause;
             const resolved = await original(mutation).catch(() => undefined);
             if (resolved?.state === 'completed' && resolved.receipt !== undefined)
                 return { ...resolved.receipt, replayed: true };
@@ -714,16 +1014,22 @@ export const createPreparedMutationPrototype = (
                 resolved.activeAttempt !== token
             )
                 throw cause;
+            await resolution(
+                ctx,
+                'begin',
+                cause.evidence.phaseCorrelation ?? 'begin-confirmed',
+                'Same invocation positively confirmed its BEGIN after observed uncertainty'
+            );
         }
-        const confirmed = await original(mutation).catch(() => {
-            throw new PreparedOutcomeUnknown('begin', ctx);
+        const confirmed = await original(mutation).catch(async () => {
+            throw await observedUnknown('begin', ctx, 'Service could not confirm original BEGIN outcome');
         });
         if (
             confirmed?.state !== 'prepared' ||
             confirmed.generation !== prepared.generation ||
             confirmed.activeAttempt !== token
         )
-            throw new PreparedOutcomeUnknown('begin', ctx);
+            throw await observedUnknown('begin', ctx, 'Service could not confirm matching current BEGIN authorization');
         await options.hooks?.afterBegin?.(ctx);
         try {
             return await tx('domain', ctx, async (session) => {
@@ -809,6 +1115,16 @@ export const createPreparedMutationPrototype = (
                     { session }
                 );
                 if (terminal.matchedCount !== 1) fail('fenced', 'Final intent CAS failed');
+                await appendEvidence(
+                    ctx,
+                    'domain',
+                    {
+                        kind: 'completed',
+                        correlation: 'completed',
+                        observation: 'Domain, ledger, outbox and claim release committed atomically',
+                    },
+                    session
+                );
                 await release(intent, session);
                 await attempts.updateOne(
                     { _id: JSON.stringify([intent._id, intent.generation]), token },
@@ -818,12 +1134,28 @@ export const createPreparedMutationPrototype = (
                 return response;
             });
         } catch (cause) {
+            if (cause instanceof PreparedOutcomeUnknown && cause.evidence.auditPersistence === 'failed') throw cause;
             const resolved = await inspect(input).catch(() => undefined);
-            if (resolved?.state === 'completed' && resolved.receipt !== undefined) return resolved.receipt;
+            if (resolved?.state === 'completed' && resolved.receipt !== undefined) {
+                await resolution(
+                    ctx,
+                    'domain',
+                    cause instanceof PreparedOutcomeUnknown
+                        ? (cause.evidence.phaseCorrelation ?? 'completed')
+                        : 'completed',
+                    'Majority-visible completed receipt resolved the original outcome without body retry'
+                );
+                return resolved.receipt;
+            }
             if (resolved?.state === 'fenced') return fail('fenced', 'Positive fence won; no body rerun');
             if (cause instanceof AgentError && ['scope_changed', 'migration_required', 'fenced'].includes(cause.code))
                 throw cause;
-            throw new PreparedOutcomeUnknown('domain', ctx);
+            if (cause instanceof PreparedOutcomeUnknown) throw cause;
+            throw await observedUnknown(
+                'domain',
+                ctx,
+                'Service could not positively resolve original domain outcome after failure'
+            );
         }
     };
     return { initialize, prepare, execute, fence, inspect };
