@@ -1,0 +1,14 @@
+{
+    "root": "/private/tmp/bd1fp-rs-ItAAGZ",
+    "source": "7da086bdeafe625cf50d7148f2be4d909c6a96db",
+    "uncommittedCandidate": true,
+    "negativeControl": "compiled-copy session propagation deliberately removed",
+    "fixtureIds": {
+        "rs": "f234eb8a140625631c93736792cdc7a23a159bf10f83b8adac7e5535639beb77",
+        "standalone": "694cb7b66cc64a57362e79bc10dade2ea77cefeb60e0955d83ec2b546d634623",
+        "test": "f6159fd2c6ca17129f4019ecf547022a9056258c0ef0f89c5efb34f9cce0b86a"
+    },
+    "testExit": 1,
+    "stdout": "",
+    "stderr": "(node:1) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n{\"failed\":true,\"name\":\"AssertionError\",\"code\":\"ERR_ASSERTION\",\"message\":\"abort must leave scoped_requests empty\\n\\n1 !== 0\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: abort must leave scoped_requests empty\\n\\n1 !== 0\\n\\n    at /fixture/acceptance.cjs:54:20\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\"}"
+}

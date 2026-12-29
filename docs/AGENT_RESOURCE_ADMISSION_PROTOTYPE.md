@@ -42,7 +42,7 @@ keys of supported kinds, and kind-specific mode/hash/absence rules. Unknown,
 malformed or unreviewed legacy pending scopes fail closed with
 migration_required. Completed legacy records still replay.
 
-## Transaction adapter — required next gate, not implemented
+## Transaction adapter — partial isolated experiment; release gates remain
 
 Pure admission does not reserve anything: two calls over an empty snapshot can
 both admit the same resource. A test explicitly demonstrates this limitation.
@@ -52,7 +52,7 @@ Before deriving any current-state preconditions, the adapter must resolve exact
 completed replay by original request key/fingerprint. Re-deriving an already
 completed update against changed current state would incorrectly reject replay.
 
-A future adapter must verify replica-set/transaction capability and fail closed
+The release adapter must verify replica-set/transaction capability and fail closed
 if unavailable. Within one session/transaction it must read authoritative state,
 derive scope, check dependencies/replay/quarantine, update shared per-resource
 guard documents (including predicate guards), validate domain invariants, reserve
@@ -106,3 +106,13 @@ Next: independent source-contract review; then a separately bounded session-boun
 Mongo adapter and disposable replica-set concurrency/restart/commit-uncertainty
 acceptance. bd-1fp.1 remains in progress. Live deployment still requires explicit
 user authorization under its existing ticket; none is implied by this prototype.
+
+
+## Latest session-bound experiment
+
+The original pure-contract evidence above remains historical. The new unimported
+`scopedTransactionPrototype.ts` experiment is based on accepted master4139bc8 and
+runs only isolated prototype namespaces. Actual Mongo transactions now prove a
+bounded subset of the adapter contract; see [the transaction experiment](AGENT_SCOPED_TRANSACTION_EXPERIMENT.md) for
+exact coverage, RED/GREEN evidence and unresolved release gates. This does not
+replace production's backend/global writer or complete bd-1fp.1.

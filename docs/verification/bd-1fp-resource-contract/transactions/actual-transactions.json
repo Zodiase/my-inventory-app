@@ -1,0 +1,2321 @@
+{
+    "passed": true,
+    "topology": {
+        "version": "4.4.29",
+        "setName": "bd1fp",
+        "maxWireVersion": 9,
+        "logicalSessionTimeoutMinutes": 30,
+        "members": 1,
+        "network": "none; Node joins same isolated namespace; zero published ports"
+    },
+    "driver": "4.17.2",
+    "checks": [
+        "two actual disjoint transactions reach barrier concurrently and commit",
+        "same item/version admits exactly one writer",
+        "missing dependency blocks only dependent; completed dependency permits",
+        "reviewed scoped pending quarantines overlap only",
+        "create/update/move/bind/tag/lock/unlock preserve audit readbacks and device patch semantics",
+        "new client/adapter restart replays original completed update before stale current-state derivation",
+        "abort before commit leaves no domain/ledger/outbox then same request succeeds",
+        "lost acknowledgement after actual commit resolves original majority-visible ledger without body replay",
+        "global case-insensitive tag predicate blocks duplicate across distinct parents",
+        "atomic unique completed ledgers + durable idempotent pending outbox; no global held writer row or external index calls",
+        "standalone/mixed-writer/household namespace capability gates fail closed before domain writes",
+        "unreviewed legacy pending fails closed and remains unchanged",
+        "monitorCommands records same-session/txnNumber reads, guards, domain, identities, tags, ledger, outbox and commit"
+    ],
+    "observedTransactions": 23,
+    "transactionCommands": [
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "1",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "2",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "findAndModify",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "1",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "3",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "2",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "4",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "79131e6a74db3b9fb7d0ec38a117266c9d4452f1eee286194da0d2010b1c2774",
+            "transaction": "3",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "5",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "5",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "5",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "6",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "6",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "6",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "6",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "6",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "7",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "9",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "9",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "9",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "9",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "9",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "10",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "11",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "12",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "13",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_tags"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "14",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "15",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "16",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "17",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "17",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "17",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "17",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "18",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "19",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_guards"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "findAndModify",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_counters"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_items"
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_identities"
+        },
+        {
+            "name": "update",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "insert",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": "scoped_outbox"
+        },
+        {
+            "name": "commitTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "20",
+            "start": false,
+            "collection": null
+        },
+        {
+            "name": "find",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "21",
+            "start": true,
+            "collection": "scoped_requests"
+        },
+        {
+            "name": "abortTransaction",
+            "session": "bf61125aac3f46b564cb938587522f488ea4f43780526877b1fdc0567ed8a0aa",
+            "transaction": "21",
+            "start": false,
+            "collection": null
+        }
+    ],
+    "limits": [
+        "unimported prototype namespaces only",
+        "mixed UI/import writers unsupported and gated",
+        "no household/live migration/global-lock removal",
+        "unknown commit injection is lost acknowledgement AFTER successful actual commit, not real network failover or unresolved commit quarantine proof",
+        "outbox consumer/search-readiness integration not implemented",
+        "shared read guards and journal counter can cause bounded transaction retries; no throughput guarantee",
+        "restart proof uses new client/adapter, not process kill or replica-set failover"
+    ]
+}

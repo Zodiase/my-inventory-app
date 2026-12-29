@@ -1,0 +1,13 @@
+{
+    "root": "/private/tmp/bd1fp-rs-5JTghl",
+    "source": "7da086bdeafe625cf50d7148f2be4d909c6a96db",
+    "uncommittedCandidate": true,
+    "fixtureIds": {
+        "rs": "5596d84942d20b5549002bcb6c10326dedc7455eedf848bc2d048e25c2b88a64",
+        "standalone": "90c0b1434a4a8c5291009b52ca1b3dea2eb2ad25189cb7930e765170fe816d5a",
+        "test": "ea21fd024f75ba010e26161e89925fd154f30f99aa86a6201b572053e4fd6819"
+    },
+    "testExit": 1,
+    "stdout": "",
+    "stderr": "(node:1) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)\n{\"failed\":true,\"name\":\"AssertionError\",\"code\":\"ERR_ASSERTION\",\"message\":\"root move must omit parent rather than persist a BSON null placeholder\\n\\ntrue !== false\\n\",\"stack\":\"AssertionError [ERR_ASSERTION]: root move must omit parent rather than persist a BSON null placeholder\\n\\ntrue !== false\\n\\n    at /fixture/acceptance.cjs:191:12\\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\"}"
+}

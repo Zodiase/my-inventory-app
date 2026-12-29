@@ -1,0 +1,43 @@
+{
+    "base": "4139bc8d0b8472a58b2993410695814446f5413d",
+    "parent": "7da086b",
+    "status": "partial unimported source-only adapter; not full ticket acceptance",
+    "artifacts": {
+        "types.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "runtime-and-cleanup.json": {
+            "bytes": 3927,
+            "sha256": "f238f105fceaad0ef13847d1d4b9d37bd0a87f8d69931c4bb71d8839cad6bf1b"
+        },
+        "eslint.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "no-session-red.json": {
+            "bytes": 1121,
+            "sha256": "31df9944ee1cc6c7136b48796ad5c413e0f4b17961d06a989d25bfd82c953935"
+        },
+        "root-clear-red.json": {
+            "bytes": 1119,
+            "sha256": "192732632da053e9d0a8a4f2833fcea5823b99bc5ba2a252791874952562f4e6"
+        },
+        "README.md": {
+            "bytes": 1516,
+            "sha256": "054c287c997b6258710ac893bc301ab27c505cb0bcfc4fcdf69cff5494595aaf"
+        },
+        "harness.mjs": {
+            "bytes": 7539,
+            "sha256": "402bed5f95c1d035cb130ee97d205b9ebdb969f88b0ad19413a41fb8058dc9a0"
+        },
+        "actual-transactions.json": {
+            "bytes": 82059,
+            "sha256": "31d29b16a3fd99c909bbfc27e87c57381107f7a1850f3f38a4ed0001c608f631"
+        },
+        "scripts.log": {
+            "bytes": 19546,
+            "sha256": "400492245060468afc836411bc86533d8aa0435b798c7edcce009beea6b1d4e7"
+        }
+    }
+}
