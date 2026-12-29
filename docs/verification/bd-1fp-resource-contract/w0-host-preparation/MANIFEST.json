@@ -1,0 +1,40 @@
+{
+  "base": "380be52c34821eabfa03228f74fb688f9974627f",
+  "source": {
+    "tools/wire-host/README.md": "79e42f777302f3e8bb276b0caabd27913ee0db78333eb38f65d71d49004efa03",
+    "tools/wire-host/controller.cjs": "7d551b88a38e3269faccaef5f39199775c88fdecabd402eea9a4df9e208cc0ca",
+    "tools/wire-host/host.test.cjs": "c801f51a36c6fe1060dd9135ed6ecada77862f2ccec721aa6569737a566bc280",
+    "tools/wire-host/receipt.cjs": "983b02486fb6c59f5eb1a78c6b12deb9e18dbafde453f8e94f87bc35cd513466"
+  },
+  "unchangedExisting": {
+    "tools/wire-native/README.md": "bc7e68a35b7abb53f66a262ca8b71f68c2da774357136579792cb300a3816565",
+    "tools/wire-native/build-bundle.cjs": "0007ef7fe86296b9dbac527888f6b4be7a8510020386d658b425ad47a275657f",
+    "tools/wire-native/docker.cjs": "28897ba3bf6db8680871368ad34d4cf16b97affe657b1223760ec9cab3a3aed5",
+    "tools/wire-native/entry-io.cjs": "a0b3cf87a6791956974763bba3000a02dbc450efaeed02518ac4caee0ba24812",
+    "tools/wire-native/entry.cjs": "0be8247762f170bebac516774db0a3bb287c678caa14522b82a0472f382a3558",
+    "tools/wire-native/gate.cjs": "13d0bd212a7bf58c295e136a029b694142a3d69f0f1d4c413b2a3aeab6691654",
+    "tools/wire-native/io.cjs": "b36e3fb362ce162e85711190143551d7170b0614669fce051ca21e1744f82f1d",
+    "tools/wire-native/journal.cjs": "19d2f89059ec9cd0abb1a71084ab7d3034edfb05bb6ceb462aec6b497ec630fc",
+    "tools/wire-native/mongo.cjs": "3458cc1f03ec24a843c452a9c4b8dc31085e75d6ddc8947107fe44244aca5a84",
+    "tools/wire-native/native.test.cjs": "8dc64bb05771b86f566507e6abe9f40122213c337227e9f694596199e233d472",
+    "tools/wire-native/network.cjs": "e4e57864cc4371c6deb04eb46ddb2cafa542b5828d88d0d96aef60e319f1c28c",
+    "tools/wire-native/process.cjs": "a6cd6deb7598571fdc26befd1ad6929a75fb1a739bdb0f406c6f6a38b0b93992",
+    "tools/wire-native/verify-bundle.cjs": "615e1ad0e421392df7985f73710948935a54a355ddf9d5385658be16d0955c23",
+    "meteor-app/server/agent/preparedMutationPrototype.ts": "f7e368a5e2140666ac24cea00e38c2e0ace9ddf24d56a13c669f98b3d7b9d3a6",
+    "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+    "meteor-app/server/agent/backend.ts": "0dccb433c74f1ce10df54870241d7f2747af1fa63b9fd9545c949763b5cf43f2",
+    "meteor-app/server/agent/http.ts": "092776bdabd46c314e42ca6f98e69ccb502f1daa90937de71e324618cb0f17b6",
+    "meteor-app/server/main.ts": "25c7cbbfe7951c7effd9a23c768368686fd09c8a8e47feda1c1dd133eb7fba74",
+    "tools/wire-codec/codec.cjs": "882b7ad255f0b7d5faf53b91f678da2111b8e2dc48657658d5159c4bd48efec0",
+    "tools/wire-w0/config.cjs": "095505edb6ff02237e699a5a8531d31220060c05446ffe2dcee98c184f4314c6",
+    "tools/wire-w0/runner.cjs": "ab2f42a9c18a6af2ed34586871e51abc08c4ec35bc3c5e368b8a13a7526fa348",
+    "package.json": "52fce8e29b03187f21321cfc89451ccb50992c73455c8ee8caa4d72d233ee519",
+    "meteor-app/package.json": "80b3fd7522cbb0210843c6692e5aedf3279de54dc71414945cc58a1c907f1005"
+  },
+  "evidence": {
+    "ACTIVATION_DRAFT.md": "42badd1f31c7ebca5244b69d397f280923c9561705e89feac072465c9775bc49",
+    "RECEIPT.json": "10bd8fd94371e95d60fb1545f5c92bd83f354cf20d867eae70f3ba297c657b50",
+    "format.txt": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20",
+    "tests.tap": "c363585dbb613682f93f153c6a7082ecb4eb8af6ff13b7f9a49668dd60bbf8f7"
+  }
+}
