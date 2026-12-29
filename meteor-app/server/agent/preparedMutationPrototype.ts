@@ -402,6 +402,26 @@ export const createPreparedMutationPrototype = (
     };
     const eventId = (ctx: Context, kind: EvidenceKind, correlation: string): string =>
         JSON.stringify([ctx.requestId, ctx.generation, kind, correlation]);
+    const atomicEvidenceShape = (row: Evidence): boolean => {
+        switch (row.kind) {
+            case 'prepared':
+                return (
+                    row.phase === 'prepare' && row.correlation === 'prepared' && row.attemptCorrelation === undefined
+                );
+            case 'begin_reserved':
+                return row.phase === 'begin' && row.correlation === 'begin' && hash(row.attemptCorrelation);
+            case 'completed':
+                return row.phase === 'domain' && row.correlation === 'completed' && hash(row.attemptCorrelation);
+            case 'fenced':
+                return (
+                    row.phase === 'fence' &&
+                    row.correlation === 'fenced' &&
+                    (row.attemptCorrelation === undefined || hash(row.attemptCorrelation))
+                );
+            default:
+                return true; // Observational events retain their phase-specific dynamic correlations.
+        }
+    };
     const validEvidence = (row: Evidence): boolean =>
         closed({ ...row }, [
             '_id',
@@ -447,6 +467,7 @@ export const createPreparedMutationPrototype = (
         row.observation.length <= MAX_OBSERVATION &&
         row.createdAt instanceof Date &&
         Number.isFinite(row.createdAt.getTime()) &&
+        atomicEvidenceShape(row) &&
         row._id ===
             eventId(
                 { requestId: row.requestId, fingerprint: row.fingerprint, generation: row.generation },
@@ -665,8 +686,8 @@ export const createPreparedMutationPrototype = (
                 !validScope(row.scope) ||
                 version(normalizeScope(row.scope)) !== intent.scopeDigest ||
                 (kind !== 'prepared' &&
-                    intent.activeAttempt !== undefined &&
-                    row.attemptCorrelation !== version(intent.activeAttempt))
+                    row.attemptCorrelation !==
+                        (intent.activeAttempt === undefined ? undefined : version(intent.activeAttempt)))
             )
                 fail('migration_required', 'Immutable atomic history is missing or inconsistent');
         }

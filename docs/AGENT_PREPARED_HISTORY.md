@@ -26,6 +26,20 @@ terminal/BEGIN history is checked when resolving an intent. Missing proof is not
 reconstructed. Same-OS-user direct database access can alter any collection;
 insert-only module behavior is not a database permissions/security boundary.
 
+## Required proof semantics
+
+Required atomic records bind kind, phase and stable correlation together:
+prepared / prepare / prepared (no attempt link); begin_reserved / begin / begin
+(required matching attempt hash); completed / domain / completed (required
+matching attempt hash); fenced / fence / fenced (matching hash only when fencing
+an active BEGIN, absent when fencing before BEGIN). Required lookup also binds
+exact original key, fingerprint, generation and authoritative scope/digest.
+A syntactically valid phase enum with the wrong meaning is migration_required,
+not acceptable terminal proof. Valid observational events keep dynamic phase
+correlations. This corrects validator semantics without changing storage schema,
+backfilling records or changing mutation/ownership behavior. It is data-proof
+validation, not protection against an administrator rewriting all database data.
+
 ## Crash windows and facts
 
 - PREPARE derives its authoritative scope inside the short transaction; a separate

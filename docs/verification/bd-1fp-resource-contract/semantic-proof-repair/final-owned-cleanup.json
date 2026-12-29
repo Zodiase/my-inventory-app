@@ -1,0 +1,27 @@
+{
+  "containersAbsent": 3,
+  "volumesAbsent": 4,
+  "records": [
+    {
+      "id": "4c6ae0c12b4c270b89d2801b89cfa3e6abac1ea43dff142ec9278b63c522583a",
+      "absent": true,
+      "capturedVolumesAbsent": [
+        "cbf0ca0729f2ee82092bc238c1231d1cfaeb9bd3185de085186023d3cfc5d1b2",
+        "8a4edb4da63e908d2f3486d3961799a8584109be2dfb8c843ab745d2841b0a6a"
+      ]
+    },
+    {
+      "id": "05c585527796733ef080581be9dd185d8675165886247e3e9bc5c8d6dd4ff73e",
+      "absent": true,
+      "capturedVolumesAbsent": [
+        "fae8b90da2b97e4431a7d443d4a382143934bb1c5724568e932a512c75a81622",
+        "05b5309872e41795d769dd0895ebf08358a8e5d184308474328a4594f4c68f33"
+      ]
+    },
+    {
+      "id": "f63d78a513a27731ae419916c6dc62d82ce385411afbc633d5943186dc13b4f6",
+      "absent": true,
+      "capturedVolumesAbsent": []
+    }
+  ]
+}

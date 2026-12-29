@@ -1,0 +1,95 @@
+{
+  "base": "86425ad1304838c191e73f5b375692f964fecb67",
+  "status": "narrow frozen candidate; independent affected-delta review pending",
+  "source": {
+    "meteor-app/server/agent/preparedMutationPrototype.ts": {
+      "bytes": 51899,
+      "sha256": "f7e368a5e2140666ac24cea00e38c2e0ace9ddf24d56a13c669f98b3d7b9d3a6"
+    },
+    "scripts/support/prepared-history-proof.cjs": {
+      "bytes": 7177,
+      "sha256": "ecd516f126334c8cbe3af90c9828caca575d3ea0533a927dea747c85de8b6fc1"
+    },
+    "docs/AGENT_PREPARED_HISTORY.md": {
+      "bytes": 6782,
+      "sha256": "a19a3d61e8370744680104975dfb6617409fbc0f237b79f94a3b8bbd15efaff3"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 2090,
+      "sha256": "e123822dc9617815c1f515df0e835bdacd84f99176860b6879eaf034fa6453cd"
+    },
+    "eslint.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "final-owned-cleanup.json": {
+      "bytes": 832,
+      "sha256": "7a76f9b97269dd2fd7c1bd4493ddb6b64b759c0daa768628fc8175fd6dfb8408"
+    },
+    "format-typescript.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "format.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "independent-green.json": {
+      "bytes": 238,
+      "sha256": "2ec07bc6fc14d07b92f02ef98d245936c11ba72d981416e3bb49504d45e2b3e8"
+    },
+    "independent-red.json": {
+      "bytes": 229,
+      "sha256": "4ec76dcd6bce2f3b00daee756352c5d8b86600c44836d9119a1a1f102750f9c9"
+    },
+    "independent-repro-provenance.json": {
+      "bytes": 345,
+      "sha256": "ebb1a1c536e3644a1eaccd46d34fb53a04ed02ca45c36b3c9541d185cbb88a12"
+    },
+    "mongo-checks.json": {
+      "bytes": 5641,
+      "sha256": "7e4b949ee7e5b22c3612aa030abd7f77447bdef56c10a111044a42c8b836428d"
+    },
+    "mongo-harness.mjs": {
+      "bytes": 7924,
+      "sha256": "cd2afc6fc42be2652117fe4799acff095ecbf37b4737686c8677b208c9fa0351"
+    },
+    "paired-green.json": {
+      "bytes": 1982,
+      "sha256": "252478cd35cf5c263f8c075f90cfb0d12cc85a54cc37dfc351e32e1714ff94ea"
+    },
+    "parity.json": {
+      "bytes": 1425,
+      "sha256": "88818f8550add5545caa49a314275e38a4cda4925405559c969e1a540f00c7fe"
+    },
+    "proof-harness.mjs": {
+      "bytes": 2033,
+      "sha256": "f8f63a86be5e7083b76b402cc76d71df6d696c3b83983b8fae3de3c842a46e77"
+    },
+    "runtime-and-cleanup.json": {
+      "bytes": 3594,
+      "sha256": "f12d1fb6237d740ee4eab3e439b7697e1338742c2d3ea1c82c080f4c75a570a4"
+    },
+    "scripts.log": {
+      "bytes": 19593,
+      "sha256": "f47ba4651070f0d2a87ebb0b2c9e7dab375d173c69f5001f6e15150fdd0ade55"
+    },
+    "session-commands.jsonl.gz": {
+      "bytes": 14485,
+      "sha256": "9f6fb24df6a16202646c568978a067f3d41df1c372d49be058e9d00a18ea510d"
+    },
+    "types.log": {
+      "bytes": 61,
+      "sha256": "007c6cd71da267cccaa1b17890d21bce7ea0018c4ab291521626eaf3a505fa3f"
+    }
+  },
+  "tests": {
+    "pairedSyntheticResolver": 23,
+    "actualMongoHistoryAndSafety": 42,
+    "existingScripts": 86,
+    "typesLintFormat": "PASS"
+  },
+  "limits": "private/unimported; no live data/config/deploy; full issue open; real wire/election unexecuted"
+}

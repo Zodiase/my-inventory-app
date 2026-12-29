@@ -1,0 +1,87 @@
+{
+  "root": "/private/tmp/bd1fp-semantic-rs-JBt3et",
+  "source": "86425ad1304838c191e73f5b375692f964fecb67",
+  "uncommittedCandidate": true,
+  "sourceHashes": {
+    "meteor-app/server/agent/preparedMutationPrototype.ts": "f7e368a5e2140666ac24cea00e38c2e0ace9ddf24d56a13c669f98b3d7b9d3a6",
+    "meteor-app/server/agent/preparedMutationBackend.ts": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779",
+    "meteor-app/server/agent/resourceScope.ts": "9cc9a74306c08589b8edd365cfa2d372a5daf77094b172e058bc13f08c5e72ff",
+    "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+    "scripts/support/prepared-mutation-acceptance.cjs": "f5d78187df3d51dd4a97095ddc9aa42e72e520a38ef524bd2909d8ab763921ed",
+    "scripts/support/prepared-history-checks.cjs": "570226b358f2c70cb6d61a1b17c86b2523d22b225dc3624c5126b8bf8deaeb19",
+    "scripts/support/prepared-mutation-crash-child.cjs": "11117c41188fc10ca58df486bf985a9eab7998ca5bf235b22a5a65b6975cd516"
+  },
+  "fixtureIds": {
+    "rs": "4c6ae0c12b4c270b89d2801b89cfa3e6abac1ea43dff142ec9278b63c522583a",
+    "standalone": "05c585527796733ef080581be9dd185d8675165886247e3e9bc5c8d6dd4ff73e",
+    "test": "f63d78a513a27731ae419916c6dc62d82ce385411afbc633d5943186dc13b4f6"
+  },
+  "runtime": [
+    {
+      "id": "4c6ae0c12b4c270b89d2801b89cfa3e6abac1ea43dff142ec9278b63c522583a",
+      "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+      "network": "none",
+      "bindings": {},
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "cbf0ca0729f2ee82092bc238c1231d1cfaeb9bd3185de085186023d3cfc5d1b2",
+          "target": "/data/configdb",
+          "readWrite": true
+        },
+        {
+          "type": "volume",
+          "name": "8a4edb4da63e908d2f3486d3961799a8584109be2dfb8c843ab745d2841b0a6a",
+          "target": "/data/db",
+          "readWrite": true
+        }
+      ]
+    },
+    {
+      "id": "05c585527796733ef080581be9dd185d8675165886247e3e9bc5c8d6dd4ff73e",
+      "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+      "network": "container:4c6ae0c12b4c270b89d2801b89cfa3e6abac1ea43dff142ec9278b63c522583a",
+      "bindings": {},
+      "mounts": [
+        {
+          "type": "volume",
+          "name": "fae8b90da2b97e4431a7d443d4a382143934bb1c5724568e932a512c75a81622",
+          "target": "/data/configdb",
+          "readWrite": true
+        },
+        {
+          "type": "volume",
+          "name": "05b5309872e41795d769dd0895ebf08358a8e5d184308474328a4594f4c68f33",
+          "target": "/data/db",
+          "readWrite": true
+        }
+      ]
+    },
+    {
+      "id": "f63d78a513a27731ae419916c6dc62d82ce385411afbc633d5943186dc13b4f6",
+      "image": "sha256:1898d4a5faea00281665b4292384302bde068ebbb1cd953148dadcf09b24f56d",
+      "network": "container:4c6ae0c12b4c270b89d2801b89cfa3e6abac1ea43dff142ec9278b63c522583a",
+      "bindings": {},
+      "mounts": [
+        {
+          "type": "bind",
+          "target": "/deps",
+          "readWrite": false
+        },
+        {
+          "type": "bind",
+          "target": "/fixture",
+          "readWrite": false
+        }
+      ]
+    }
+  ],
+  "testExit": 0,
+  "stderr": "(node:1) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)",
+  "cleanup": {
+    "ownedFixturesRemoved": true,
+    "noPublishedPorts": true,
+    "noHouseholdConnections": true,
+    "ownedAnonymousVolumesRemoved": 4
+  }
+}

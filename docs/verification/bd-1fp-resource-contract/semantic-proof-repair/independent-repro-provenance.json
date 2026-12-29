@@ -1,0 +1,8 @@
+{
+  "scriptPath": "/private/tmp/verify-86425-proof.cjs",
+  "sha256": "1d1ee6b5ca0cf046154efbbf0f54107525b6212b76153b9314cf8b1694af394e",
+  "unchangedIndependentProbe": true,
+  "redReference": "86425ad",
+  "green": "current candidate",
+  "mechanism": "actual compiled resolver with synthetic read-only store, NOT Mongo or admin-security proof"
+}

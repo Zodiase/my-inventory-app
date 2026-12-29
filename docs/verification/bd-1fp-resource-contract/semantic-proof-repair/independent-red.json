@@ -1,0 +1,1 @@
+{"results":[{"case":"completed history phase domain","outcome":"completed"},{"case":"completed history phase begin","outcome":"completed"}],"limits":"actual resolver on synthetic read-only store; no Mongo or candidate mutation"}

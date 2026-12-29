@@ -1,0 +1,17 @@
+{
+  "runtimeSourceHashesMatch": true,
+  "pairedResolverSourceHashesMatch": true,
+  "unchangedFrom86425ad": {
+    "meteor-app/server/agent/backend.ts": "0dccb433c74f1ce10df54870241d7f2747af1fa63b9fd9545c949763b5cf43f2",
+    "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+    "meteor-app/server/agent/http.ts": "092776bdabd46c314e42ca6f98e69ccb502f1daa90937de71e324618cb0f17b6",
+    "meteor-app/server/main.ts": "25c7cbbfe7951c7effd9a23c768368686fd09c8a8e47feda1c1dd133eb7fba74",
+    "meteor-app/server/agent/resourceScope.ts": "9cc9a74306c08589b8edd365cfa2d372a5daf77094b172e058bc13f08c5e72ff",
+    "meteor-app/server/agent/preparedMutationBackend.ts": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779",
+    "scripts/support/prepared-mutation-acceptance.cjs": "f5d78187df3d51dd4a97095ddc9aa42e72e520a38ef524bd2909d8ab763921ed",
+    "scripts/support/prepared-history-checks.cjs": "570226b358f2c70cb6d61a1b17c86b2523d22b225dc3624c5126b8bf8deaeb19",
+    "scripts/support/prepared-mutation-crash-child.cjs": "11117c41188fc10ca58df486bf985a9eab7998ca5bf235b22a5a65b6975cd516",
+    "scripts/support/prepared-mutation-negative.cjs": "88f96e2aadb6431eaba315aab957842758a2a33542a58a97517ec44063a21526"
+  },
+  "priorNegativeControls": "Not rerun: only read-proof validator semantics changed; atomic/CAS/release paths unchanged,42 safety/history suite rerun"
+}
