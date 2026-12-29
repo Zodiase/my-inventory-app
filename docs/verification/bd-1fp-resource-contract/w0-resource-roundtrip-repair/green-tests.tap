@@ -1,0 +1,250 @@
+TAP version 13
+# Subtest: held defaults/native calls and fake capability cannot activate native modules
+ok 1 - held defaults/native calls and fake capability cannot activate native modules
+  ---
+  duration_ms: 3.282625
+  type: 'test'
+  ...
+# Subtest: complete guarded composition measures before larger allocation and cleans exact five identities
+ok 2 - complete guarded composition measures before larger allocation and cleans exact five identities
+  ---
+  duration_ms: 13.287667
+  type: 'test'
+  ...
+# Subtest: owner external record mismatch rejects before ports
+ok 3 - owner external record mismatch rejects before ports
+  ---
+  duration_ms: 0.126042
+  type: 'test'
+  ...
+# Subtest: source external record mismatch rejects before ports
+ok 4 - source external record mismatch rejects before ports
+  ---
+  duration_ms: 0.124125
+  type: 'test'
+  ...
+# Subtest: bundle external record mismatch rejects before ports
+ok 5 - bundle external record mismatch rejects before ports
+  ---
+  duration_ms: 0.082584
+  type: 'test'
+  ...
+# Subtest: lease external record mismatch rejects before ports
+ok 6 - lease external record mismatch rejects before ports
+  ---
+  duration_ms: 0.082125
+  type: 'test'
+  ...
+# Subtest: cleanup external record mismatch rejects before ports
+ok 7 - cleanup external record mismatch rejects before ports
+  ---
+  duration_ms: 0.14875
+  type: 'test'
+  ...
+# Subtest: source-hash external record mismatch rejects before ports
+ok 8 - source-hash external record mismatch rejects before ports
+  ---
+  duration_ms: 0.0775
+  type: 'test'
+  ...
+# Subtest: shared native phase implementation permits only captured cleanup after run expiry
+ok 9 - shared native phase implementation permits only captured cleanup after run expiry
+  ---
+  duration_ms: 0.271417
+  type: 'test'
+  ...
+# Subtest: unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+ok 10 - unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+  ---
+  duration_ms: 0.897
+  type: 'test'
+  ...
+# Subtest: late probe creation retains both volumes and unknown anchor without retry
+ok 11 - late probe creation retains both volumes and unknown anchor without retry
+  ---
+  duration_ms: 0.325291
+  type: 'test'
+  ...
+# Subtest: usage excess stops work before Mongo and never becomes a hard-quota claim
+ok 12 - usage excess stops work before Mongo and never becomes a hard-quota claim
+  ---
+  duration_ms: 0.922667
+  type: 'test'
+  ...
+# Subtest: interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+ok 13 - interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+  ---
+  duration_ms: 1.530292
+  type: 'test'
+  ...
+# Subtest: native boolean flip alone does not satisfy native result schema
+ok 14 - native boolean flip alone does not satisfy native result schema
+  ---
+  duration_ms: 0.063375
+  type: 'test'
+  ...
+# Subtest: native proof rejects route
+ok 15 - native proof rejects route
+  ---
+  duration_ms: 0.083583
+  type: 'test'
+  ...
+# Subtest: native proof rejects session
+ok 16 - native proof rejects session
+  ---
+  duration_ms: 0.079084
+  type: 'test'
+  ...
+# Subtest: native proof rejects causal-barrier
+ok 17 - native proof rejects causal-barrier
+  ---
+  duration_ms: 0.066875
+  type: 'test'
+  ...
+# Subtest: native proof rejects majority
+ok 18 - native proof rejects majority
+  ---
+  duration_ms: 0.061708
+  type: 'test'
+  ...
+# Subtest: native proof rejects ownership
+ok 19 - native proof rejects ownership
+  ---
+  duration_ms: 0.053583
+  type: 'test'
+  ...
+# Subtest: native proof rejects mock-evidence
+ok 20 - native proof rejects mock-evidence
+  ---
+  duration_ms: 0.049291
+  type: 'test'
+  ...
+# Subtest: native proof rejects commit
+ok 21 - native proof rejects commit
+  ---
+  duration_ms: 0.125458
+  type: 'test'
+  ...
+# Subtest: native proof rejects canary
+ok 22 - native proof rejects canary
+  ---
+  duration_ms: 0.150375
+  type: 'test'
+  ...
+# Subtest: synthetic native-schema positive control preserves exact transaction integer
+ok 23 - synthetic native-schema positive control preserves exact transaction integer
+  ---
+  duration_ms: 0.096
+  type: 'test'
+  ...
+# Subtest: MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+ok 24 - MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+  ---
+  duration_ms: 0.079791
+  type: 'test'
+  ...
+# Subtest: probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+ok 25 - probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+  ---
+  duration_ms: 0.315
+  type: 'test'
+  ...
+# Subtest: allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+ok 26 - allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+  ---
+  duration_ms: 0.315833
+  type: 'test'
+  ...
+# Subtest: actual native command phase classifier admits only captured cleanup targets
+ok 27 - actual native command phase classifier admits only captured cleanup targets
+  ---
+  duration_ms: 0.142375
+  type: 'test'
+  ...
+# Subtest: positive resource predicate rejects stale/provenance values and never sums shared free space
+ok 28 - positive resource predicate rejects stale/provenance values and never sums shared free space
+  ---
+  duration_ms: 1.9325
+  type: 'test'
+  ...
+# Subtest: layer/control/log accounting unknown or excess prevents Mongo allocation
+ok 29 - layer/control/log accounting unknown or excess prevents Mongo allocation
+  ---
+  duration_ms: 0.870167
+  type: 'test'
+  ...
+# Subtest: probe ownership snapshot rejects unknown resources and changed RO mounts
+ok 30 - probe ownership snapshot rejects unknown resources and changed RO mounts
+  ---
+  duration_ms: 1.151208
+  type: 'test'
+  ...
+# Subtest: missing volume-nocopy prevents probe start and larger allocation
+ok 31 - missing volume-nocopy prevents probe start and larger allocation
+  ---
+  duration_ms: 0.222833
+  type: 'test'
+  ...
+# Subtest: payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+ok 32 - payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+  ---
+  duration_ms: 0.514167
+  type: 'test'
+  ...
+# Subtest: bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+ok 33 - bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+  ---
+  duration_ms: 0.2355
+  type: 'test'
+  ...
+# Subtest: new driver telemetry captures adapter hook barrier separately from first snapshot read
+ok 34 - new driver telemetry captures adapter hook barrier separately from first snapshot read
+  ---
+  duration_ms: 0.772709
+  type: 'test'
+  ...
+# Subtest: actual usage-meter implementation has no backlog and latches timeout before stopping workload
+ok 35 - actual usage-meter implementation has no backlog and latches timeout before stopping workload
+  ---
+  duration_ms: 0.137
+  type: 'test'
+  ...
+# Subtest: actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+ok 36 - actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+  ---
+  duration_ms: 6.68575
+  type: 'test'
+  ...
+# Subtest: version exports new closed nonsecret copies; published versions cannot be mutated
+ok 37 - version exports new closed nonsecret copies; published versions cannot be mutated
+  ---
+  duration_ms: 2.255
+  type: 'test'
+  ...
+# Subtest: identity observations reject nonroot/groups/capability/mapping and read-denial drift
+ok 38 - identity observations reject nonroot/groups/capability/mapping and read-denial drift
+  ---
+  duration_ms: 0.1215
+  type: 'test'
+  ...
+# Subtest: all three proposed roots are RO with explicit UID and no privileged fallback
+ok 39 - all three proposed roots are RO with explicit UID and no privileged fallback
+  ---
+  duration_ms: 2.095709
+  type: 'test'
+  ...
+# Subtest: actual probe producer/consumer roundtrip carries lstat uid/gid/mode in both phases
+ok 40 - actual probe producer/consumer roundtrip carries lstat uid/gid/mode in both phases
+  ---
+  duration_ms: 1.414917
+  type: 'test'
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 40
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.14675

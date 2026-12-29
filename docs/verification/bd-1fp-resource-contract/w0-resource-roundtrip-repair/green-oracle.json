@@ -1,0 +1,15 @@
+{
+  "phase": "green",
+  "originalSha256": "b6a136e13fc399a3e89bf78e80e20bf8addbe8883f8bf584e4ac2087600ebc14",
+  "bodyUnchanged": true,
+  "reportWriteRedirectOnly": true,
+  "resourceRequireRemappedOnly": true,
+  "originalOracleExpectsBug": true,
+  "bugStillDetected": false,
+  "bugAssertionInverted": true,
+  "oracleExit": 1,
+  "actualRuntimeExecuted": false,
+  "driverLoaded": false,
+  "sourceChanged": false,
+  "interpretation": "Original bug-expecting assertion now fails because repaired producer is accepted; separate actual roundtrip GREEN validates repaired behavior without field injection."
+}

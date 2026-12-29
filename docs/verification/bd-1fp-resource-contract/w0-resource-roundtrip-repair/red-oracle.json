@@ -1,0 +1,15 @@
+{
+  "phase": "red",
+  "originalSha256": "b6a136e13fc399a3e89bf78e80e20bf8addbe8883f8bf584e4ac2087600ebc14",
+  "bodyUnchanged": true,
+  "reportWriteRedirectOnly": true,
+  "resourceRequireRemappedOnly": false,
+  "originalOracleExpectsBug": true,
+  "bugStillDetected": true,
+  "bugAssertionInverted": false,
+  "oracleExit": 0,
+  "actualRuntimeExecuted": false,
+  "driverLoaded": false,
+  "sourceChanged": false,
+  "interpretation": "Original unchanged oracle recognizes both initial and later malformed producer outputs."
+}

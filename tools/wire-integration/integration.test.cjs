@@ -329,27 +329,18 @@ function fixture(tweak = {}) {
         availableBytes: '20000000000',
         measuredAt: time,
     });
-    ports.probe = async (id, initial) => ({
-        schema: 'w0-probe/v1',
-        ...context(),
-        measuredAt: time,
-        identity: fakeIdentity('/usr/local/bin/node'),
-        memory: {
-            source: '/proc/meminfo:MemAvailable:kB',
-            availableBytes: state.memory ?? '8000000000',
-            cgroupCapBytes: '268435456',
-        },
-        volumes: ['data', 'config'].map((role, n) => ({
-            role,
-            path: '/probe-' + role,
-            mountId: String(10 + n),
-            availableBytes: '20000000000',
-            empty: initial ? true : null,
-            uid: 0,
-            gid: 0,
-            mode: '755',
-        })),
-    });
+    ports.probe = async (id, initial) => {
+        const input = probeIO();
+        input.io.now = () => time;
+        if (state.memory !== undefined) {
+            const read = input.io.readText;
+            input.io.readText = async (path, ...args) =>
+                path === '/proc/meminfo'
+                    ? 'MemAvailable: ' + (BigInt(state.memory) / 1024n || 1n).toString() + ' kB\n'
+                    : read(path, ...args);
+        }
+        return require('./resources.cjs').observeProbe(input.io, context(), { empty: initial });
+    };
     ports.usage = async () => ({
         schema: 'w0-usage/v1',
         owner: OWNER,
@@ -1300,4 +1291,62 @@ test('all three proposed roots are RO with explicit UID and no privileged fallba
         assert(!c.args.includes('--pid=host'));
     }
     assert(creates.find((c) => c.args.includes(`inventory-wire-w0-${OWNER}-mongo`)).args.includes('--nounixsocket'));
+});
+
+test('actual probe producer/consumer roundtrip carries lstat uid/gid/mode in both phases', async () => {
+    const { observeProbe, positiveResources } = require('./resources.cjs'),
+        hash = HASH,
+        ctx = {
+            owner: OWNER,
+            recordHash: hash,
+            bundleManifest: hash,
+            anchorId: hash,
+            ownershipHash: hash,
+            kind: 'guarded-mock',
+        };
+    const host = {
+        kind: ctx.kind,
+        socket: SOCKET,
+        socketLinkHash: hash,
+        daemonPidHash: hash,
+        provenance: 'settings.DataFolder+active-backend-file+socket-lsof',
+        backingPathHash: hash,
+        settingsHash: hash,
+        openByBackend: true,
+        availableBytes: '20000000000',
+        measuredAt: 100,
+    };
+    for (const empty of [true, false])
+        for (const observedMode of [0o755n, 0o700n]) {
+            const input = probeIO(),
+                lstat = input.io.lstat;
+            input.io.lstat = async (path) => ({ ...(await lstat(path)), mode: observedMode });
+            const actual = await observeProbe(input.io, ctx, { empty });
+            for (const volume of actual.volumes) {
+                const stat = await input.io.lstat(volume.path);
+                assert.equal(volume.uid, Number(stat.uid));
+                assert.equal(volume.gid, Number(stat.gid));
+                assert.equal(volume.mode, (stat.mode & 0o777n).toString(8));
+            }
+            assert.equal(positiveResources(actual, host, ctx, 100, { requireEmpty: empty }).positive, true);
+            for (const index of [0, 1])
+                for (const [field, bad] of [
+                    ['uid', 1],
+                    ['gid', 1],
+                    ['mode', '777'],
+                ]) {
+                    const removed = structuredClone(actual);
+                    delete removed.volumes[index][field];
+                    assert.throws(
+                        () => positiveResources(removed, host, ctx, 100, { requireEmpty: empty }),
+                        (e) => e.code === 'resource_unavailable'
+                    );
+                    const invalid = structuredClone(actual);
+                    invalid.volumes[index][field] = bad;
+                    assert.throws(
+                        () => positiveResources(invalid, host, ctx, 100, { requireEmpty: empty }),
+                        (e) => e.code === 'resource_unavailable'
+                    );
+                }
+        }
 });

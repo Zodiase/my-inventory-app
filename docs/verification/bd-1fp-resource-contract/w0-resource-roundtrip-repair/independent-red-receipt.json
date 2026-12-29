@@ -1,0 +1,17 @@
+{
+  "head": "838d2a986c0a4c9866f30bd03f35e8a4278de719",
+  "nativeExecuted": false,
+  "driverLoaded": false,
+  "source": 18,
+  "unchangedExisting": 27,
+  "artifactMappings": 34,
+  "bundle": {
+    "fileCount": 245,
+    "bytes": 3114147,
+    "manifestHash": "d55f5b46b8628ff88b93ae3ad533571986e7f25c31f58be1223a7ce443962343",
+    "filesIncludingManifest": 246,
+    "readonlyDirectories": 46
+  },
+  "compiledComparisons": 5,
+  "finding": "Both initial and later unchanged producer outputs rejected; adding observed uid/gid/mode alone passes; omission controls reject."
+}

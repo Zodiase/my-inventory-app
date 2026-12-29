@@ -45,7 +45,16 @@ async function observeProbe(io, context, { empty = true } = {}) {
             if (empty && (await io.listBounded(path, 1)).length !== 0) fail();
             const fs = await io.statfs(path);
             if (fs.type !== 0xef53n) fail();
-            volumes.push({ role, path, mountId: parts[0], availableBytes: freeBytes(fs), empty: empty ? true : null });
+            volumes.push({
+                role,
+                path,
+                mountId: parts[0],
+                availableBytes: freeBytes(fs),
+                empty: empty ? true : null,
+                uid: Number(stat.uid),
+                gid: Number(stat.gid),
+                mode: (stat.mode & 0o777n).toString(8),
+            });
         }
         if (volumes[0].mountId === volumes[1].mountId) fail();
         return {

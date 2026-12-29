@@ -1,0 +1,326 @@
+TAP version 13
+# Subtest: held defaults/native calls and fake capability cannot activate native modules
+ok 1 - held defaults/native calls and fake capability cannot activate native modules
+  ---
+  duration_ms: 3.904833
+  type: 'test'
+  ...
+# Subtest: complete guarded composition measures before larger allocation and cleans exact five identities
+not ok 2 - complete guarded composition measures before larger allocation and cleans exact five identities
+  ---
+  duration_ms: 15.495459
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:512:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+
+    + 'failed'
+    - 'completed'
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'completed'
+  actual: 'failed'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:515:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: owner external record mismatch rejects before ports
+ok 3 - owner external record mismatch rejects before ports
+  ---
+  duration_ms: 0.136958
+  type: 'test'
+  ...
+# Subtest: source external record mismatch rejects before ports
+ok 4 - source external record mismatch rejects before ports
+  ---
+  duration_ms: 0.12025
+  type: 'test'
+  ...
+# Subtest: bundle external record mismatch rejects before ports
+ok 5 - bundle external record mismatch rejects before ports
+  ---
+  duration_ms: 0.122583
+  type: 'test'
+  ...
+# Subtest: lease external record mismatch rejects before ports
+ok 6 - lease external record mismatch rejects before ports
+  ---
+  duration_ms: 0.079542
+  type: 'test'
+  ...
+# Subtest: cleanup external record mismatch rejects before ports
+ok 7 - cleanup external record mismatch rejects before ports
+  ---
+  duration_ms: 0.15725
+  type: 'test'
+  ...
+# Subtest: source-hash external record mismatch rejects before ports
+ok 8 - source-hash external record mismatch rejects before ports
+  ---
+  duration_ms: 0.080459
+  type: 'test'
+  ...
+# Subtest: shared native phase implementation permits only captured cleanup after run expiry
+ok 9 - shared native phase implementation permits only captured cleanup after run expiry
+  ---
+  duration_ms: 0.264375
+  type: 'test'
+  ...
+# Subtest: unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+ok 10 - unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+  ---
+  duration_ms: 1.431792
+  type: 'test'
+  ...
+# Subtest: late probe creation retains both volumes and unknown anchor without retry
+ok 11 - late probe creation retains both volumes and unknown anchor without retry
+  ---
+  duration_ms: 0.3395
+  type: 'test'
+  ...
+# Subtest: usage excess stops work before Mongo and never becomes a hard-quota claim
+ok 12 - usage excess stops work before Mongo and never becomes a hard-quota claim
+  ---
+  duration_ms: 0.522833
+  type: 'test'
+  ...
+# Subtest: interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+not ok 13 - interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+  ---
+  duration_ms: 0.729167
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:616:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    0 !== 1
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:620:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: native boolean flip alone does not satisfy native result schema
+ok 14 - native boolean flip alone does not satisfy native result schema
+  ---
+  duration_ms: 0.133333
+  type: 'test'
+  ...
+# Subtest: native proof rejects route
+ok 15 - native proof rejects route
+  ---
+  duration_ms: 0.245583
+  type: 'test'
+  ...
+# Subtest: native proof rejects session
+ok 16 - native proof rejects session
+  ---
+  duration_ms: 0.146542
+  type: 'test'
+  ...
+# Subtest: native proof rejects causal-barrier
+ok 17 - native proof rejects causal-barrier
+  ---
+  duration_ms: 0.066958
+  type: 'test'
+  ...
+# Subtest: native proof rejects majority
+ok 18 - native proof rejects majority
+  ---
+  duration_ms: 0.0705
+  type: 'test'
+  ...
+# Subtest: native proof rejects ownership
+ok 19 - native proof rejects ownership
+  ---
+  duration_ms: 0.050167
+  type: 'test'
+  ...
+# Subtest: native proof rejects mock-evidence
+ok 20 - native proof rejects mock-evidence
+  ---
+  duration_ms: 0.048708
+  type: 'test'
+  ...
+# Subtest: native proof rejects commit
+ok 21 - native proof rejects commit
+  ---
+  duration_ms: 0.442958
+  type: 'test'
+  ...
+# Subtest: native proof rejects canary
+ok 22 - native proof rejects canary
+  ---
+  duration_ms: 0.104667
+  type: 'test'
+  ...
+# Subtest: synthetic native-schema positive control preserves exact transaction integer
+ok 23 - synthetic native-schema positive control preserves exact transaction integer
+  ---
+  duration_ms: 0.230541
+  type: 'test'
+  ...
+# Subtest: MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+ok 24 - MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+  ---
+  duration_ms: 0.235875
+  type: 'test'
+  ...
+# Subtest: probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+ok 25 - probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+  ---
+  duration_ms: 0.450375
+  type: 'test'
+  ...
+# Subtest: allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+ok 26 - allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+  ---
+  duration_ms: 0.31
+  type: 'test'
+  ...
+# Subtest: actual native command phase classifier admits only captured cleanup targets
+ok 27 - actual native command phase classifier admits only captured cleanup targets
+  ---
+  duration_ms: 0.139333
+  type: 'test'
+  ...
+# Subtest: positive resource predicate rejects stale/provenance values and never sums shared free space
+not ok 28 - positive resource predicate rejects stale/provenance values and never sums shared free space
+  ---
+  duration_ms: 0.6485
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:854:1'
+  failureType: 'testCodeFailure'
+  error: 'Native W0 stopped: resource_unavailable'
+  code: 'resource_unavailable'
+  name: 'NativeHeld'
+  stack: |-
+    fail (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/resources.cjs:6:11)
+    positiveResources (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/resources.cjs:125:9)
+    TestContext.<anonymous> (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:861:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: layer/control/log accounting unknown or excess prevents Mongo allocation
+ok 29 - layer/control/log accounting unknown or excess prevents Mongo allocation
+  ---
+  duration_ms: 0.838666
+  type: 'test'
+  ...
+# Subtest: probe ownership snapshot rejects unknown resources and changed RO mounts
+ok 30 - probe ownership snapshot rejects unknown resources and changed RO mounts
+  ---
+  duration_ms: 0.597708
+  type: 'test'
+  ...
+# Subtest: missing volume-nocopy prevents probe start and larger allocation
+ok 31 - missing volume-nocopy prevents probe start and larger allocation
+  ---
+  duration_ms: 0.227
+  type: 'test'
+  ...
+# Subtest: payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+ok 32 - payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+  ---
+  duration_ms: 0.496125
+  type: 'test'
+  ...
+# Subtest: bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+ok 33 - bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+  ---
+  duration_ms: 0.247291
+  type: 'test'
+  ...
+# Subtest: new driver telemetry captures adapter hook barrier separately from first snapshot read
+ok 34 - new driver telemetry captures adapter hook barrier separately from first snapshot read
+  ---
+  duration_ms: 1.077334
+  type: 'test'
+  ...
+# Subtest: actual usage-meter implementation has no backlog and latches timeout before stopping workload
+ok 35 - actual usage-meter implementation has no backlog and latches timeout before stopping workload
+  ---
+  duration_ms: 0.14475
+  type: 'test'
+  ...
+# Subtest: actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+ok 36 - actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+  ---
+  duration_ms: 7.339292
+  type: 'test'
+  ...
+# Subtest: version exports new closed nonsecret copies; published versions cannot be mutated
+ok 37 - version exports new closed nonsecret copies; published versions cannot be mutated
+  ---
+  duration_ms: 1.219916
+  type: 'test'
+  ...
+# Subtest: identity observations reject nonroot/groups/capability/mapping and read-denial drift
+ok 38 - identity observations reject nonroot/groups/capability/mapping and read-denial drift
+  ---
+  duration_ms: 0.091791
+  type: 'test'
+  ...
+# Subtest: all three proposed roots are RO with explicit UID and no privileged fallback
+not ok 39 - all three proposed roots are RO with explicit UID and no privileged fallback
+  ---
+  duration_ms: 0.445292
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:1282:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    1 !== 3
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:1286:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: actual probe producer/consumer roundtrip carries lstat uid/gid/mode in both phases
+not ok 40 - actual probe producer/consumer roundtrip carries lstat uid/gid/mode in both phases
+  ---
+  duration_ms: 0.15675
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:1296:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    undefined !== 0
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/private/tmp/inventory-bd-1fp-wire-resource-repair/tools/wire-integration/integration.test.cjs:1327:24)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..40
+# tests 40
+# suites 0
+# pass 35
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 102.212958
