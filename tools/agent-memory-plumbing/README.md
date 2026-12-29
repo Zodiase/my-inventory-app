@@ -1,6 +1,6 @@
 # Fixed-memory adapter preparation
 
-Portable curation on verified master `3b7f11b`; functional source bytes remain exact to accepted `7319392`. Historical 74 references below are fragment provenance, not inclusion of its runtime CAS patch. Compiler/test paths are repository-relative; no native or runtime integration is added.
+Portable curation on verified master `3b7f11b`; the initial public projection retained accepted `7319392` bytes. The PR200 follow-up narrowly repairs Date/array validation and confirmation; it is no longer byte-identical to that historical input. Historical 74 references below are fragment provenance, not inclusion of its runtime CAS patch. Compiler/test paths are repository-relative; no native or runtime integration is added.
 
 UNIMPORTED SOURCE/MOCK prototype. This cannot connect to Mongo. Default/native
 modes return HELD before reading fixture/context properties or constructing ports.
@@ -81,10 +81,22 @@ inferred from memory handles. Before any real adapter: exact effective versions,
 logical invocation versus internal retries, server dedup, concerns, causal
 ordering, EJSON/BSON transforms, observer/refresh/search scheduling, interruption,
 restart/admission and durability all remain UNEXECUTED gates. The memory module imports no eligibility component or running application;
-portable test composition separately loads accepted e586. W0 remains withdrawn pending direct
+portable test composition separately loads the current hash-pinned eligibility derived from historical e586. W0 remains withdrawn pending direct
 user approval; this prototype is not a workaround.
 
 See the public [validation and scope note](../../docs/AGENT_SOURCE_TOOLS.md).
 Detailed local receipts remain outside this public projection. The fixed memory
 suite is wired into Script tests; there is no application runtime or public schema
 integration.
+
+## PR200 validation boundary follow-up
+
+Dates must be ordinary valid Dates with NO own string or symbol keys; timestamp
+comparisons use the intrinsic Date operation without reading a supplied method.
+Array subclasses are rejected before cloning. Plain dense/empty/sparse arrays
+and enumerable extra data properties remain supported. Confirmation compares
+all admitted own keys (including length and index presence) and nested values,
+so an extra-property edit or undefined↔hole change after confirmation denies
+before any release command and retains the synthetic owner. No normalization or
+real release authority is added. New paired controls extend the memory suite
+from60 to77 cases. All outcomes remain runtimeProof false.

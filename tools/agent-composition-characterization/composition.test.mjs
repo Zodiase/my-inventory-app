@@ -134,8 +134,8 @@ const trace = (f) =>
     }));
 
 test('actual frozen sources loaded by exact pins, no substituted component functions', () => {
-    assert.equal(pins.memory.sha256, 'b749f0f4e59ab4892afd6362e6a240b1cb12240bea5bcbe50596ac0c82f9cf47');
-    assert.equal(pins.eligibility.sha256, '87fe2d408a716aeb6a5c6eb9a5267f371819d6e3fc93f132943e97465d15a398');
+    assert.equal(pins.memory.sha256, '941ad6231a822567b5d757b13c9f4a5399c60fcde4b7f01406707da78ec4aecf');
+    assert.equal(pins.eligibility.sha256, '3ce83627d9da88b1bcf54587cd96157d1c7db7307b4e5e6baf0f3f461578303a');
     assert.equal(typeof memory.prepareMemoryPlumbing, 'function');
     assert.equal(typeof eligibility.storedTerminalEligibility, 'function');
 });

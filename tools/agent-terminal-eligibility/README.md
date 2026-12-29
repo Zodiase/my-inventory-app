@@ -1,6 +1,6 @@
 # Stored terminal semantics — isolated pure candidate
 
-Portable curation on verified master `3b7f11b`; functional source bytes remain exact to accepted `e586361`. Historical 74 references below are fragment provenance, not inclusion of its runtime CAS patch. Compiler/test paths are repository-relative; no native or runtime integration is added.
+Portable curation on verified master `3b7f11b`; the initial public projection retained accepted `e586361` bytes. The PR200 follow-up narrowly rejects decorated Dates using intrinsic timestamp validation, so current source is not byte-identical to that historical input. Historical 74 references below are fragment provenance, not inclusion of its runtime CAS patch. Compiler/test paths are repository-relative; no native or runtime integration is added.
 
 This directory is UNIMPORTED by the application. It has no adapter, proof-origin
 factory, trusted brand, ledger writes, release, replay, index scheduling, waiter,
@@ -102,3 +102,11 @@ no-write, pending, unknown or malformed unsequenced row is unpositioned and
 returns global through0, blockedAt null, reason ineligible. This corrects the
 4ae517b skip-before-validation defect without relaxing stored validation or
 changing positioned numeric blockers. Historical 4ae evidence stays unchanged.
+
+## PR200 Date boundary follow-up
+
+Only undecorated ordinary valid Dates are supported. Own string/symbol/function
+or accessor properties and Date subclasses fail before caller-owned methods are
+read. Intrinsic Date timestamps preserve ordinary Date epochs. Seven paired pure
+controls extend the eligibility suite from69 to76; no origin, durability, native
+or application authority is created. Existing prefix/semantic logic is unchanged.

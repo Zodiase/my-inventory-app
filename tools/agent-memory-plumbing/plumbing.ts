@@ -91,7 +91,7 @@ const validDate = (x: unknown): x is Date =>
     x instanceof Date &&
     !utilTypes.isProxy(x) &&
     Object.getPrototypeOf(x) === Date.prototype &&
-    Object.getOwnPropertyNames(x).length === 0 &&
+    Reflect.ownKeys(x).length === 0 &&
     Number.isFinite(Date.prototype.getTime.call(x));
 function data(input: unknown): boolean {
     const seen = new Set<object>();
@@ -102,6 +102,7 @@ function data(input: unknown): boolean {
         if (typeof x === 'number') return Number.isFinite(x);
         if (typeof x === 'object' && x !== null && utilTypes.isProxy(x)) return false;
         if (x instanceof Date) return validDate(x);
+        if (Array.isArray(x) && Object.getPrototypeOf(x) !== Array.prototype) return false;
         if (!object(x) && !Array.isArray(x)) return false;
         if (seen.has(x) || Object.getOwnPropertySymbols(x).length) return false;
         seen.add(x);
@@ -119,10 +120,18 @@ function clone<T>(x: T): T {
     return structuredClone(x);
 }
 function equal(a: unknown, b: unknown): boolean {
-    if (a instanceof Date || b instanceof Date) return validDate(a) && validDate(b) && a.getTime() === b.getTime();
+    if (a instanceof Date || b instanceof Date)
+        return validDate(a) && validDate(b) && Date.prototype.getTime.call(a) === Date.prototype.getTime.call(b);
     if (a === b) return true;
-    if (Array.isArray(a) || Array.isArray(b))
-        return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((x, i) => equal(x, b[i]));
+    if (Array.isArray(a) || Array.isArray(b)) {
+        if (!Array.isArray(a) || !Array.isArray(b)) return false;
+        // Include length, index presence and admitted extra properties, including nested arrays.
+        const keys = Reflect.ownKeys(a);
+        return (
+            keys.length === Reflect.ownKeys(b).length &&
+            keys.every((key) => Object.hasOwn(b, key) && equal(Reflect.get(a, key), Reflect.get(b, key)))
+        );
+    }
     if (!object(a) || !object(b)) return false;
     const keys = Object.keys(a);
     return keys.length === Object.keys(b).length && keys.every((k) => Object.hasOwn(b, k) && equal(a[k], b[k]));

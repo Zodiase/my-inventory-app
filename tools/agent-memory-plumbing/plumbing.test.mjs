@@ -420,3 +420,95 @@ test('matched1 modified0 stays full raw data, never numeric zero', async () => {
     });
     assert.equal(out.runtimeProof, false);
 });
+
+// PR200: validate supported representations before cloning; never silently erase shape.
+for (const decoration of ['string', 'symbol', 'function', 'accessor'])
+    test('Date decoration denied without supplied method reads: ' + decoration, () => {
+        const f = fixture();
+        let reads = 0;
+        const value = f.seed.item.createdAt;
+        if (decoration === 'string') value.note = 'synthetic';
+        if (decoration === 'symbol') value[Symbol('synthetic')] = 'value';
+        if (decoration === 'function')
+            value.extra = () => {
+                reads++;
+                return 0;
+            };
+        if (decoration === 'accessor')
+            Object.defineProperty(value, 'getTime', {
+                get() {
+                    reads++;
+                    return Date.prototype.getTime;
+                },
+            });
+        assert.deepEqual(api.createMemoryFixture(MODE, f.seed), denied);
+        assert.equal(reads, 0);
+    });
+test('ordinary Date and ordinary array are preserved; Array subclass is denied before clone', () => {
+    const f = fixture();
+    assert.equal(
+        Date.prototype.getTime.call(inspect(f).item.createdAt),
+        Date.prototype.getTime.call(f.seed.item.createdAt)
+    );
+    assert.equal(Object.getPrototypeOf(inspect(f).item.tagIds), Array.prototype);
+    class SyntheticArray extends Array {}
+    f.seed.item.tagIds = new SyntheticArray('synthetic-tag');
+    assert.deepEqual(api.createMemoryFixture(MODE, f.seed), denied);
+});
+for (const shape of ['dense', 'empty', 'sparse', 'extra', 'undefined'])
+    test('unchanged admitted array shape confirms before memory release: ' + shape, async () => {
+        const f = fixture();
+        const rows =
+            shape === 'dense'
+                ? ['synthetic']
+                : shape === 'undefined'
+                  ? [undefined]
+                  : shape === 'sparse'
+                    ? new Array(1)
+                    : [];
+        if (shape === 'extra') rows.extra = { nested: 'synthetic' };
+        f.c.terminal.releaseObservations = rows;
+        assert.equal((await f.p.terminalWriteAndReadback(f.c)).state, 'observed-memory');
+        const stored = inspect(f).event.releaseObservations;
+        assert.deepEqual(stored, rows);
+        assert.deepEqual(Reflect.ownKeys(stored), Reflect.ownKeys(rows));
+        assert.equal(Object.getPrototypeOf(stored), Array.prototype);
+        assert.equal((await f.p.releaseAndObserve(f.c)).state, 'observed-memory');
+        assert.equal(inspect(f).owner, null);
+    });
+for (const change of [
+    'add-extra',
+    'change-extra',
+    'delete-extra',
+    'undefined-to-hole',
+    'hole-to-undefined',
+    'indexed-value',
+    'nested-extra',
+])
+    test('changed confirmed array shape denies before any release command: ' + change, async () => {
+        const f = fixture();
+        const rows =
+            change === 'undefined-to-hole'
+                ? [undefined]
+                : change === 'hole-to-undefined'
+                  ? new Array(1)
+                  : change === 'indexed-value'
+                    ? ['before']
+                    : [];
+        if (['change-extra', 'delete-extra'].includes(change)) rows.extra = 'before';
+        if (change === 'nested-extra') rows.extra = { nested: [] };
+        f.c.terminal.releaseObservations = rows;
+        assert.equal((await f.p.terminalWriteAndReadback(f.c)).state, 'observed-memory');
+        const beforeCalls = inspect(f).calls.length;
+        if (change === 'add-extra') rows.extra = 'after';
+        if (change === 'change-extra') rows.extra = 'after';
+        if (change === 'delete-extra') delete rows.extra;
+        if (change === 'undefined-to-hole') delete rows[0];
+        if (change === 'hole-to-undefined') rows[0] = undefined;
+        if (change === 'indexed-value') rows[0] = 'after';
+        if (change === 'nested-extra') rows.extra.nested.extra = 'after';
+        assert.deepEqual(await f.p.releaseAndObserve(f.c), denied);
+        const after = inspect(f);
+        assert.equal(after.calls.length, beforeCalls);
+        assert.equal(after.owner, 'original-request');
+    });

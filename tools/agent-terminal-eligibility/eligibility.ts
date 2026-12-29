@@ -17,7 +17,11 @@ const record = (x: unknown): x is Row =>
     x !== null &&
     !Array.isArray(x) &&
     (Object.getPrototypeOf(x) === Object.prototype || Object.getPrototypeOf(x) === null);
-const date = (x: unknown): x is Date => x instanceof Date && Number.isFinite(x.getTime());
+const date = (x: unknown): x is Date =>
+    x instanceof Date &&
+    Object.getPrototypeOf(x) === Date.prototype &&
+    Reflect.ownKeys(x).length === 0 &&
+    Number.isFinite(Date.prototype.getTime.call(x));
 const text = (x: unknown): x is string => typeof x === 'string' && x.trim().length > 0;
 const digest = (x: unknown): boolean => typeof x === 'string' && /^[a-f0-9]{64}$/u.test(x);
 const sequence = (x: unknown): x is number => typeof x === 'number' && Number.isSafeInteger(x) && x > 0;

@@ -7,7 +7,7 @@ node tools/source-tools/run.cjs
 ```
 
 The entry accepts NO arguments, source selectors, native flags, URI/config or
-caller-selected commands. It verifies exact accepted functional bytes and the
+caller-selected commands. It verifies exact pinned functional bytes and the
 project app package/lock/TypeScript package+entry pins, checks pure generation,
 then runs five fixed test files. Child processes use the current Node executable,
 fixed repository cwd, closed environment with compile cache disabled, and finite
@@ -21,14 +21,18 @@ library or unpublished commit object is needed to run the curated tests. Pins
 fail closed after dependency/source changes until separately reviewed updates.
 These are developer checks, not an authority/security sandbox for hostile code.
 
-Included accepted functional modules are byte-identical to e586361 eligibility/
-prefix,7319392 fixed-memory plumbing and fcb193e representation candidate, plus
-unchanged generated pure semantics. Current master `3b7f11b` has exactly the same
+The initial public projection was byte-identical to e586361 eligibility/prefix,
+7319392 fixed-memory plumbing and fcb193e representation. The PR200 follow-up
+changes only Date/array validation and exact memory confirmation in the first
+two modules, with paired tests and refreshed functional hash pins. acceptedHeads
+in the manifest now explicitly names HISTORICAL reviewed inputs, not a claim
+that repaired bytes match those commits. Representation and generated pure
+semantics remain unchanged. Current master `3b7f11b` has exactly the same
 four source fragments. Generator WHOLE-FILE provenance is refreshed to this
 master, including its different items.ts bytes; it does not pretend all of74
 matches. No two-file74 CAS runtime patch is included.
 
-The new layout runs 185 local tests:69 eligibility, 60 memory, 39 representation,
+The repaired layout runs209 local tests:76 eligibility,77 memory,39 representation,
 1 actual representation/semantic cross-gate and 16 composition cases. Fixed
 loaders read the actual curated modules in THIS checkout, verify import maps and
 hashes, and relocate only the one pure-helper import to verified bytes. No

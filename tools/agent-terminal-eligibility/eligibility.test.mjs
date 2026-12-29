@@ -461,3 +461,39 @@ test('unsequenced malformed legacy/pending/unknown globally blocks instead of ex
         }
     }
 });
+
+// PR200: an ordinary stored Date has no caller-owned methods, symbols or decorations.
+for (const decoration of ['string', 'symbol', 'function', 'getTime-accessor', 'toISOString-accessor', 'subclass'])
+    test('stored Date decoration rejected with zero accessor/function evaluation: ' + decoration, () => {
+        const e = success();
+        let reads = 0;
+        const value = e.createdAt;
+        if (decoration === 'string') value.note = 'synthetic';
+        if (decoration === 'symbol') value[Symbol('synthetic')] = 'value';
+        if (decoration === 'function')
+            value.extra = () => {
+                reads++;
+                return 0;
+            };
+        if (decoration.endsWith('-accessor'))
+            Object.defineProperty(value, decoration.slice(0, -9), {
+                get() {
+                    reads++;
+                    return () => 0;
+                },
+            });
+        if (decoration === 'subclass') {
+            class SyntheticDate extends Date {}
+            e.createdAt = new SyntheticDate(Date.prototype.getTime.call(value));
+        }
+        assert.equal(elig(e).eligible, false);
+        assert.equal(reads, 0);
+        assert.equal(prefix([e]).through, 0);
+        assert.equal(reads, 0);
+    });
+test('undecorated valid Date remains eligible and invalid Date is denied', () => {
+    const e = success();
+    assert.equal(elig(e).eligible, true);
+    e.createdAt = new Date(NaN);
+    assert.equal(elig(e).eligible, false);
+});
