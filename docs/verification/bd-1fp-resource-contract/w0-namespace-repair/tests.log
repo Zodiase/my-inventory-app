@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: no explicit run does no IO and never even reads supplied adapters
+ok 1 - no explicit run does no IO and never even reads supplied adapters
+  ---
+  duration_ms: 1.313917
+  type: 'test'
+  ...
+# Subtest: runtime mode and unknown options fail before any native adapter fallback
+ok 2 - runtime mode and unknown options fail before any native adapter fallback
+  ---
+  duration_ms: 0.267292
+  type: 'test'
+  ...
+# Subtest: default imports contain no native binding/process/filesystem fallback
+ok 3 - default imports contain no native binding/process/filesystem fallback
+  ---
+  duration_ms: 0.427041
+  type: 'test'
+  ...
+# Subtest: mock baseline captures ownership before starts/write, uses fixed no-publish plans, coherent snapshot and exact cleanup
+ok 4 - mock baseline captures ownership before starts/write, uses fixed no-publish plans, coherent snapshot and exact cleanup
+  ---
+  duration_ms: 6.314084
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: namespace
+ok 5 - preflight failclosed: namespace
+  ---
+  duration_ms: 0.098125
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: nonloopback
+ok 6 - preflight failclosed: nonloopback
+  ---
+  duration_ms: 0.098292
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: publish
+ok 7 - preflight failclosed: publish
+  ---
+  duration_ms: 0.054833
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: hash
+ok 8 - preflight failclosed: hash
+  ---
+  duration_ms: 0.188625
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: memory
+ok 9 - preflight failclosed: memory
+  ---
+  duration_ms: 0.231708
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: disk
+ok 10 - preflight failclosed: disk
+  ---
+  duration_ms: 0.248791
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: native
+ok 11 - preflight failclosed: native
+  ---
+  duration_ms: 0.106084
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: artifact
+ok 12 - preflight failclosed: artifact
+  ---
+  duration_ms: 0.095333
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: version
+ok 13 - preflight failclosed: version
+  ---
+  duration_ms: 0.049541
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: initialize
+ok 14 - known mock failure cleanup/redaction: initialize
+  ---
+  duration_ms: 0.419458
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: execute
+ok 15 - known mock failure cleanup/redaction: execute
+  ---
+  duration_ms: 0.619041
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: snapshotRead
+ok 16 - known mock failure cleanup/redaction: snapshotRead
+  ---
+  duration_ms: 1.006917
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: persistOwnership
+ok 17 - known mock failure cleanup/redaction: persistOwnership
+  ---
+  duration_ms: 0.092458
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: insideRunner
+ok 18 - known mock failure cleanup/redaction: insideRunner
+  ---
+  duration_ms: 0.284916
+  type: 'test'
+  ...
+# Subtest: unknown creation identity and foreign ownership retain, never remove by guessed name
+ok 19 - unknown creation identity and foreign ownership retain, never remove by guessed name
+  ---
+  duration_ms: 0.1415
+  type: 'test'
+  ...
+# Subtest: ownership drift at cleanup retains remaining mounts/dependencies instead of deleting them
+ok 20 - ownership drift at cleanup retains remaining mounts/dependencies instead of deleting them
+  ---
+  duration_ms: 0.67075
+  type: 'test'
+  ...
+# Subtest: deadline, disk budget, bypass, causal barrier and snapshot errors cannot pass W0
+ok 21 - deadline, disk budget, bypass, causal barrier and snapshot errors cannot pass W0
+  ---
+  duration_ms: 6.687292
+  type: 'test'
+  ...
+# Subtest: mock pass-through preserves bytes and pauses/resumes on socket pressure without dropping
+ok 22 - mock pass-through preserves bytes and pauses/resumes on socket pressure without dropping
+  ---
+  duration_ms: 0.206541
+  type: 'test'
+  ...
+# Subtest: unsupported streaming/exhaust is a capability failure, not silent pass-through
+ok 23 - unsupported streaming/exhaust is a capability failure, not silent pass-through
+  ---
+  duration_ms: 0.137375
+  type: 'test'
+  ...
+# Subtest: log schema refuses raw bytes, tokens and unallowlisted text without echo
+ok 24 - log schema refuses raw bytes, tokens and unallowlisted text without echo
+  ---
+  duration_ms: 0.08525
+  type: 'test'
+  ...
+# Subtest: fresh owner and owner reuse guards cannot fall through to unrelated fixtures
+ok 25 - fresh owner and owner reuse guards cannot fall through to unrelated fixtures
+  ---
+  duration_ms: 0.406459
+  type: 'test'
+  ...
+# Subtest: ambiguous absence after cleanup is retained as unknown, not treated as successful deletion
+ok 26 - ambiguous absence after cleanup is retained as unknown, not treated as successful deletion
+  ---
+  duration_ms: 0.477833
+  type: 'test'
+  ...
+# Subtest: client cleanup failures block baseline instead of returning a stale successful summary
+ok 27 - client cleanup failures block baseline instead of returning a stale successful summary
+  ---
+  duration_ms: 0.626958
+  type: 'test'
+  ...
+# Subtest: closing one idle pair does not confuse another pair outstanding correlation
+ok 28 - closing one idle pair does not confuse another pair outstanding correlation
+  ---
+  duration_ms: 0.215458
+  type: 'test'
+  ...
+# Subtest: empty non-array publishing metadata and inconsistent transaction logs are rejected
+ok 29 - empty non-array publishing metadata and inconsistent transaction logs are rejected
+  ---
+  duration_ms: 0.131333
+  type: 'test'
+  ...
+# Subtest: unknown owner absence cannot authorize fixture creation
+ok 30 - unknown owner absence cannot authorize fixture creation
+  ---
+  duration_ms: 0.05275
+  type: 'test'
+  ...
+# Subtest: raw inspection environment/mount extras are not copied into ownership receipts
+ok 31 - raw inspection environment/mount extras are not copied into ownership receipts
+  ---
+  duration_ms: 0.536084
+  type: 'test'
+  ...
+# Subtest: database namespace preserves the full owner and required prefix within61 bytes
+ok 32 - database namespace preserves the full owner and required prefix within61 bytes
+  ---
+  duration_ms: 0.056958
+  type: 'test'
+  ...
+# Subtest: closed owner-bound namespace and UTF8 byte guard reject malformed/over-limit preflight
+ok 33 - closed owner-bound namespace and UTF8 byte guard reject malformed/over-limit preflight
+  ---
+  duration_ms: 0.141042
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.823125

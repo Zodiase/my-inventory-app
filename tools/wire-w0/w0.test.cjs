@@ -8,7 +8,7 @@ const { createW0Preparation } = require('./runner.cjs');
 const { createBridge } = require('./bridge.cjs');
 const { runBaseline } = require('./scenario.cjs');
 const { createAudit } = require('./audit.cjs');
-const { PINS, ENDPOINTS, configFor, BOUNDS } = require('./config.cjs');
+const { PINS, ENDPOINTS, configFor, BOUNDS, namespaceValid, NAMESPACE_PREFIX, preflight } = require('./config.cjs');
 const { ROWS } = require('./witness.cjs');
 const OWNER = '12345678-1234-4123-8123-123456789abc',
     CANARY = 'SECRET-W0-CANARY';
@@ -717,4 +717,45 @@ test('raw inspection environment/mount extras are not copied into ownership rece
     assert.equal(r.status, 'mock-preparation-passed');
     assert(!JSON.stringify(r).includes(CANARY));
     assert(!JSON.stringify(f.calls.filter((c) => c.name === 'persistOwnership')).includes(CANARY));
+});
+
+test('database namespace preserves the full owner and required prefix within61 bytes', () => {
+    const owners = [OWNER, 'ffffffff-ffff-4fff-bfff-ffffffffffff'];
+    const names = owners.map((owner) => {
+        const c = configFor(owner);
+        assert.equal(c.namespace, NAMESPACE_PREFIX + owner.replaceAll('-', ''));
+        assert.equal(Buffer.byteLength(c.namespace, 'utf8'), 61);
+        assert(namespaceValid(c.namespace, owner));
+        return c.namespace;
+    });
+    assert.notEqual(names[0], names[1]);
+    assert(!namespaceValid(names[0], owners[1]));
+});
+test('closed owner-bound namespace and UTF8 byte guard reject malformed/over-limit preflight', () => {
+    const f = fake(),
+        c = configFor(OWNER);
+    const invalid = [
+        c.namespace + 'xx',
+        c.namespace + 'xxx',
+        c.namespace + 'xxxx',
+        NAMESPACE_PREFIX + '\u754c'.repeat(20),
+        NAMESPACE_PREFIX + 'a'.repeat(31),
+        c.namespace.toUpperCase(),
+        c.namespace.slice(0, -1) + 'z',
+    ];
+    for (const namespace of invalid) {
+        assert(!namespaceValid(namespace, OWNER));
+        assert.throws(
+            () => preflight({ ...c, namespace }, { ...f.validPreflight, namespace }),
+            (e) => e.code === 'ownership_preflight'
+        );
+    }
+    assert.throws(
+        () =>
+            preflight(c, {
+                ...f.validPreflight,
+                namespace: configFor('ffffffff-ffff-4fff-bfff-ffffffffffff').namespace,
+            }),
+        (e) => e.code === 'ownership_preflight'
+    );
 });

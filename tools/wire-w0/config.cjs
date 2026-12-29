@@ -45,11 +45,21 @@ const endpointValid = (value, expected) =>
     value.host === expected.host &&
     value.port === expected.port &&
     Object.keys(value).length === 2;
+const NAMESPACE_PREFIX = 'inventory_prepared_prototype_';
+const MAX_DATABASE_BYTES = 64;
+const namespaceValid = (namespace, owner) =>
+    ownerValid(owner) &&
+    typeof namespace === 'string' &&
+    /^inventory_prepared_prototype_[a-f0-9]{32}$/u.test(namespace) &&
+    Buffer.byteLength(namespace, 'utf8') < MAX_DATABASE_BYTES &&
+    namespace === NAMESPACE_PREFIX + owner.replaceAll('-', '');
 function configFor(owner) {
     if (!ownerValid(owner)) fail('invalid_owner');
+    const namespace = NAMESPACE_PREFIX + owner.replaceAll('-', '');
+    if (!namespaceValid(namespace, owner)) fail('ownership_preflight');
     return Object.freeze({
         owner,
-        namespace: 'inventory_prepared_prototype_wire_w0_' + owner.replaceAll('-', ''),
+        namespace,
         name: 'inventory-wire-w0-' + owner,
         endpoints: ENDPOINTS,
         pins: PINS,
@@ -57,7 +67,14 @@ function configFor(owner) {
     });
 }
 function preflight(config, report) {
-    if (!report || report.namespace !== config.namespace || report.freshOwner !== true) fail('ownership_preflight');
+    if (
+        !namespaceValid(config.namespace, config.owner) ||
+        !report ||
+        !namespaceValid(report.namespace, config.owner) ||
+        report.namespace !== config.namespace ||
+        report.freshOwner !== true
+    )
+        fail('ownership_preflight');
     if (!endpointValid(report.bridge, ENDPOINTS.bridge) || !endpointValid(report.mongo, ENDPOINTS.mongo))
         fail('endpoint_preflight');
     if (!Array.isArray(report.publishedPorts) || report.publishedPorts.length !== 0 || report.network !== 'none')
@@ -139,4 +156,17 @@ function plans(config, anchorId, volumes = []) {
         },
     });
 }
-module.exports = { PINS, ENDPOINTS, BOUNDS, W0Error, fail, digest, identity, configFor, preflight, plans };
+module.exports = {
+    namespaceValid,
+    NAMESPACE_PREFIX,
+    PINS,
+    ENDPOINTS,
+    BOUNDS,
+    W0Error,
+    fail,
+    digest,
+    identity,
+    configFor,
+    preflight,
+    plans,
+};

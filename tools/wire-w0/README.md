@@ -16,7 +16,10 @@ ports are trusted mock code, not an OS security boundary or authentication of
 arbitrary caller-supplied JavaScript. No native adapter is bundled in this stage.
 
 Only run/mode/owner are options: no URI, credentials, live project, config path,
-network or image selectors. The owner derives a fixed synthetic namespace/name.
+network or image selectors. The namespace is inventory*prepared_prototype* plus the FULL32 owner hex
+characters (61 UTF8 bytes); there is no UUID truncation or weaker writer prefix.
+Generation and preflight enforce that exact owner-bound shape and the less-than64
+byte database-name limit. Fixture names keep the full hyphenated owner.
 All endpoints are fixed loopback27017/28017 INSIDE the future isolated fixture;
 they are not a user-facing app link. Configuration pins codec/writer source,
 Mongo driver4.17.2, BSON4.7.2 and retained immutable Mongo/Node image digests.
@@ -106,3 +109,7 @@ contract only -> separate W1 single-reply-loss gate. No W2-W6/election/quorum,
 production route/writer deployment, migration or household authority follows.
 Official mechanism references remain in the accepted Home wire-planv2; this
 stage implements mock contracts, not new claims about Mongo failure semantics.
+
+Namespace correction to historical e60: its longer wire_w0 marker produced69
+bytes. The repair is source/mock-only; no database was created or renamed.
+Reference: [MongoDB database-name limit](https://www.mongodb.com/docs/manual/reference/limits/#mongodb-limit-Length-of-Database-Names).
