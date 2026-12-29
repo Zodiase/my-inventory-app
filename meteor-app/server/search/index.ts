@@ -38,6 +38,11 @@ const stringValues = (properties: PropertyValues | undefined): string[] =>
         properties?.warranty,
         properties?.condition,
         properties?.fixtureType,
+        ...(properties?.macAddresses ?? []).flatMap(({ label, address }) => [
+            label,
+            address,
+            address.replace(/:/gu, ''),
+        ]),
     ].filter((value): value is string => typeof value === 'string' && value !== '');
 
 const toSearchDocument = (item: InventoryItem): SearchDocument => ({

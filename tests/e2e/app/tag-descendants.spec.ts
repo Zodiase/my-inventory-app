@@ -5,7 +5,7 @@ import { getSearchUrl } from '../../../meteor-app/imports/ui/searchUrlState';
 const syntheticToken = process.env.INVENTORY_AGENT_TOKEN ?? 'inventory-playwright-synthetic-agent-token';
 type Readback = { item: { _id: string; tagIds: string[]; containerId?: string } };
 
-async function seed(page: Page) {
+async function seed(page: Page, withDeviceDetails = false) {
     const tag = async (name: string, parentTagId = '') =>
         await callMeteorMethod<string>(page, 'tags.createTag', { name, parentTagId });
     const electronics = await tag('Electronics');
@@ -31,7 +31,22 @@ async function seed(page: Page) {
     ];
     const items = [];
     for (const definition of definitions) {
-        items.push({ _id: await callMeteorMethod<string>(page, 'createItem', definition), ...definition });
+        items.push({
+            _id: await callMeteorMethod<string>(page, 'createItem', {
+                ...definition,
+                ...(withDeviceDetails
+                    ? {
+                          properties: {
+                              make: 'Harbor',
+                              model: 'Harbor ZX-04 [studio]',
+                              serialNumber: '00001234',
+                              macAddresses: [{ label: 'Ethernet', address: 'AA:BB:CC:DD:EE:FF' }],
+                          },
+                      }
+                    : {}),
+            }),
+            ...definition,
+        });
     }
     return { electronics, audio, headphones, wireless, video, clothes, roomA, roomB, items };
 }
@@ -178,4 +193,45 @@ test('parent-only publication includes descendants without relying on the UI to 
     }, f.audio);
     // The publication retains all containers for breadcrumbs, as before.
     expect(ids).toEqual([...f.items.slice(0, 4).map((item) => item._id), f.roomA, f.roomB].sort());
+});
+
+test('parent filters compose with device literal searches, deduplication and physical scope', async ({ page }) => {
+    const f = await seed(page, true);
+    const expected = f.items
+        .slice(0, 4)
+        .map((item) => item._id)
+        .sort();
+    const included = { type: 'tagInclude' as const, tagIds: [f.audio] };
+    const search = async (query: string, extra: object[] = []) =>
+        await callMeteorMethod<Array<{ item: { _id: string }; path: Array<{ _id: string }> }>>(page, 'items.search', [
+            { type: 'text', value: query },
+            included,
+            ...extra,
+        ]);
+    // Wait for the disposable provider to be ready without weakening failure behavior.
+    await expect.poll(async () => (await search('Harbor')).map((hit) => hit.item._id).sort()).toEqual(expected);
+    for (const query of ['arbor', 'X-04', '[studio]', '00001234', 'aabb.ccdd.eeff']) {
+        const hits = await search(query);
+        expect(hits.map((hit) => hit.item._id).sort()).toEqual(expected);
+        expect(new Set(hits.map((hit) => hit.item._id)).size).toBe(expected.length);
+        for (const hit of hits) {
+            const item = f.items.find((item) => item._id === hit.item._id)!;
+            expect(hit.path.map((part) => part._id)).toEqual([item.containerId, item._id]);
+        }
+    }
+    const scoped = await search('arbor', [{ type: 'containerScope', containerRootId: f.roomB }]);
+    expect(scoped.map((hit) => hit.item._id).sort()).toEqual([f.items[1]._id, f.items[3]._id].sort());
+    const excluded = await search('arbor', [{ type: 'tagExclude', tagIds: [f.headphones] }]);
+    expect(excluded.map((hit) => hit.item._id)).toEqual([f.items[0]._id]);
+    // Legacy name fragments remain name-only, including with a parent-tag filter.
+    expect(await callMeteorMethod(page, 'items.search', [{ type: 'name', value: 'Harbor' }, included])).toEqual([]);
+    const fragments = [included];
+    await page.goto(
+        getSearchUrl({ query: '[studio]', scope: 'global', containerId: undefined, fragments, submitted: true })
+    );
+    const links = page.getByRole('region', { name: 'Search results', exact: true }).getByRole('link');
+    await expect(links).toHaveCount(expected.length);
+    for (const item of f.items.slice(0, 4)) {
+        await expect(links.filter({ hasText: item.name })).toHaveAttribute('href', `/items/${item._id}`);
+    }
 });

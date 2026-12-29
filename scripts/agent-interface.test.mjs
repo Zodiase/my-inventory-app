@@ -12,18 +12,20 @@ for (const file of ['service', 'http']) {
     const source = readFileSync(new URL(`../meteor-app/server/agent/${file}.ts`, import.meta.url), 'utf8');
     writeFileSync(
         join(output, `${file}.js`),
-        ts.transpileModule(source, {
+        ts.transpileModule(source.replace('/imports/utility/deviceDetails', './deviceDetails'), {
             compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
         }).outputText
     );
 }
-writeFileSync(
-    join(output, 'tagHierarchy.js'),
-    ts.transpileModule(
-        readFileSync(new URL('../meteor-app/imports/utility/tagHierarchy.ts', import.meta.url), 'utf8'),
-        { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }
-    ).outputText
-);
+for (const file of ['tagHierarchy', 'deviceDetails']) {
+    writeFileSync(
+        join(output, `${file}.js`),
+        ts.transpileModule(readFileSync(new URL(`../meteor-app/imports/utility/${file}.ts`, import.meta.url), 'utf8'), {
+            compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+        }).outputText
+    );
+}
+
 const require = createRequire(import.meta.url);
 const { tagIdsIncludingDescendants } = require(join(output, 'tagHierarchy.js'));
 const { createAgentService, version, identityKey, AgentError } = require(join(output, 'service.js'));
@@ -719,4 +721,41 @@ test('tag pagination and malformed requests are bounded and read only', async ()
     ])
         await assert.rejects(() => f.execute(request));
     assert.equal(f.events.size, 105);
+});
+
+test('invalid device writes reserve nothing; identifier searches retain lag and outage errors', async () => {
+    const f = fixture();
+    const created = await f.execute(
+        create('device-errors', 'Device', { properties: { model: 'Harbor ZX-04', serialNumber: '00001234' } })
+    );
+    const before = structuredClone([...f.items.values()]);
+    const eventCount = f.events.size;
+    for (const properties of [
+        { serialNumber: 1234 },
+        { macAddresses: [{ label: 'Wi-Fi', address: 'invalid' }] },
+        { model: null },
+    ]) {
+        await rejects(
+            () => f.execute(create(`bad-device-${f.events.size}`, 'Invalid', { properties })),
+            'invalid_input'
+        );
+        assert.equal(f.events.size, eventCount);
+        assert.deepEqual([...f.items.values()], before);
+    }
+    let searches = 0;
+    f.backend.search = async () => {
+        searches++;
+        throw new AgentError('search_unavailable', 'Unavailable');
+    };
+    await rejects(
+        () => f.execute({ op: 'search', query: 'aabb.ccdd.eeff', journalId: created.journalId }),
+        'search_not_caught_up'
+    );
+    assert.equal(searches, 0);
+    f.indexThrough(1);
+    await rejects(
+        () => f.execute({ op: 'search', query: 'Harbor', journalId: created.journalId }),
+        'search_unavailable'
+    );
+    assert.equal(searches, 1);
 });

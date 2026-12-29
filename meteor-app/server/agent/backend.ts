@@ -10,14 +10,16 @@ import {
     InventoryItemsCollection,
     createInventoryItem,
     getItemPath,
-    updateInventoryItem,
+    searchInventory,
+    patchInventoryItem,
     moveItem,
     setInventoryItemLocked,
 } from '/imports/api/items';
 import { TagsCollection, createTag } from '/imports/api/tags';
 import RecordNotFoundException from '/imports/model/RecordNotFoundException';
-import { InventorySearchUnavailableError, searchInventoryIndex } from '/imports/search/InventorySearchProvider';
+import { InventorySearchUnavailableError } from '/imports/search/InventorySearchProvider';
 import detectCircularReference from '/imports/utility/circularReference';
+import { patchDeviceProperties } from '/imports/utility/deviceDetails';
 import { escapeSearchText } from '/imports/utility/searchText';
 import { tagIdsIncludingDescendants } from '/imports/utility/tagHierarchy';
 
@@ -71,20 +73,14 @@ export const agentBackend: Backend = {
         const offset = after === undefined ? 0 : Number(/^offset:(\d+)$/u.exec(after)?.[1]);
         if (!Number.isInteger(offset) || offset < 0) throw new AgentError('invalid_input', 'Invalid search cursor');
         try {
-            const page = await searchInventoryIndex(query, offset, limit);
-            const items = await InventoryItemsCollection.find({
-                _id: { $in: page.hits.map((hit) => hit.id) },
-            }).fetchAsync();
-            const byId = new Map(items.map((item) => [item._id, item]));
-            const hits = page.hits.flatMap((hit) => {
-                const item = byId.get(hit.id);
-                return item === undefined ? [] : [{ item, score: hit.score, matchedFields: hit.matchedFields }];
-            });
-            const nextOffset = offset + page.hits.length;
-            return {
-                hits,
-                nextCursor: nextOffset < page.estimatedTotalHits ? `offset:${nextOffset}` : null,
-            };
+            const results = await searchInventory([{ type: 'text', value: query }]);
+            const hits = results.slice(offset, offset + limit).map(({ item, evidence }) => ({
+                item,
+                score: evidence?.score ?? 1,
+                matchedFields: evidence?.matchedFields ?? [],
+            }));
+            const nextOffset = offset + hits.length;
+            return { hits, nextCursor: nextOffset < results.length ? `offset:${nextOffset}` : null };
         } catch (error) {
             if (error instanceof InventorySearchUnavailableError)
                 throw new AgentError('search_unavailable', 'Inventory search service is unavailable');
@@ -146,6 +142,16 @@ export const agentBackend: Backend = {
             throw new AgentError('search_not_caught_up', 'Search has not indexed the requested journalId; retry later');
     },
     validate: async (request, before) => {
+        if (request.op === 'update' && request.changes?.properties !== undefined) {
+            try {
+                patchDeviceProperties(before?.properties, request.changes.properties);
+            } catch (error) {
+                throw new AgentError(
+                    'invalid_input',
+                    error instanceof Error ? error.message : 'Invalid device details'
+                );
+            }
+        }
         if (request.op === 'move' && before?.locked === true)
             throw new AgentError('conflict', 'Item is locked; unlock it before changing its parent');
         if (request.op === 'createTag' && request.tag !== undefined) {
@@ -174,7 +180,7 @@ export const agentBackend: Backend = {
         }
     },
     create: async (item, id) => await createInventoryItem(item, id),
-    update: async (item, changes) => (await updateInventoryItem(item._id, changes, item)) === 1,
+    update: async (item, changes) => (await patchInventoryItem(item._id, changes, item)) === 1,
     move: async (item, target) => (await moveItem(item._id, target, item)) === 1,
     setLocked: async (item, locked) => (await setInventoryItemLocked(item._id, locked)) === 1,
     bind: async (identity, itemId) => {

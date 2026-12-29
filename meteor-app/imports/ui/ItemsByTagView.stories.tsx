@@ -328,3 +328,58 @@ Click tag buttons to switch between result states. Item cards and Clear Selectio
         },
     },
 };
+
+/** Review fixture: direct and descendant assignments share one parent selection. */
+export const DescendantMatches: Story = {
+    args: {
+        selectedTag: { ...electronicsTag, _id: 'audio', name: 'Audio' },
+        items: [
+            {
+                ...sampleItems[0],
+                _id: 'direct',
+                name: 'Direct audio',
+                description: 'Assigned directly to Audio.',
+                tagIds: ['audio'],
+            },
+            {
+                ...sampleItems[1],
+                _id: 'headphones',
+                name: 'Headphones only',
+                description: 'Assigned only to the Headphones descendant.',
+                tagIds: ['headphones'],
+            },
+            {
+                ...sampleItems[2],
+                _id: 'wireless',
+                name: 'Deep wireless',
+                description: 'Assigned to Wireless below Headphones.',
+                tagIds: ['wireless'],
+            },
+            {
+                ...sampleItems[0],
+                _id: 'multiple',
+                name: 'Multiple matching tags',
+                description: 'Several matching assignments produce one result.',
+                tagIds: ['audio', 'headphones', 'wireless'],
+            },
+        ],
+        containerPaths: {
+            direct: [{ _id: 'room-a', name: 'Room A' }],
+            headphones: [{ _id: 'room-b', name: 'Room B' }],
+            wireless: [{ _id: 'room-a', name: 'Room A' }],
+            multiple: [{ _id: 'room-b', name: 'Room B' }],
+        },
+    },
+    parameters: {
+        docs: {
+            description: {
+                story: `Purpose: Audio selection shows one direct match and descendants at multiple depths, once per item, across two physical rooms.
+Expected composition: Audio heading and Clear Selection precede exactly four distinct result cards; Room A/B breadcrumbs remain readable. Names and paths stay reachable with no horizontal page overflow.
+Required viewports: 390x844, 768x1024, 1280x720, 1600x1000.
+Responsive behavior: cards follow existing wrapping/list rules; all four names, paths and Clear Selection remain reachable through normal vertical scrolling.
+Interactions: scroll to the last card and back; item links retain their own IDs; Clear Selection targets /tags.
+Exclusions: this presentation fixture does not prove Meteor query expansion, reactivity or device search; disposable app E2E covers those boundaries.`,
+            },
+        },
+    },
+};

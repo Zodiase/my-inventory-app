@@ -1,0 +1,1056 @@
+[[[[[ Tests ]]]]]
+
+=> Started proxy.
+=> Started HMR server.
+=> Meteor 3.6.4 is available. Check the changelog
+https://docs.meteor.com/history.html and update this project with 'meteor
+update'.
+
+Unable to resolve some modules:
+
+  "timers/promises" in
+/private/tmp/inventory-bd-6tx/meteor-app/node_modules/@sinonjs/fake-timers/src/fake-timers-src.js
+(web.browser)
+
+If you notice problems related to these missing modules, consider running:
+
+  meteor npm install --save meteor-node-stubs
+
+
+Unable to resolve some modules:
+
+  "timers/promises" in
+/private/tmp/inventory-bd-6tx/meteor-app/node_modules/@sinonjs/fake-timers/src/fake-timers-src.js
+(web.browser.legacy)
+
+If you notice problems related to these missing modules, consider running:
+
+  meteor npm install --save meteor-node-stubs
+
+=> Started MongoDB.
+=> Linted your app. No linting errors.
+
+--------------------------------
+----- RUNNING SERVER TESTS -----
+--------------------------------
+
+
+[0m[0m
+=> Started your app.
+
+=> App running at http://127.0.0.1:48595/
+[0m  Server Export Methods[0m
+  [32m  ✔[0m[90m exports JSON and CSV successfully[0m[33m (56ms)[0m
+
+[0m  importExport/import[0m
+[0m    importCsv[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]oa5Z7tC5ErGPwoDRg',
+  name: '[string]Category',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]GmLZ2udCiRuRWbk7S',
+  name: '[string]Computer Peripherals',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]6A9zuY6h4SjuT6ePc',
+  name: '[string]Digital Storage Media',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]gjGQyP6AHwQzWSEgM',
+  name: '[string]Collection',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]p467f47vuNaMgqvgc',
+  name: '[string]Computer External Storage',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]D5RwcgXtjy5hDtHy8',
+  name: '[string]Power banks',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]2TrCK6Jhjvmw2aHSK',
+  name: '[string]LiPo',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]Btnax2jmQyen3h3Ww',
+  name: '[string]Electronics',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]QcyhbC6hBoQ8Mu6yH',
+  name: '[string]Gaming stuff',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]mXpiTAqLM3bfF7aRS',
+  name: '[string]Apple products',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]Xb7d97qhzQuh9KyjH',
+  name: '[string]Kitchen',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]MMPMZeAEiFpSdmtEQ',
+  name: '[string]PeakDesign Mobile',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]TmfpJZowhmwhXP893',
+  name: '[string]Apple',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]qLm73E82d4AaJeX8H',
+  name: '[string]Pet stuff',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]8zkC47krL4kSuqA3h',
+  name: '[string]🍙',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]eMu9TJxfbgJTR8F6E',
+  name: '[string]Bedroom 2',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]7Yh7w5aCyuu6CCynr',
+  name: '[string]XH Bedroom',
+  parent: '[string]eMu9TJxfbgJTR8F6E'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]4jSgTRz5zC6QqtdsW',
+  name: '[string]Photography Equipment',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]updtM3yBj3h3L5nfi',
+  name: '[string]Photography stuff',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]qJFtNFX82PE9k2C2i',
+  name: '[string]3D Printing',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]fuw6yLPBPRFqK72if',
+  name: '[string]Garage',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]o4DpFsL8i457hbik7',
+  name: '[string]Workbench',
+  parent: '[string]fuw6yLPBPRFqK72if'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]b82TTvEY7ktJWiZBC',
+  name: '[string]Furniture',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]sRMooj9Dx9hAoSe5Z',
+  name: '[string]XH Office',
+  parent: '[string]fuw6yLPBPRFqK72if'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]jqJwn6s7rbXGCb8na',
+  name: '[string]Pew Holsters',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]6vTeqgb8RuHXfqGiz',
+  name: '[string]Automotive',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]NQ4Be5Tcq8NYSvRTg',
+  name: '[string]Mobility',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]aPpXzXMD37nbSHvXa',
+  name: '[string]Airsoft',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]ksEiZ6Y84jKL3Fxmp',
+  name: '[string]Amazon listing vanished',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]TQXovsGa7ZMxELchM',
+  name: '[string]Appliances',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]6sfequwccKe6TXRDd',
+  name: '[string]Tactical Optics',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]JazZ7un9jLcgCiSNr',
+  name: '[string]Computer Hardware',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]g67D4ePSFKruC3bxY',
+  name: '[string]Office Equipment',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]RqTNpdQSoXookWTqH',
+  name: '[string]On the way',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]GrXJ7WnFcBvpzqBem',
+  name: '[string]Living room',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]yyiJsKHhnnLoyxbT9',
+  name: '[string]Tools',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]6Ley3BdAXytyoyYX4',
+  name: '[string]Musical Instruments',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]Xj8PWNjrqwNv3CRWc',
+  name: '[string]Clothing',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]DNBxQeEqpXj47aMbw',
+  name: '[string]Dyson products',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]eehEFXWvLcB5WfJBx',
+  name: '[string]Bags',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]QRoj6QNkFtDJzMajS',
+  name: '[string]PeakDesign products',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]CKHDmC3k8WAxRa6eb',
+  name: '[string]Bathroom',
+  parent: '[string]eMu9TJxfbgJTR8F6E'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]PDEBBp3n5BDDf2Dn9',
+  name: '[string]Action cameras',
+  parent: '[string]gjGQyP6AHwQzWSEgM'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]eM67ovdFaa6tbiK8F',
+  name: '[string]Sun Room',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]92343jWFddSq6fbpu',
+  name: '[string]Weapon optic',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]cq6uW4wF93DZNSTnG',
+  name: '[string]Master bedroom',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]5Xcepb8cd4Rsg9ws7',
+  name: '[string]Perhaps Return This',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]5M7NSX6HCM6MZ5owi',
+  name: '[string]Car',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]aLY5ZonpvJQNuQfdH',
+  name: '[string]Jewelry',
+  parent: '[string]oa5Z7tC5ErGPwoDRg'
+}
+    [32m  ✔[0m[90m imports UMR sample and matches exact expectations[0m[31m (158ms)[0m
+[0m    importJson[0m
+    [32m  ✔[0m[90m timestamp preservation and round-trip no-op[0m
+    [32m  ✔[0m[90m rebuilds derived search state after a duplicate-only committed import[0m
+    [32m  ✔[0m[90m exercises the inventory.export.json method wrapper[0m
+
+[0m  pathResolvers[0m
+[0m    resolveContainerPath[0m
+    [32m  ✔[0m[90m returns undefined for empty path[0m
+    [32m  ✔[0m[90m returns undefined for whitespace-only path[0m
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]sK7NJC9L2BHZxwhfJ',
+  name: '[string]Garage',
+  parent: '[undefined]'
+}
+    [32m  ✔[0m[90m creates a single container at root when autoCreate is true[0m
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]CrEaZDfe2sE4Hiq8z',
+  name: '[string]Bedroom 2',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]KysBNKiEQwTK4PA86',
+  name: '[string]XH Bedroom',
+  parent: '[string]CrEaZDfe2sE4Hiq8z'
+}
+    [32m  ✔[0m[90m creates intermediate containers along a nested path[0m
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]72nAf92vTHwJzcvXh',
+  name: '[string]A',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]vbbgNtH8BuwDEcnXJ',
+  name: '[string]B',
+  parent: '[string]72nAf92vTHwJzcvXh'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]aJqAJb4o2dwZAAZxx',
+  name: '[string]C',
+  parent: '[string]vbbgNtH8BuwDEcnXJ'
+}
+    [32m  ✔[0m[90m is idempotent across two sessions[0m
+    [32m  ✔[0m[90m reuses an existing container if a matching one is already in the DB[0m
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]d2Ry8ZkTskz3sRerp',
+  name: '[string]Room',
+  parent: '[undefined]'
+}
+[api/importExport/pathResolvers] Resolver created container {
+  id: '[string]utGxaHJ2x5dYG3J2b',
+  name: '[string]Shelf',
+  parent: '[string]d2Ry8ZkTskz3sRerp'
+}
+    [32m  ✔[0m[90m supports a custom separator[0m
+    [32m  ✔[0m[90m throws when autoCreate is false and a segment is missing[0m
+    [32m  ✔[0m[90m does not write to the DB in dryRun mode[0m
+    [32m  ✔[0m[90m returns the same virtual ID for repeated dryRun resolutions[0m
+[0m    resolveTagByName[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]Q38McFhAYfxRnbkxg',
+  name: '[string]Electronics',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m creates a root tag with correct path when autoCreate is true[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]MgfjsZc3tMWiopBb5',
+  name: '[string]Category',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]c4PLij5eYx3FRbAHC',
+  name: '[string]Books',
+  parent: '[string]MgfjsZc3tMWiopBb5'
+}
+    [32m  ✔[0m[90m creates a group root tag and a child under it[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]um4DKiSvoFbeR6X2P',
+  name: '[string]Category',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]hCHu97cT2yHgYYzCt',
+  name: '[string]Books',
+  parent: '[string]um4DKiSvoFbeR6X2P'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]ZxgxQ9cdqnMp98zsJ',
+  name: '[string]Tools',
+  parent: '[string]um4DKiSvoFbeR6X2P'
+}
+    [32m  ✔[0m[90m reuses the same group root for multiple children[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]XBkfWWLpsjuFAzv7G',
+  name: '[string]Collection',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]22MkMW8noP5acw7dW',
+  name: '[string]Wireless',
+  parent: '[string]XBkfWWLpsjuFAzv7G'
+}
+    [32m  ✔[0m[90m is idempotent across two sessions (same IDs returned)[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]vrAMmhM6HPbnfYMPj',
+  name: '[string]CampingGear',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m matches existing tags case-insensitively[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]DLSTDiEwM7qJZirmx',
+  name: '[string]GroupA',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]aA6d7naTNQ8MKFiWw',
+  name: '[string]UniqueName',
+  parent: '[string]DLSTDiEwM7qJZirmx'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]whd7gTcS7WbJiGtTM',
+  name: '[string]GroupB',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver found global tag under a different parent. Reusing existing tag. {
+  name: '[string]UniqueName',
+  requestedParent: '[string]whd7gTcS7WbJiGtTM',
+  actualParent: '[string]DLSTDiEwM7qJZirmx'
+}
+    [32m  ✔[0m[90m reuses an existing global tag even if groupName differs[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]9ALPf8HwNFw4B6Loh',
+  name: '[string]GroupX',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]WrrAt37wp25CXCMDi',
+  name: '[string]SessionCacheTest',
+  parent: '[string]9ALPf8HwNFw4B6Loh'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]GSjgAqRtAP89zFfyH',
+  name: '[string]GroupY',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m returns same id on second call with different groupName in same session (cache hit)[0m
+    [32m  ✔[0m[90m throws when autoCreate is false and the tag does not exist[0m
+    [32m  ✔[0m[90m does not write in dryRun mode and records planned writes[0m
+[0m    resolveTagList[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]4htLaq5RHbtHDzgzD',
+  name: '[string]Red',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]Aije6qZ8uD2gFCQvH',
+  name: '[string]Blue',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]k5syQZETDqxGx2Noq',
+  name: '[string]Green',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m resolves a list of plain tag names at root[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]nWYiJRECAWTE6aprT',
+  name: '[string]One',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]zDJdKkWFrg6Co6pEd',
+  name: '[string]Two',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m skips empty and whitespace-only entries[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]e2qE9y48W6XXj4hcN',
+  name: '[string]Foo',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m deduplicates resolved IDs (case-insensitive)[0m
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]i4NL5j5CBcNwEqmdw',
+  name: '[string]Alpha',
+  parent: '[string]'
+}
+[api/importExport/pathResolvers] Resolver created tag {
+  id: '[string]SurDKwJS4f79RoHEZ',
+  name: '[string]Beta',
+  parent: '[string]'
+}
+    [32m  ✔[0m[90m is idempotent across two sessions[0m
+
+[0m  importExport/csv[0m
+[0m    parseCurrencyCents[0m
+    [32m  ✔[0m[90m parses $1,234.56 to 123456 cents[0m
+    [32m  ✔[0m[90m parses plain numbers[0m
+    [32m  ✔[0m[90m returns undefined for sentinels and empty[0m
+    [32m  ✔[0m[90m warns on non-numeric input[0m
+[0m    formatCurrency[0m
+    [32m  ✔[0m[90m round-trips cents to a dollar string[0m
+    [32m  ✔[0m[90m returns empty for undefined[0m
+[0m    parseDateString[0m
+    [32m  ✔[0m[90m parses M/D/YY using YY>=50 -> 19YY else 20YY[0m
+    [32m  ✔[0m[90m parses MM/DD/YYYY[0m
+    [32m  ✔[0m[90m parses ISO date strings[0m
+    [32m  ✔[0m[90m returns undefined for sentinels and empty[0m
+    [32m  ✔[0m[90m warns on unparseable input[0m
+[0m    parseTags[0m
+    [32m  ✔[0m[90m splits comma-separated tags and trims whitespace[0m
+    [32m  ✔[0m[90m drops empty entries[0m
+    [32m  ✔[0m[90m returns empty array for sentinels and empty[0m
+[0m    parseCsv[0m
+    [32m  ✔[0m[90m returns empty array for empty input[0m
+    [32m  ✔[0m[90m parses the UMR-shaped fixture with zero warnings on the first row[0m
+    [32m  ✔[0m[90m preserves VIN-like serial numbers unchanged[0m
+    [32m  ✔[0m[90m treats every UMR sentinel as undefined[0m
+    [32m  ✔[0m[90m strips a UTF-8 BOM from the first header[0m
+    [32m  ✔[0m[90m handles trailing newlines without producing empty rows[0m
+    [32m  ✔[0m[90m handles aliases like Notes -> description and Manufacturer -> make[0m
+[0m    stringifyCsv[0m
+    [32m  ✔[0m[90m emits the UMR column header in umrCompat mode[0m
+    [32m  ✔[0m[90m emits extended columns by default[0m
+    [32m  ✔[0m[90m writes UMR sentinels for empty Category/Collection/Location in umrCompat[0m
+    [32m  ✔[0m[90m round-trips comparable fields[0m
+[0m    UMR sample fixture[0m
+    [32m  ✔[0m[90m parses without errors when present on disk[0m
+
+[0m  importExport/dedup classify (truth table)[0m
+[0m    empty existing matches[0m
+    [32m  ✔[0m[90m create-new when no existing items supplied[0m
+[0m    exact-duplicate[0m
+    [32m  ✔[0m[90m JSON candidate with matching createdAt and identical other fields (round-trip no-op)[0m
+    [32m  ✔[0m[90m CSV candidate (no createdAt) with same name/make/model/serial/purchaseDate as existing[0m
+    [32m  ✔[0m[90m CSV candidate with empty tagIds matches existing empty tagIds (set-equal)[0m
+    [32m  ✔[0m[90m treats tagIds as set-equal regardless of order[0m
+[0m    superset-merge[0m
+    [32m  ✔[0m[90m candidate adds a previously-undefined non-comparable field (description)[0m
+    [32m  ✔[0m[90m candidate adds a previously-undefined comparable field (purchaseDate)[0m
+    [32m  ✔[0m[90m candidate adds a previously-undefined non-comparable property (purchaseFrom)[0m
+[0m    create-new[0m
+    [32m  ✔[0m[90m different name => create-new[0m
+    [32m  ✔[0m[90m JSON candidate with different createdAt than existing => create-new[0m
+    [32m  ✔[0m[90m conflicting comparable property (make) => create-new[0m
+    [32m  ✔[0m[90m conflicting non-comparable field (description) => create-new[0m
+    [32m  ✔[0m[90m existing has comparable field defined, candidate does not => create-new[0m
+    [32m  ✔[0m[90m tagIds membership differs => create-new[0m
+[0m    undefined vs empty-string distinction[0m
+    [32m  ✔[0m[90m existing.make = undefined, candidate.make = "" => superset-merge adds empty string[0m
+    [32m  ✔[0m[90m existing.make = "", candidate.make = undefined => create-new (existing defined, candidate not)[0m
+    [32m  ✔[0m[90m existing.make = "", candidate.make = "" => exact-duplicate[0m
+[0m    multiple existing matches — highest-priority outcome wins[0m
+    [32m  ✔[0m[90m returns exact-duplicate when one of many matches is an exact duplicate[0m
+    [32m  ✔[0m[90m returns superset-merge over create-new when no exact-duplicate is present[0m
+    [32m  ✔[0m[90m returns the first superset-merge match when multiple superset matches exist[0m
+    [32m  ✔[0m[90m returns create-new when no existing match qualifies[0m
+
+[0m  importExport/json[0m
+[0m    serializeJson[0m
+    [32m  ✔[0m[90m produces an envelope with version, exportedAt, items, tags[0m
+    [32m  ✔[0m[90m defaults exportedAt to now when omitted[0m
+[0m    parseJson round-trip (50 items / 20 tags)[0m
+    [32m  ✔[0m[90m parses envelope with correct version, exportedAt, and counts[0m
+    [32m  ✔[0m[90m preserves every item field including timestamps and properties[0m
+    [32m  ✔[0m[90m preserves every tag field including nested path[0m
+    [32m  ✔[0m[90m re-serializes byte-for-byte identical to the first serialize[0m
+[0m    error handling[0m
+    [32m  ✔[0m[90m rejects malformed JSON with a helpful error[0m
+    [32m  ✔[0m[90m rejects non-object top-level value[0m
+    [32m  ✔[0m[90m rejects unknown version with a clear message[0m
+    [32m  ✔[0m[90m rejects missing version[0m
+    [32m  ✔[0m[90m rejects missing exportedAt[0m
+    [32m  ✔[0m[90m rejects missing items[0m
+    [32m  ✔[0m[90m rejects missing tags[0m
+    [32m  ✔[0m[90m reports the offending item index on malformed item[0m
+[0m    forward-compat[0m
+    [32m  ✔[0m[90m tolerates extra unknown fields at the envelope level[0m
+    [32m  ✔[0m[90m tolerates extra unknown fields on items and tags[0m
+
+[0m  importExport/sentinels[0m
+[0m    SENTINELS[0m
+    [32m  ✔[0m[90m exposes the four UMR sentinel strings[0m
+[0m    fromSentinel[0m
+    [32m  ✔[0m[90m returns undefined for null and undefined[0m
+    [32m  ✔[0m[90m returns undefined for empty and whitespace-only strings[0m
+    [32m  ✔[0m[90m returns undefined for every known sentinel[0m
+    [32m  ✔[0m[90m returns the trimmed value otherwise[0m
+    [32m  ✔[0m[90m does not treat lookalike substrings as sentinels[0m
+[0m    toSentinel[0m
+    [32m  ✔[0m[90m returns the matching sentinel for empty/undefined values[0m
+    [32m  ✔[0m[90m returns the original value when present[0m
+[0m    isSentinel[0m
+    [32m  ✔[0m[90m detects known sentinel strings[0m
+    [32m  ✔[0m[90m returns false for non-sentinel input[0m
+
+[0m  items[0m
+[0m    createInventoryItem[0m
+[api/items] Item created {
+  itemId: '[string]HwvofvawXL3tRMjeW',
+  name: '[string]Test Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m creates a simple item with only name[0m
+[api/items] Item created {
+  itemId: '[string]DSfP7nGBR83LdgxKM',
+  name: '[string]Box',
+  isContainer: '[boolean]true'
+}
+    [32m  ✔[0m[90m creates a container item[0m
+[api/items] Item created {
+  itemId: '[string]5tbtg2RjbXDMyD9wS',
+  name: '[string]Test Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m creates an item with description[0m
+[api/items] Item created {
+  itemId: '[string]ed9dsTop2cB9bAuJr',
+  name: '[string]Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m creates an item inside a container[0m
+[api/items] Item created {
+  itemId: '[string]nDBjMSgvvXHsxx2mk',
+  name: '[string]Test Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m creates an item with tags[0m
+[api/items] Item created {
+  itemId: '[string]3CS9ejBF6QsjBuPKP',
+  name: '[string]Laptop',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m creates an item with properties[0m
+[api/items] Item created {
+  itemId: '[string]fjDQr6ZRqn6Sf3pyt',
+  name: '[string]Test Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m trims whitespace from name[0m
+[api/items] Item created {
+  itemId: '[string]Wtxrn5F9zawxKrYgM',
+  name: '[string]Test Item',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m trims whitespace from description[0m
+    [32m  ✔[0m[90m throws error when name is undefined[0m
+    [32m  ✔[0m[90m throws error when name is empty string[0m
+    [32m  ✔[0m[90m throws error when name is too long[0m
+    [32m  ✔[0m[90m throws error when description is too long[0m
+    [32m  ✔[0m[90m throws error when parent container does not exist[0m
+    [32m  ✔[0m[90m throws error when parent is not a container[0m
+[0m    literal device retrieval[0m
+[api/items] Searching items {
+  'fragments.0.type': '[string]name',
+  'fragments.0.value': '[string]Harbor',
+  'fragments.1.type': '[string]tagInclude',
+  'fragments.1.tagIds.0': '[string]zzCN3ajWw6qAgSsoR',
+  'query.$and.0.name.$regex': '[string]Harbor',
+  'query.$and.0.name.$options': '[string]i',
+  'query.$and.1.tagIds.$in.0': '[string]zzCN3ajWw6qAgSsoR',
+  'query.$and.1.tagIds.$in.1': '[string]narEESz9LAz53Nekf'
+}
+    [32m  ✔[0m[90m composes parent tags with ranked and literal device matches without duplicates or sibling leakage[0m
+[api/items] Item updated {
+  itemId: '[string]YTRuaqiyhNPkqP9hT',
+  'updatedFields.0': '[string]properties',
+  rowsAffected: '[number]1'
+}
+[api/items] Item updated {
+  itemId: '[string]YTRuaqiyhNPkqP9hT',
+  'updatedFields.0': '[string]properties',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m preserves omitted legacy values exactly while patching or clearing one property[0m
+    [32m  ✔[0m[90m finds metadata substrings and either MAC without inventing assignments or paths[0m
+    [32m  ✔[0m[90m does not return partial identifier hits when ranked search is unavailable[0m
+[0m    ranked inventory search[0m
+    [32m  ✔[0m[90m rejects malformed runtime fragments with a stable validation error[0m
+    [32m  ✔[0m[90m returns no results for whitespace-only text without querying the search service[0m
+    [32m  ✔[0m[90m preserves ranked order, match evidence, and authoritative Mongo paths[0m
+    [32m  ✔[0m[90m pages beyond the first candidate batch before applying structured filters[0m
+    [32m  ✔[0m[90m omits stale index hits without failing valid search results[0m
+    [32m  ✔[0m[90m rejects text fragments on the legacy unranked search entry point[0m
+    [32m  ✔[0m[90m reports unavailable search distinctly from zero matches[0m
+[api/items] Inventory search run completed {
+  runId: '[string]srch-aEYwAsxpsTpT7s7B',
+  status: '[string]success',
+  count: '[number]2',
+  'resultIds.0': '[string]CQNsaKnEgHeFPBXse',
+  'resultIds.1': '[string]Nvz66rF4kfgaAPr63'
+}
+[api/items] Inventory search run completed {
+  runId: '[string]srch-wRrEoEuFRGP5EzwY',
+  status: '[string]empty',
+  count: '[number]0'
+}
+    [32m  ✔[0m[90m returns a correlated server trace for ordered results and empty searches[0m
+[api/items] Inventory search run failed {
+  runId: '[string]srch-c8EXJWd88bzWptzc',
+  status: '[string]error',
+  count: '[number]0',
+  errorCode: '[string]search-unavailable'
+}
+    [32m  ✔[0m[90m keeps a server trace on a search dependency failure[0m
+[0m    updateInventoryItem[0m
+[api/items] Item updated {
+  itemId: '[string]8XqeK5qiZGZNwousQ',
+  'updatedFields.0': '[string]name',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates item name[0m
+[api/items] Item updated {
+  itemId: '[string]BhgxScb6QYea4pPEm',
+  'updatedFields.0': '[string]description',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates item description[0m
+[api/items] Item updated {
+  itemId: '[string]FLx3cTfs3rX4ThEjZ',
+  'updatedFields.0': '[string]isContainer',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates isContainer flag[0m
+[api/items] Item updated {
+  itemId: '[string]uB793QNZZALJB9mDH',
+  'updatedFields.0': '[string]tagIds',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates tagIds[0m
+[api/items] Item updated {
+  itemId: '[string]6ZkHJ33kDMhB8rjiD',
+  'updatedFields.0': '[string]properties',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates properties[0m
+[api/items] Item updated {
+  itemId: '[string]veKoKYF9gJcY88X6j',
+  'updatedFields.0': '[string]name',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates modifiedAt timestamp[0m
+[api/items] Item updated {
+  itemId: '[string]BPewg8xEF2hQfAML2',
+  'updatedFields.0': '[string]name',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m trims whitespace from name[0m
+[api/items] Item updated {
+  itemId: '[string]g7NMja3kg4CoGGApP',
+  'updatedFields.0': '[string]description',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m trims whitespace from description[0m
+    [32m  ✔[0m[90m throws RecordNotFoundException when item does not exist[0m
+    [32m  ✔[0m[90m throws error when name is empty[0m
+    [32m  ✔[0m[90m throws error when name is too long[0m
+    [32m  ✔[0m[90m throws error when description is too long[0m
+[0m    moveItem[0m
+[api/items] Item moved {
+  itemId: '[string]xzSbEFGbi5xhMrEqs',
+  from: '[string]NWSTowRexbKLTTrGk',
+  to: '[string]vt94gh3WTifMzpqQi',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m prevents moving a locked container until it is unlocked[0m
+[api/items] Item moved {
+  itemId: '[string]HNbbzJur7RXNtzCwB',
+  from: '[undefined]',
+  to: '[string]dB7vMWW8xspjsnCAx',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m moves item to a container[0m
+[api/items] Item moved {
+  itemId: '[string]gHGBWjSG4CiSNpp4e',
+  from: '[string]iTH9zZfjc2SxpJi8z',
+  to: '[undefined]',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m moves item to root (undefined)[0m
+[api/items] Item moved {
+  itemId: '[string]LGb8c3CP5xWMNx4Ky',
+  from: '[string]dF5dBxMzQvFpZD7kq',
+  to: '[undefined]',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m moves item to root (null)[0m
+[api/items] Item moved {
+  itemId: '[string]5oLjC6W5jc5CjqkcZ',
+  from: '[string]Jp2Zis2jd6BJbggkp',
+  to: '[undefined]',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m moves item to root (empty string)[0m
+    [32m  ✔[0m[90m throws RecordNotFoundException when item does not exist[0m
+    [32m  ✔[0m[90m throws RecordNotFoundException when target container does not exist[0m
+    [32m  ✔[0m[90m throws error when target is not a container[0m
+    [32m  ✔[0m[90m throws error when move would create direct circular reference[0m
+    [32m  ✔[0m[90m throws error when move would create indirect circular reference[0m
+    [32m  ✔[0m[90m throws error when move would create nested circular reference[0m
+[api/items] Item moved {
+  itemId: '[string]wXGewFQTCAnZgJF5H',
+  from: '[string]6gBEGDgRN42rfL9vW',
+  to: '[string]yYfcTrQYeNsk5dZci',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m allows moving child to sibling[0m
+[api/items] Item moved {
+  itemId: '[string]Gnbodeupeqnt3HrPT',
+  from: '[undefined]',
+  to: '[string]Qz8YeFwZv2DvADbmY',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m updates modifiedAt timestamp[0m
+[0m    deleteInventoryItem[0m
+    [32m  ✔[0m[90m prevents deleting a locked item[0m
+[api/items] Item deleted {
+  itemId: '[string]xp9sw95NBEHnTmMu7',
+  name: '[string]Item',
+  isContainer: '[boolean]false',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m deletes a simple item[0m
+[api/items] Item deleted {
+  itemId: '[string]vYsyQA5u7cey2K372',
+  name: '[string]Empty Container',
+  isContainer: '[boolean]true',
+  rowsAffected: '[number]1'
+}
+    [32m  ✔[0m[90m deletes an empty container[0m
+    [32m  ✔[0m[90m throws error when deleting container with children[0m
+    [32m  ✔[0m[90m throws RecordNotFoundException when item does not exist[0m
+[0m    getItemPath[0m
+    [32m  ✔[0m[90m returns path with single item at root[0m
+    [32m  ✔[0m[90m returns path with item and parent[0m
+    [32m  ✔[0m[90m returns full path for nested hierarchy[0m
+    [32m  ✔[0m[90m throws RecordNotFoundException when item does not exist[0m
+
+[0m  tags[0m
+[0m    assertParentTag[0m
+    [32m  ✔[0m[90m throws when parent tag is not found[0m
+    [32m  ✔[0m[90m calls findOneAsync[0m
+    [32m  ✔[0m[90m returns parent tag ID if exists[0m
+[0m    createTag[0m
+    [32m  ✔[0m[90m throws when tag name is undefined[0m
+    [32m  ✔[0m[90m calls insertAsync[0m
+    [32m  ✔[0m[90m creates a new tag[0m
+[0m    renameTag[0m
+[api/tags] renameTag <= {
+  'tag._id': '[string]suC3RKi6DeR9CP5nu',
+  'tag.name': '[string]_test_tag_rename',
+  'tag.parentTagId': '[string]',
+  'tag.createdAt': '[date]2026-12-29T10:46:01.722Z',
+  'tag.modifiedAt': '[date]2026-12-29T10:46:01.722Z',
+  'tag.path.0._id': '[string]',
+  'tag.path.0.name': '[string]_test_tag_rename',
+  'tag._testing.session': '[string]6u3QXWX2gsRd3yYAy',
+  newName: '[string]new name for rename test'
+}
+[api/tags] renameTag => {
+  'tag._id': '[string]suC3RKi6DeR9CP5nu',
+  'tag.name': '[string]_test_tag_rename',
+  'tag.parentTagId': '[string]',
+  'tag.createdAt': '[date]2026-12-29T10:46:01.722Z',
+  'tag.modifiedAt': '[date]2026-12-29T10:46:01.722Z',
+  'tag.path.0._id': '[string]',
+  'tag.path.0.name': '[string]_test_tag_rename',
+  'tag._testing.session': '[string]6u3QXWX2gsRd3yYAy',
+  newName: '[string]new name for rename test',
+  tagsUpdated: '[number]1'
+}
+    [32m  ✔[0m[90m changes the name of a tag[0m
+[0m    createTag (case-insensitive uniqueness)[0m
+    [32m  ✔[0m[90m prevents creating duplicate tags (case-insensitive)[0m
+    [32m  ✔[0m[90m allows tags with different names[0m
+[0m    renameTag (with validation)[0m
+[api/tags] renameTag <= {
+  'tag._id': '[string]uwKjNGyHhSyMqmaQs',
+  'tag.name': '[string]Tools',
+  'tag.parentTagId': '[string]',
+  'tag.createdAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.modifiedAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.path.0._id': '[string]',
+  'tag.path.0.name': '[string]Tools',
+  'tag._testing.session': '[string]6u3QXWX2gsRd3yYAy',
+  newName: '[string]electronics'
+}
+    [32m  ✔[0m[90m prevents renaming to existing tag name (case-insensitive)[0m
+[api/tags] renameTag <= {
+  'tag._id': '[string]WKhgjehFqn8qJmfqC',
+  'tag.name': '[string]OldName',
+  'tag.parentTagId': '[string]',
+  'tag.createdAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.modifiedAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.path.0._id': '[string]',
+  'tag.path.0.name': '[string]OldName',
+  'tag._testing.session': '[string]6u3QXWX2gsRd3yYAy',
+  newName: '[string]NewName'
+}
+[api/tags] renameTag => {
+  'tag._id': '[string]WKhgjehFqn8qJmfqC',
+  'tag.name': '[string]OldName',
+  'tag.parentTagId': '[string]',
+  'tag.createdAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.modifiedAt': '[date]2026-12-29T10:46:01.727Z',
+  'tag.path.0._id': '[string]',
+  'tag.path.0.name': '[string]OldName',
+  'tag._testing.session': '[string]6u3QXWX2gsRd3yYAy',
+  newName: '[string]NewName',
+  tagsUpdated: '[number]1'
+}
+    [32m  ✔[0m[90m renames tag successfully when name is available[0m
+[0m    deleteTag (with item cleanup)[0m
+[api/items] Item created {
+  itemId: '[string]a2fxe6DEKu4yDfsw5',
+  name: '[string]Item1',
+  isContainer: '[boolean]false'
+}
+[api/items] Item created {
+  itemId: '[string]GAp6kifXf4iisc9eh',
+  name: '[string]Item2',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m removes tag from all items that reference it[0m
+    [32m  ✔[0m[90m deletes the tag record[0m
+    [32m  ✔[0m[90m returns true when tag is deleted[0m
+    [32m  ✔[0m[90m returns false when tag does not exist[0m
+[0m    addToItem[0m
+    [32m  ✔[0m[90m throws when item does not exist[0m
+[api/items] Item created {
+  itemId: '[string]wtscct8NLsAYvcaXm',
+  name: '[string]TestItem',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m throws when tag does not exist[0m
+[api/items] Item created {
+  itemId: '[string]n2tyuhWG58Q2364wB',
+  name: '[string]NewItem',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m adds tag to item successfully[0m
+[api/items] Item created {
+  itemId: '[string]JNzMZ2dFac9hWak8x',
+  name: '[string]IdempotentItem',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m is idempotent - does not add tag twice[0m
+[0m    removeFromItem[0m
+[api/items] Item created {
+  itemId: '[string]2k7QKo2zkv8my5fij',
+  name: '[string]ItemWithTag',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m removes tag from item successfully[0m
+[api/items] Item created {
+  itemId: '[string]EbZCeZcvcagiDfAhg',
+  name: '[string]ItemWithoutTag',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m returns true even if tag was not on item (idempotent)[0m
+[api/items] Item created {
+  itemId: '[string]r5zZaFyM8muvrAJpv',
+  name: '[string]MultiTagItem',
+  isContainer: '[boolean]false'
+}
+    [32m  ✔[0m[90m only removes specified tag, leaves others[0m
+
+[0m  CollectionItem[0m
+  [32m  ✔[0m[90m Type casting[0m
+  [32m  ✔[0m[90m Can be constructed[0m
+
+[0m  RecordNotFoundException[0m
+  [32m  ✔[0m[90m Type casting[0m
+  [32m  ✔[0m[90m has the right cause[0m
+
+[0m  StructuredStorageLayout[0m
+  [32m  ✔[0m[90m projects placements by tier and side rather than input order[0m
+  [32m  ✔[0m[90m keeps duplicate, invalid, and unplaced records in the fallback[0m
+  [32m  ✔[0m[90m projects declarative fixture children by slot and preserves rejected placements[0m
+  [32m  ✔[0m[90m rejects malformed or overlapping declarative layouts and keeps the ordinary list renderer[0m
+
+[0m  TagRecord[0m
+  [32m  ✔[0m[90m Type casting[0m
+
+[0m  BoundedBuffer[0m
+  [32m  ✔[0m[90m buffers items and respects maximum capacity[0m
+  [32m  ✔[0m[90m clears items correctly[0m
+
+[0m  NamedCollection[0m
+  [32m  ✔[0m[90m has property "name"[0m
+
+[0m  NoId[0m
+  [32m  ✔[0m[90m Type behavior[0m
+
+[0m  circularReference[0m
+[0m    detectCircularReference[0m
+    [32m  ✔[0m[90m returns false when target is undefined[0m
+    [32m  ✔[0m[90m returns false when target is null[0m
+    [32m  ✔[0m[90m returns false when target is empty string[0m
+    [32m  ✔[0m[90m returns true when item equals target (direct circular reference)[0m
+    [32m  ✔[0m[90m returns false when moving to unrelated container[0m
+    [32m  ✔[0m[90m returns true when moving container into its direct child[0m
+    [32m  ✔[0m[90m returns true when moving container into its descendant (nested)[0m
+    [32m  ✔[0m[90m returns false when moving child container to sibling[0m
+    [32m  ✔[0m[90m returns false when target container does not exist[0m
+    [32m  ✔[0m[90m returns true when database already has circular reference[0m
+[0m    getAncestorChain[0m
+    [32m  ✔[0m[90m returns empty array for item at root[0m
+    [32m  ✔[0m[90m returns empty array for non-existent item[0m
+    [32m  ✔[0m[90m returns single ancestor for item with direct parent[0m
+    [32m  ✔[0m[90m returns full ancestor chain in correct order[0m
+    [32m  ✔[0m[90m handles broken reference in chain[0m
+    [32m  ✔[0m[90m stops at circular reference in existing data[0m
+
+[0m  compareNaturalText[0m
+  [32m  ✔[0m[90m sorts numbered item and container labels naturally[0m
+
+[0m  printable[0m
+  [32m  ✔[0m[90m returns string for printable primitives[0m
+  [32m  ✔[0m[90m returns correct string for undefined and null[0m
+  [32m  ✔[0m[90m returns correct string for Dates[0m
+  [32m  ✔[0m[90m flattens complex values into a shallow object[0m
+
+[0m  searchQuery utility[0m
+[0m    buildSearchQuery[0m
+[0m      T067: search query builder with all fragment types[0m
+      [32m  ✔[0m[90m returns empty query for no fragments[0m
+      [32m  ✔[0m[90m handles single name fragment (partial match, case-insensitive)[0m
+      [32m  ✔[0m[90m treats structured name and property searches as literal text[0m
+      [32m  ✔[0m[90m does not turn an empty structured text filter into a match-all query[0m
+      [32m  ✔[0m[90m handles tagInclude fragment with single tag[0m
+      [32m  ✔[0m[90m handles tagInclude fragment with multiple tags (OR logic within fragment)[0m
+      [32m  ✔[0m[90m handles tagExclude fragment (NOR logic)[0m
+      [32m  ✔[0m[90m handles containerType fragment: containers only[0m
+      [32m  ✔[0m[90m handles containerType fragment: items only[0m
+      [32m  ✔[0m[90m handles containerType fragment: all (no filtering)[0m
+      [32m  ✔[0m[90m handles containerScope fragment with specific container[0m
+      [32m  ✔[0m[90m handles containerScope fragment with null (global search)[0m
+      [32m  ✔[0m[90m handles containerScope fragment with empty string (global search)[0m
+      [32m  ✔[0m[90m handles property fragment with string value (partial match)[0m
+      [32m  ✔[0m[90m handles property fragment with number value (exact match)[0m
+      [32m  ✔[0m[90m combines multiple fragments with AND logic[0m
+      [32m  ✔[0m[90m handles complex query: name + included tags + excluded tags[0m
+      [32m  ✔[0m[90m handles scoped search within container[0m
+      [32m  ✔[0m[90m requires ALL tags when multiple tagInclude fragments (AND logic)[0m
+      [32m  ✔[0m[90m prevents contradictory filters: same tag included and excluded[0m
+[0m    buildContainerHierarchyQuery[0m
+    [32m  ✔[0m[90m builds query for items in specific container[0m
+    [32m  ✔[0m[90m handles empty string container ID[0m
+
+[0m  strictSelector[0m
+  [32m  ✔[0m[90m includes only base collection fields by default[0m
+  [32m  ✔[0m[90m includes requested extra fields from the source document[0m
+  [32m  ✔[0m[90m preserves requested optional fields with undefined values[0m
+
+[0m  inventory search configuration[0m
+  [32m  ✔[0m[90m requires an explicit nonblank API key[0m
+
+[0m  Meilisearch inventory client[0m
+  [32m  ✔[0m[90m preserves engine relevance order without requesting an ID sort[0m
+
+
+[92m [0m[32m 245 passing[0m[90m (498ms)[0m
+
+SKIPPING CLIENT TESTS BECAUSE TEST_CLIENT=0
