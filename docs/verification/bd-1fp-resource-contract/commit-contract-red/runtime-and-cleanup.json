@@ -1,0 +1,85 @@
+{
+    "root": "/private/tmp/bd1fp-rs-X91Vrq",
+    "source": "c3c82042822ffa03eb2634d5a7437842c2108d6e",
+    "uncommittedCandidate": true,
+    "sourceHashes": {
+        "meteor-app/server/agent/scopedTransactionPrototype.ts": "f76863d2bd27176d04bbe3fa31a58bc3647ffc9a172bcc4d0761d6f95b116f31",
+        "meteor-app/server/agent/resourceScope.ts": "9cc9a74306c08589b8edd365cfa2d372a5daf77094b172e058bc13f08c5e72ff",
+        "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+        "scripts/support/scoped-commit-contract-red.cjs": "75d1849fb052f29dd1d405b42d0b1af2f766923307cb2b899bf76879d7a92331"
+    },
+    "fixtureIds": {
+        "rs": "9457ada358867320e51c42682d95127213f5ac00eb3c66dc5228a9b3e854093b",
+        "standalone": "82104e10bade4577e599539ab6e2ea5a3e85b17bdbfa16d6f2156b9891c25eac",
+        "test": "958a15687b929fbc7e4badbf72e0f6dd4af25b21f438f9ae945090a0570f44b8"
+    },
+    "runtime": [
+        {
+            "id": "9457ada358867320e51c42682d95127213f5ac00eb3c66dc5228a9b3e854093b",
+            "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+            "network": "none",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "volume",
+                    "name": "e97ab23c169776e394efe7e4ab9c70004084f5bb2ad5f7c28e9bde113d229b6c",
+                    "target": "/data/configdb",
+                    "readWrite": true
+                },
+                {
+                    "type": "volume",
+                    "name": "c9f0bd94fb7a99beeddd4a8a4339e29b042e625491a94c7af0743bb37607f277",
+                    "target": "/data/db",
+                    "readWrite": true
+                }
+            ]
+        },
+        {
+            "id": "82104e10bade4577e599539ab6e2ea5a3e85b17bdbfa16d6f2156b9891c25eac",
+            "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+            "network": "container:9457ada358867320e51c42682d95127213f5ac00eb3c66dc5228a9b3e854093b",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "volume",
+                    "name": "1a14677d1015996df817ee72dfbadb886290c01b0e69de04c2320ed441e0d2e3",
+                    "target": "/data/configdb",
+                    "readWrite": true
+                },
+                {
+                    "type": "volume",
+                    "name": "aa55025f422d93cffc2abacf3713f7dc3a4571337eaccc3f1cc3e6276271c48d",
+                    "target": "/data/db",
+                    "readWrite": true
+                }
+            ]
+        },
+        {
+            "id": "958a15687b929fbc7e4badbf72e0f6dd4af25b21f438f9ae945090a0570f44b8",
+            "image": "sha256:1898d4a5faea00281665b4292384302bde068ebbb1cd953148dadcf09b24f56d",
+            "network": "container:9457ada358867320e51c42682d95127213f5ac00eb3c66dc5228a9b3e854093b",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "bind",
+                    "target": "/deps",
+                    "readWrite": false
+                },
+                {
+                    "type": "bind",
+                    "target": "/fixture",
+                    "readWrite": false
+                }
+            ]
+        }
+    ],
+    "testExit": 1,
+    "stderr": "(node:1) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)",
+    "expectedRed": true,
+    "cleanup": {
+        "ownedFixturesRemoved": true,
+        "noPublishedPorts": true,
+        "noHouseholdConnections": true,
+        "ownedAnonymousVolumesRemoved": 4
+    }
+}

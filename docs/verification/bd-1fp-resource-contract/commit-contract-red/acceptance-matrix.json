@@ -1,0 +1,72 @@
+{
+    "status": "DESIGN ONLY; no v2 implementation or acceptance",
+    "executedAgainstC3": [
+        {
+            "name": "durable original key and footprint exists before mutation body",
+            "outcome": "RED",
+            "message": "Missing durable original-key footprint before body; transaction-local ledger is invisible"
+        },
+        {
+            "name": "fresh process crash and new client retain original durable evidence",
+            "outcome": "RED",
+            "message": "Original key and claims disappeared after process kill before commit; Mongo transaction-local data is not durable quarantine"
+        },
+        {
+            "name": "injected commit and majority-resolution failures retain durable original footprint",
+            "outcome": "RED",
+            "message": "Only caller-memory error evidence survives injected commit/read uncertainty; durable footprint missing after new client"
+        }
+    ],
+    "futureUnexecuted": [
+        {
+            "case": "prepare-concurrent-same-key",
+            "expectation": "One immutable key/fingerprint/footprint; duplicate same content discovers intent; different content conflicts",
+            "executed": false
+        },
+        {
+            "case": "prepare-commit-unknown-late",
+            "expectation": "No body on absence; late PREPARE ownership survives rediscovery",
+            "executed": false
+        },
+        {
+            "case": "footprint-drift",
+            "expectation": "Parent/tag/identity/aggregate/key/version drift rejects without unclaimed effects or silent scope expansion",
+            "executed": false
+        },
+        {
+            "case": "generation-ownership",
+            "expectation": "Stale generation/process token cannot write; every owned claim verified before body",
+            "executed": false
+        },
+        {
+            "case": "domain-commit-ack-read-fault",
+            "expectation": "Both committed and not-committed unknown branches retain original durable key/scope; no body replay/new keys",
+            "executed": false
+        },
+        {
+            "case": "late-old-commit-vs-fence",
+            "expectation": "Both race orderings: exactly mutation-completed or positive fence, never both domain commit and fenced outcome",
+            "executed": false
+        },
+        {
+            "case": "fence-ack-read-fault-restart",
+            "expectation": "Unknown fence cannot release locally; restart discovers positive terminal proof or retains claims",
+            "executed": false
+        },
+        {
+            "case": "oracle-scoped-progress",
+            "expectation": "Overlapping owned resources fail closed while disjoint owners proceed; no global counter/oracle gate",
+            "executed": false
+        },
+        {
+            "case": "completed-replay-after-drift",
+            "expectation": "Exact original receipt replay before deriving current state; mismatch conflicts",
+            "executed": false
+        },
+        {
+            "case": "journal-compatibility",
+            "expectation": "Existing numeric readiness semantics retained only after separate reviewed integration",
+            "executed": false
+        }
+    ]
+}

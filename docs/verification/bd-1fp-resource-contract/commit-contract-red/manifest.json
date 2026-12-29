@@ -1,0 +1,30 @@
+{
+    "baseline": "c3c82042822ffa03eb2634d5a7437842c2108d6e",
+    "status": "design + expected RED; protocol unimplemented",
+    "artifacts": {
+        "existing-scripts.log": {
+            "bytes": 19541,
+            "sha256": "0fab1a86befc20a773ae1b77b7d933829b961441ed5582ccb07dc3f504e93fbe"
+        },
+        "runtime-and-cleanup.json": {
+            "bytes": 3757,
+            "sha256": "6154bb6ab8331de094b699089ee1cd783e16381ef6a265cfb9be745856bda1e0"
+        },
+        "executed-red-cases.json": {
+            "bytes": 1389,
+            "sha256": "4563b50abfdbde05939c79e5ed51f3658bb71197cdc47f9afd6469c791c8e9eb"
+        },
+        "acceptance-matrix.json": {
+            "bytes": 3221,
+            "sha256": "2acb99baff5cbcbf6d5d4500b815a6916ed8edc37250cd9f6f30af9f6690854f"
+        },
+        "README.md": {
+            "bytes": 1695,
+            "sha256": "9ae71c23002fbda488cb95b556e5e2e681f726139b189d9284bbd3c0e9179926"
+        },
+        "harness.mjs": {
+            "bytes": 7777,
+            "sha256": "8a26254291b458ee1a2aec64f13fbe6cf4aa409381b09251aa6b66dcede44706"
+        }
+    }
+}

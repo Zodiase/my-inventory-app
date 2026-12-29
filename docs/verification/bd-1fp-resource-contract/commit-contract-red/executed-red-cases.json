@@ -1,0 +1,27 @@
+{
+    "baseline": "c3c82042822ffa03eb2634d5a7437842c2108d6e",
+    "protocolImplemented": false,
+    "allExpectedRed": true,
+    "results": [
+        {
+            "name": "durable original key and footprint exists before mutation body",
+            "outcome": "RED",
+            "message": "Missing durable original-key footprint before body; transaction-local ledger is invisible"
+        },
+        {
+            "name": "fresh process crash and new client retain original durable evidence",
+            "outcome": "RED",
+            "message": "Original key and claims disappeared after process kill before commit; Mongo transaction-local data is not durable quarantine"
+        },
+        {
+            "name": "injected commit and majority-resolution failures retain durable original footprint",
+            "outcome": "RED",
+            "message": "Only caller-memory error evidence survives injected commit/read uncertainty; durable footprint missing after new client"
+        }
+    ],
+    "faultLimits": [
+        "Actual Mongo transaction visibility and actual separate Node process SIGKILL tested",
+        "Commit/read failures are explicit injected BEFORE-network-commit/read exceptions, not real unknown Mongo commit, late commit or failover",
+        "No v2 PREPARE/fencing/recovery implementation exists; proposed race matrix remains unexecuted acceptance contract"
+    ]
+}
