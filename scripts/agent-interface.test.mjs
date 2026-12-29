@@ -17,14 +17,17 @@ for (const file of ['service', 'http']) {
         }).outputText
     );
 }
-writeFileSync(
-    join(output, 'deviceDetails.js'),
-    ts.transpileModule(
-        readFileSync(new URL('../meteor-app/imports/utility/deviceDetails.ts', import.meta.url), 'utf8'),
-        { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }
-    ).outputText
-);
+for (const file of ['tagHierarchy', 'deviceDetails']) {
+    writeFileSync(
+        join(output, `${file}.js`),
+        ts.transpileModule(readFileSync(new URL(`../meteor-app/imports/utility/${file}.ts`, import.meta.url), 'utf8'), {
+            compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+        }).outputText
+    );
+}
+
 const require = createRequire(import.meta.url);
+const { tagIdsIncludingDescendants } = require(join(output, 'tagHierarchy.js'));
 const { createAgentService, version, identityKey, AgentError } = require(join(output, 'service.js'));
 const { createAgentHandler } = require(join(output, 'http.js'));
 process.on('exit', () => rmSync(output, { recursive: true, force: true }));
@@ -55,7 +58,13 @@ function fixture() {
         taggedItems: async (tagId, after, limit) =>
             copy(
                 [...items.values()]
-                    .filter((i) => i.tagIds.includes(tagId) && (after === undefined || i._id > after))
+                    .filter(
+                        (i) =>
+                            i.tagIds.some((id) =>
+                                tagIdsIncludingDescendants([tagId], [...tags.values()]).includes(id)
+                            ) &&
+                            (after === undefined || i._id > after)
+                    )
                     .sort((a, b) => (a._id < b._id ? -1 : 1))
                     .slice(0, limit)
             ),
@@ -643,7 +652,10 @@ test('tag hierarchy, literal discovery, assignment, removal, replay and stale gu
     };
     const updated = (await f.execute(assign)).result;
     assert.deepEqual((await f.execute(assign)).result, updated);
-    assert.deepEqual((await f.execute({ op: 'taggedItems', tagId: root.tag._id })).result.items, []);
+    assert.deepEqual(
+        (await f.execute({ op: 'taggedItems', tagId: root.tag._id })).result.items.map((r) => r.item._id).sort(),
+        [a.item._id, b.item._id].sort()
+    );
     const first = (await f.execute({ op: 'taggedItems', tagId: child.tag._id, limit: 1 })).result;
     const second = (await f.execute({ op: 'taggedItems', tagId: child.tag._id, limit: 1, after: first.nextCursor }))
         .result;

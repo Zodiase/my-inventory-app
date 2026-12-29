@@ -1,0 +1,321 @@
+[1A[2K[2m[WebServer] [22m(node:36399) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[2m[WebServer] [22m(Use `node --trace-warnings ...` to show where the warning was created)
+
+[1A[2K[2m[WebServer] [22m[[[[[ /private/tmp/inventory-bd-6tx/meteor-app ]]]]]
+[2m[WebServer] [22m
+
+[1A[2K[2m[WebServer] [22m=> Started proxy.
+
+[1A[2K[2m[WebServer] [22m=> Started HMR server.
+
+[1A[2K[2m[WebServer] [22m=> Meteor 3.6.4 is available. Check the changelog
+[2m[WebServer] [22mhttps://docs.meteor.com/history.html and update this project with 'meteor
+[2m[WebServer] [22mupdate'.
+
+[1A[2K[2m[WebServer] [22m=> Started MongoDB.
+
+[1A[2K[2m[WebServer] [22m=> Linted your app. No linting errors.
+
+[1A[2K[2m[WebServer] [22m[1m[31m(node:37879) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.[39m[22m
+[2m[WebServer] [22m[1m[31m[39m[22m[1m[31m(Use `node --trace-warnings ...` to show where the warning was created)[39m[22m
+[2m[WebServer] [22m[1m[31m[39m[22m
+
+[1A[2K[2m[WebServer] [22m[/server/gridfs.ts] GridFS bucket initialized for attachments
+
+[1A[2K[2m[WebServer] [22m[/server/main.ts] Creating database indexes...
+
+[1A[2K[2m[WebServer] [22m[/server/main.ts] Database indexes created successfully
+
+[1A[2K[2m[WebServer] [22m[/server/search/index.ts] Inventory search index rebuilt { count: [32m'[number]0'[39m }
+
+[1A[2K[2m[WebServer] [22m[api/tags] watching for tags without path...
+
+[1A[2K[2m[WebServer] [22m(node:36399) Warning: The `util._extend` API is deprecated. Please use Object.assign() instead.
+
+[1A[2K[2m[WebServer] [22m=> Started your app.
+
+[1A[2K[2m[WebServer] [22m
+
+[1A[2K[2m[WebServer] [22m=> App running at http://127.0.0.1:3287/
+
+
+Running 3 tests using 1 worker
+
+[1A[2K(node:38000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:38000) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/3] tests/acceptance/agent-ingestion.spec.ts:15:5 › fictional townhouse ingestion, safe replay, corrections, and UI parity
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.byContainer { containerId: [32m'[null]'[39m }
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-532d1eff97fb3d14a93e8fae837cf6936f84d86d486b587e5de57a5091da057c'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Alder Lantern Townhouse'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-026cbd148d00516c11d3276b55eb296310873bc8a91ab9cf79339e158d729529'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Lower living level'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-938bd5b0ad5229709ca5f9e7891250acef6f79f0ca3b58dfe05ad50b9713656f'[39m,
+
+[1A[2K[2m[WebServer] [22m  name: [32m'[string]Upper sleeping level'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-4def4924a8eccf92ddbe59ec65b021c28c66d21379d12fd9f1c9e2acbbb90635'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Lantern garage'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-e1d1541d09ce4252c9f07ef600f18023786ef631454bc5b76f56e3ece11d249e'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Lantern basement'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-0f6a6d7329ce0af8aff3c6db5ee2920fabdaa42b1b5c59410ab52f20270a21ea'[39m,
+
+[1A[2K[2m[WebServer] [22m  name: [32m'[string]Copper kitchen'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-d3f7ac173357837556b5706654415867d987b7bf3e1d1c76d8cb8bb55b2dfc8d'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Linen laundry'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-9b706b9584a982a4cf26508e43063748f920fe6e5c289f1abaa89d819c3380b6'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Cedar bedroom'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-3c4bee20df33fe4b0626f5cd38390277a70e43e5e369fb44e9fd73e81f2112d0'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Cedar bathroom'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-ca22fb8ecb2c0c37176741f1ac41ad2cc621687ed9028d794daafcc9c4cce2b6'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Willow bedroom'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-334559b6ad2fc7342a4d7df813d7dc29833a7fdf8074f054ba8990fd204d6c37'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Willow bathroom'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-f5e92ed053edb18751c9f839aa191c10ff90e488226dc28c9d65e56c64140560'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Frostfern refrigerator'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-56807735180a918e32211b13eee42c9978783f6ec0715a0f21e323ef0c322d21'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Cloudwheel washer'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m
+[2m[WebServer] [22m}
+[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-1f094c17376f0cd1fff92351f1acffbfd7900736f324af9ce736d12e34c416d3'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Sunspindle dryer'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-f93aa4623e6c4c882afc478069302600a7cc152558d710c34175c84ba5d2d079'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Pebbleglide vacuum'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item updated {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-f93aa4623e6c4c882afc478069302600a7cc152558d710c34175c84ba5d2d079'[39m,
+[2m[WebServer] [22m  [32m'updatedFields.0'[39m: [32m'[string]name'[39m,
+[2m[WebServer] [22m  [32m'updatedFields.1'[39m: [32m'[string]description'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item moved {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-f93aa4623e6c4c882afc478069302600a7cc152558d710c34175c84ba5d2d079'[39m,
+[2m[WebServer] [22m  from: [32m'[string]agent-4def4924a8eccf92ddbe59ec65b021c28c66d21379d12fd9f1c9e2acbbb90635'[39m,
+[2m[WebServer] [22m  to: [32m'[string]agent-e1d1541d09ce4252c9f07ef600f18023786ef631454bc5b76f56e3ece11d249e'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.byContainer { containerId: [32m'[null]'[39m }
+
+[1A[2K[2m[WebServer] [22mThe Mongo server and the Meteor query disagree on how many documents match your query. Cursor description:  CursorDescription {
+[2m[WebServer] [22m  collectionName: [32m'items'[39m,
+
+[1A[2K[2m[WebServer] [22m  selector: { [32m'$or'[39m: [ [36m[Object][39m, [36m[Object][39m ] },
+[2m[WebServer] [22m  options: { transform: [1mnull[22m }
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.byId {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-f93aa4623e6c4c882afc478069302600a7cc152558d710c34175c84ba5d2d079'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.byId {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-532d1eff97fb3d14a93e8fae837cf6936f84d86d486b587e5de57a5091da057c'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-a73eb75fc9941b4f4b0fcc032a8554e772ad49638ae049062203a2afc5f85c40'[39m,
+
+[1A[2K[2m[WebServer] [22m  name: [32m'[string]Fictional late-added reading room'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item moved {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-a73eb75fc9941b4f4b0fcc032a8554e772ad49638ae049062203a2afc5f85c40'[39m,
+[2m[WebServer] [22m  from: [32m'[string]agent-938bd5b0ad5229709ca5f9e7891250acef6f79f0ca3b58dfe05ad50b9713656f'[39m,
+[2m[WebServer] [22m  to: [32m'[undefined]'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+
+[1A[2K[2m[WebServer] [22m}
+
+[1A[2K[2/3] tests/acceptance/agent-ingestion.spec.ts:263:5 › agent labels share UI tags and support safe assignment and retrieval
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-07f4e4a16d3e2c0fd08cc3c242969f75f9f05207191e3f13706ab343b2cbad39'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Fixture tagged bedroom'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item updated {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-07f4e4a16d3e2c0fd08cc3c242969f75f9f05207191e3f13706ab343b2cbad39'[39m,
+[2m[WebServer] [22m  [32m'updatedFields.0'[39m: [32m'[string]tagIds'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.byId {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-07f4e4a16d3e2c0fd08cc3c242969f75f9f05207191e3f13706ab343b2cbad39'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Item updated {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-07f4e4a16d3e2c0fd08cc3c242969f75f9f05207191e3f13706ab343b2cbad39'[39m,
+[2m[WebServer] [22m  [32m'updatedFields.0'[39m: [32m'[string]tagIds'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[3/3] tests/acceptance/agent-ingestion.spec.ts:348:5 › ranked search stays synchronized and agrees across agent and application paths
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-cd7bd913ae0ca3e01816e5d43f33615affd94e2c01bacef75a9ef16cbb08b778'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Search fixture home'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-906a4a1f984e2795e1b269fa43b309dae656c4c40a1d202d0192036ded82350d'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Search fixture laundry room'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-75fcc76b95cf147da64e3c80cbee41ec4af07e841b2e8d241cdb0aa50c84c570'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Search fixture garage'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]true'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item created {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-859194e5db35ec502d4e1bf3d0a83ae5efde68102d591c0d2daaa439948772c1'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Fixture protective textiles'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/tags] Publishing tags.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Publishing items.all
+
+[1A[2K[2m[WebServer] [22m[api/items] Inventory search run completed {
+
+[1A[2K[2m[WebServer] [22m  runId: [32m'[string]srch-imup5uaP8yiu6sXb'[39m,
+[2m[WebServer] [22m  status: [32m'[string]success'[39m,
+[2m[WebServer] [22m  count: [32m'[number]1'[39m,
+[2m[WebServer] [22m  [32m'resultIds.0'[39m: [32m'[string]agent-859194e5db35ec502d4e1bf3d0a83ae5efde68102d591c0d2daaa439948772c1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item updated {
+[2m[WebServer] [22m  itemId: [32m'[string]agent-859194e5db35ec502d4e1bf3d0a83ae5efde68102d591c0d2daaa439948772c1'[39m,
+
+[1A[2K[2m[WebServer] [22m  [32m'updatedFields.0'[39m: [32m'[string]description'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item moved {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-859194e5db35ec502d4e1bf3d0a83ae5efde68102d591c0d2daaa439948772c1'[39m,
+[2m[WebServer] [22m  from: [32m'[string]agent-906a4a1f984e2795e1b269fa43b309dae656c4c40a1d202d0192036ded82350d'[39m,
+[2m[WebServer] [22m  to: [32m'[string]agent-75fcc76b95cf147da64e3c80cbee41ec4af07e841b2e8d241cdb0aa50c84c570'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K[2m[WebServer] [22m[api/items] Item deleted {
+
+[1A[2K[2m[WebServer] [22m  itemId: [32m'[string]agent-859194e5db35ec502d4e1bf3d0a83ae5efde68102d591c0d2daaa439948772c1'[39m,
+[2m[WebServer] [22m  name: [32m'[string]Fixture protective textiles'[39m,
+[2m[WebServer] [22m  isContainer: [32m'[boolean]false'[39m,
+[2m[WebServer] [22m  rowsAffected: [32m'[number]1'[39m
+[2m[WebServer] [22m}
+
+[1A[2K  3 passed (21.8s)
