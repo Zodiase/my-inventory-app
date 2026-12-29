@@ -1,0 +1,41 @@
+{
+  "base": "22872cbaf71c08c2b215c7a7c66260b2a42c8e0a",
+  "status": "SOURCE/MOCK PREPARATION ONLY; independent review pending",
+  "tests": {
+    "mockGroups": 31,
+    "failed": 0,
+    "syntaxFiles": 7,
+    "format": "PASS",
+    "whitespace": "PASS"
+  },
+  "execution": {
+    "runtimeMode": "unconditionally held",
+    "nativeAdaptersBundled": false,
+    "entryArtifacts": "not built",
+    "socketsOrListenersStarted": false,
+    "DockerOrMongoStarted": false,
+    "hostResourceQueries": false,
+    "faultsExecuted": false,
+    "householdAccess": false,
+    "dependencyChanges": false
+  },
+  "mockEvidence": [
+    "no IO default and native import guard",
+    "fixed loopback/namespace/hash/resource/create plans",
+    "capture ownership before simulated start/write",
+    "known failure cleanup; unknown identity/ownership/existence retained",
+    "byte preservation and mock pressure/drain; protocol abort not bypass",
+    "one body/replay; exact session/int64 commit counters",
+    "one snapshot/causal barrier telemetry/terminal owners released",
+    "closed bounded logs/child receipts and canary sanitation"
+  ],
+  "cleanup": "No runtime assets created. Owned source worktree/evidence retained for review.",
+  "remaining": [
+    "independent source/mock review",
+    "native executor/adapters and immutable compiled bundle/entrypoints not implemented",
+    "actual resource/image/version/namespace ownership preflight",
+    "real timeout/cancellation/late-create outcome evidence",
+    "actual pinned handshake/options/streaming/bypass/pressure/reconnect and coherent snapshot capability",
+    "separate coordinator W0-only contract, W1 later; no W2-W6 or live writer authority"
+  ]
+}

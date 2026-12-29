@@ -1,0 +1,7 @@
+tools/wire-w0/audit.cjs PASS
+tools/wire-w0/bridge.cjs PASS
+tools/wire-w0/config.cjs PASS
+tools/wire-w0/runner.cjs PASS
+tools/wire-w0/scenario.cjs PASS
+tools/wire-w0/w0.test.cjs PASS
+tools/wire-w0/witness.cjs PASS

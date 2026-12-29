@@ -1,0 +1,61 @@
+{
+  "base": "22872cbaf71c08c2b215c7a7c66260b2a42c8e0a",
+  "source": {
+    "tools/wire-w0/README.md": {
+      "bytes": 7249,
+      "sha256": "c62fadf33e32a230e7b4e35d00cdb864e9d59fdc808c2c813e6bb8ae359edc29"
+    },
+    "tools/wire-w0/audit.cjs": {
+      "bytes": 3680,
+      "sha256": "ef829142ded6f99fd5ff5b58f01c844669470c5182e3183a7f0e91f8fbf7a224"
+    },
+    "tools/wire-w0/bridge.cjs": {
+      "bytes": 8299,
+      "sha256": "5945b70aadb990644ff45852386c91b082be9e4dd645a9aa51ead36cb01c17f0"
+    },
+    "tools/wire-w0/config.cjs": {
+      "bytes": 5222,
+      "sha256": "d0fe79a40de7f49a9ae5665cd43d0207257bda14f90fb953d1532b80b663502c"
+    },
+    "tools/wire-w0/runner.cjs": {
+      "bytes": 15114,
+      "sha256": "ab2f42a9c18a6af2ed34586871e51abc08c4ec35bc3c5e368b8a13a7526fa348"
+    },
+    "tools/wire-w0/scenario.cjs": {
+      "bytes": 3116,
+      "sha256": "ce1131afdc7fc9f2e3aede465ba3c43770fe8370640598466d285dcbaf3483c4"
+    },
+    "tools/wire-w0/w0.test.cjs": {
+      "bytes": 29152,
+      "sha256": "f81ccfea3560183d9fc9fee1aa004de59c707d43818e2b4bffc7aacbbb876d1b"
+    },
+    "tools/wire-w0/witness.cjs": {
+      "bytes": 6380,
+      "sha256": "01e5e7b508b6723bc80b8eb5c062231c4fd0cfb914fdf95158b3b359f01293f4"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 1386,
+      "sha256": "15d0fe222434f32dfa7a10a23c1b29d47c80037d3e1fa761107d45cf592b78a0"
+    },
+    "format.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "receipt.json": {
+      "bytes": 1689,
+      "sha256": "64c71e0202b009817a2769605bd395fffa4e6b6595b1fd1f54fdb62e939fca4f"
+    },
+    "syntax.log": {
+      "bytes": 213,
+      "sha256": "365c0585cf4bab6e3d844676f64f4a9fd13cc73760f33279465a0fe2712d0bc7"
+    },
+    "tests.log": {
+      "bytes": 6065,
+      "sha256": "32848374b38f486e583b64868a15bf2ee50b2716de65f63687359ad74bbdc687"
+    }
+  },
+  "unchangedCodecSha256": "882b7ad255f0b7d5faf53b91f678da2111b8e2dc48657658d5159c4bd48efec0",
+  "allRuntimeScenarios": "UNEXECUTED"
+}
