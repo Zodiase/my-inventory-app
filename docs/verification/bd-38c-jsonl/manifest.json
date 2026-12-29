@@ -1,0 +1,21 @@
+{
+    "base": "dab73093efddb9c3e45673b7aa0eb97729a4fe03",
+    "artifacts": {
+        "all-scripts.log": {
+            "bytes": 18867,
+            "sha256": "1873d5be62e8f008ca2dbd3ab5683a55bbb82540de0fa7239d6b61393a8e1a14"
+        },
+        "format.log": {
+            "bytes": 66,
+            "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        },
+        "benchmark.json": {
+            "bytes": 1161,
+            "sha256": "9f2909dcbe1f05662127ee8b16dcd325eeeaa283f02e24eb13638febbb5e3266"
+        },
+        "README.md": {
+            "bytes": 2707,
+            "sha256": "7bec78aafbb31d208681cf69c67ee1f3efb94c13e5807703f9456449b89aab56"
+        }
+    }
+}

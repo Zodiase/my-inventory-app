@@ -7,8 +7,15 @@ import { readFileSync, existsSync } from 'node:fs';
 import { isAbsolute, join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const usage = 'Usage: inventory-agent.mjs --project-dir /absolute/checkout [--allow-mutation] < request.json';
-const args = process.argv.slice(2);
+const usage =
+    'Usage: inventory-agent.mjs --project-dir /absolute/checkout [--allow-mutation] [--jsonl] < requests.jsonl';
+const rawArgs = process.argv.slice(2);
+const jsonl = rawArgs.includes('--jsonl');
+const args = rawArgs.filter((arg) => arg !== '--jsonl');
+if (rawArgs.filter((arg) => arg === '--jsonl').length > 1) {
+    console.error(usage);
+    process.exit(64);
+}
 if (args.length === 1 && args[0] === '--help') {
     console.log(usage);
     process.exit(0);
@@ -25,6 +32,10 @@ const project = args[1];
 if (!isAbsolute(project) || !existsSync(join(project, 'docker-compose.yml'))) {
     console.error('An absolute project directory containing docker-compose.yml is required.');
     process.exit(66);
+}
+if (jsonl) {
+    const { runJsonl } = await import('./inventory-agent-jsonl.mjs');
+    process.exit(await runJsonl({ project, allowMutation: args.includes('--allow-mutation') }));
 }
 if (process.stdin.isTTY) {
     console.error('Provide one JSON request on standard input.');

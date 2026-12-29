@@ -169,6 +169,13 @@ Use the project-owned client from any directory; pass the exact intended checkou
 /path/to/checkout/scripts/inventory-agent.mjs --project-dir /path/to/checkout --allow-mutation < mutation-request.json
 ```
 
+For startup-amortized sequential requests, add `--jsonl`: one complete request
+and independently framed response per physical line. Each mutation keeps its own
+requestId/source/preconditions; there is no implicit rollback or automatic retry.
+See [Audited JSONL sessions](AGENT_JSONL_CLI.md) for framing, failure/resume rules
+and the synthetic benchmark.
+
+
 The first form permits get/lookup/search/history/status/children/hierarchy and tag reads. The second explicitly permits supported mutations; normal requestId/source/version rules still apply. The client sends exactly once over loopback inside the selected app container through Docker Compose exec. It does not expose the token on the host command line, weaken remote-address checks, or retry on errors. A timeout may have an indeterminate write outcome; inspect status with the original key. Docker permission prompts remain governed by the host, not this script.
 
 Rebuild with `docker compose build meteorapp`, then start with `docker compose up -d meteorapp`. Preserve the named volume; never use `down -v` for routine shutdown. Container recreation is not a data backup. Inventory export currently omits the agent ledger and bindings, so recovery must retain all Mongo collections together as well as the independent source archive.

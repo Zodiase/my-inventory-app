@@ -1,0 +1,54 @@
+{
+    "source": "45844a041ad8de4e8cff4955c7699b0f946083d9",
+    "base": "4139bc8d0b8472a58b2993410695814446f5413d",
+    "fixture": "actual Docker + compiled current HTTP/service + synthetic in-memory backend; not Meteor/Mongo or durability",
+    "network": "none; zero published ports; synthetic token stays in fixture environment",
+    "image": "sha256:1898d4a5faea00281665b4292384302bde068ebbb1cd953148dadcf09b24f56d",
+    "root": "/private/tmp/bd38c-real-aw4SIl",
+    "checks": {
+        "createKnownRejectionContinuation": true,
+        "originalIdReplay": true,
+        "actualPostCompletion500StopsAndSameIdReplay": true
+    },
+    "containerId": "58d054ce16dc945c59236412806dc4b10009fc60ee4435810bbedad71af53655",
+    "benchmark": {
+        "samples": [
+            {
+                "trial": 1,
+                "requests": 10,
+                "singleMs": 1526.7769580000001,
+                "batchMs": 176.25949999999966,
+                "singleDockerExecEvents": 10,
+                "batchDockerExecEvents": 1,
+                "speedup": 8.66209740751564
+            },
+            {
+                "trial": 2,
+                "requests": 10,
+                "singleMs": 1513.8755420000002,
+                "batchMs": 169.00841600000058,
+                "singleDockerExecEvents": 10,
+                "batchDockerExecEvents": 1,
+                "speedup": 8.957397375998099
+            },
+            {
+                "trial": 3,
+                "requests": 10,
+                "singleMs": 1500.1370000000006,
+                "batchMs": 173.80183399999987,
+                "singleDockerExecEvents": 10,
+                "batchDockerExecEvents": 1,
+                "speedup": 8.631307078152016
+            }
+        ],
+        "medianSpeedup": 8.66209740751564,
+        "launchAccounting": "Daemon exec_create events measured10 versus1 per trial. CLI source starts10 Compose exec processes versus one Compose ps + one Docker exec for JSONL.",
+        "limits": "Docker-only synthetic in-memory HTTP/service. No Meteor/Mongo, search provider, household data, restart durability or production-throughput claim."
+    },
+    "passed": true,
+    "cleanup": {
+        "ownedContainerAbsent": true,
+        "noVolumesCreated": true
+    },
+    "syntheticCredentialFileRemoved": true
+}
