@@ -248,3 +248,51 @@ test('property clears and shell characters remain request data, not transport co
         assert.deepEqual(frames(r)[0].response.result.echo, request);
         assert.equal(f.events().filter((e) => e.kind === 'request').length, 1);
     }));
+
+test('a persisted mutation followed by HTTP500 stops intact and can replay with the original ID', () =>
+    using((f) => {
+        const mutation = { ...create, requestId: 'after-complete-500' };
+        const r = f.invoke([mutation, { op: 'get', itemId: 'must-not-run' }].map(JSON.stringify).join('\n'), [
+            '--jsonl',
+            '--allow-mutation',
+        ]);
+        assert.equal(r.status, 75);
+        const out = frames(r);
+        assert.equal(out.length, 1);
+        assert.equal(out[0].requestId, mutation.requestId);
+        assert.equal(out[0].status, 500);
+        assert.deepEqual(out[0].response, {
+            ok: false,
+            error: { code: 'internal_error', message: 'Inspect server outcome' },
+        });
+        assert.equal(f.events().filter((e) => e.kind === 'request').length, 1);
+        const replay = f.invoke(JSON.stringify(mutation), ['--jsonl', '--allow-mutation']);
+        assert.equal(replay.status, 0);
+        assert.equal(frames(replay)[0].response.replayed, true);
+    }));
+test('unknown errors and malformed or inconsistent response/status pairs stop later requests', () =>
+    using((f) => {
+        for (const itemId of [
+            'unknown-error',
+            'missing-result',
+            'inconsistent-success',
+            'inconsistent-error',
+            'malformed-error',
+            'unexpected-status',
+        ]) {
+            const before = f.events().filter((e) => e.kind === 'request').length;
+            const r = f.invoke(
+                [
+                    { op: 'get', itemId },
+                    { op: 'get', itemId: 'must-not-run' },
+                ]
+                    .map(JSON.stringify)
+                    .join('\n'),
+                ['--jsonl']
+            );
+            assert.equal(r.status, 75, itemId);
+            assert.equal(frames(r).length, 1, itemId);
+            assert.equal(frames(r)[0].error.code, 'response_uncertain', itemId);
+            assert.equal(f.events().filter((e) => e.kind === 'request').length - before, 1, itemId);
+        }
+    }));

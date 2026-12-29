@@ -12,7 +12,7 @@ The fixture PATH contains only that fake executable, so failure cannot fall thro
 to native Docker. Requests, versions, serial text, device properties, MAC arrays,
 clear values and response/request correlation are checked unchanged. Tests cover
 all supported operation names, explicit mutation guard, replay/content conflict,
-known errors, unknown transport stop/no retry, auth/indeterminate stop, malformed/
+recognized pre-write rejections, unknown transport stop/no retry, auth/indeterminate stop, malformed/
 empty/oversize/UTF-8/array lines, CRLF/final EOF, chunk splits, large replies,
 startup failures, shell characters as data and the actual15s fetch deadline.
 

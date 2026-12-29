@@ -98,6 +98,52 @@ const timeout = async (promise, milliseconds) => {
 const write = async (stream, text) =>
     await new Promise((resolve, reject) => stream.write(text, (error) => (error ? reject(error) : resolve())));
 
+// Current http.ts guards and service.ts pre-reservation validation map these
+// explicit rejections to no domain write. Reserved failures become indeterminate;
+// finally/unlock failures can instead become500 AFTER completion: never continue
+// for internal/unknown codes, malformed bodies or inconsistent status pairs.
+const classifyOutcome = (status, response, op) => {
+    if (!response || typeof response !== 'object' || Array.isArray(response)) return 'uncertain';
+    if (
+        status === 200 &&
+        response.ok === true &&
+        !Object.hasOwn(response, 'error') &&
+        Object.hasOwn(response, 'result') &&
+        response.result !== null &&
+        typeof response.result === 'object' &&
+        !Array.isArray(response.result)
+    )
+        return 'success';
+    const error = response.error;
+    if (
+        response.ok !== false ||
+        !error ||
+        typeof error !== 'object' ||
+        Array.isArray(error) ||
+        typeof error.code !== 'string' ||
+        typeof error.message !== 'string' ||
+        Object.keys(response).some((key) => !['ok', 'error'].includes(key)) ||
+        Object.keys(error).some((key) => !['code', 'message'].includes(key))
+    )
+        return 'uncertain';
+    if (
+        (status === 401 && error.code === 'unauthorized') ||
+        (status === 403 && error.code === 'forbidden') ||
+        (status === 409 && error.code === 'indeterminate') ||
+        (status === 404 && error.code === 'disabled')
+    )
+        return 'stop';
+    if (
+        ([400, 413, 415].includes(status) && error.code === 'invalid_input') ||
+        (status === 404 && error.code === 'not_found') ||
+        (status === 405 && error.code === 'method_not_allowed') ||
+        (status === 409 && ['conflict', 'busy'].includes(error.code)) ||
+        (op === 'search' && status === 503 && ['search_unavailable', 'search_not_caught_up'].includes(error.code))
+    )
+        return 'safe_rejection';
+    return 'uncertain';
+};
+
 export async function runJsonl({
     project,
     allowMutation,
@@ -211,9 +257,7 @@ export async function runJsonl({
                     !Number.isInteger(reply.status) ||
                     reply.status < 100 ||
                     reply.status > 599 ||
-                    !reply.response ||
-                    typeof reply.response !== 'object' ||
-                    typeof reply.response.ok !== 'boolean'
+                    !Object.hasOwn(reply, 'response')
                 )
                     throw protocolError();
             } catch {
@@ -228,9 +272,24 @@ export async function runJsonl({
                 });
                 return 75;
             }
-            await emit({ ...identity, attempted: true, status: reply.status, response: reply.response });
-            if (reply.status >= 400 || reply.response.ok !== true) failed = true;
-            if ([401, 403].includes(reply.status) || reply.response.error?.code === 'indeterminate') return 75;
+            const outcome = classifyOutcome(reply.status, reply.response, request.op);
+            await emit({
+                ...identity,
+                attempted: true,
+                status: reply.status,
+                response: reply.response,
+                ...(outcome === 'uncertain'
+                    ? {
+                          error: {
+                              code: 'response_uncertain',
+                              message:
+                                  'Response is not a proven success or pre-write rejection. Reconcile the original requestId; remaining lines were not attempted.',
+                          },
+                      }
+                    : {}),
+            });
+            if (outcome === 'uncertain' || outcome === 'stop') return 75;
+            if (outcome === 'safe_rejection') failed = true;
         }
         return failed ? 1 : 0;
     } catch {

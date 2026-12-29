@@ -52,10 +52,11 @@ it does **not** mean a domain mutation occurred or committed.
 - A mutation without --allow-mutation produces an attempted:false error frame and
   continues. The server still owns all request/schema/version/auth validation;
   the host does not replace it with a weaker batch schema.
-- Complete ordinary API error responses are retained, and processing continues.
+- Only recognized pre-write rejection responses are retained and continued.
   This policy is for independent requests. There is no implicit rollback of prior
   successes, and later commands do not become conditional on earlier success.
-- Authentication denial (401/403), server indeterminate outcome or transport/
+- Authentication denial (401/403), server indeterminate outcome, internal/unknown
+  error, malformed/inconsistent response/status or transport/
   correlation/protocol failure stops the session. Later lines are not attempted.
   A transport failure produces a transport_uncertain frame where possible and
   never retries. Reconcile the original mutation requestId via status/history
@@ -68,8 +69,20 @@ it does **not** mean a domain mutation occurred or committed.
   and the original input; the next line after the last trustworthy final response
   may have been attempted. Inspect status/history rather than assuming it did not.
 
+Continuation is an explicit current-server allowlist: `invalid_input` with
+400/413/415, `not_found`404, `method_not_allowed`405, and `conflict`/`busy`409.
+For the read-only search operation only, recognized search availability/readiness
+errors503 can continue. Shapes and status/code pairs must match the current
+HTTP/service contract. These paths reject before reservation; failures after
+reservation become indeterminate. Crucially, `finally`/unlock can fail after a
+completed write and produce500/internal_error: it now preserves the complete
+error response and **stops with75**, never inferring that a complete HTTP error
+means no write. Unknown codes and inconsistent bodies/statuses also stop with an
+intact response plus `response_uncertain` annotation when parseable. No automatic
+retry/new IDs/rollback occurs. Future error codes default to stop.
+
 Exit codes for JSONL: 0 all complete requests succeeded;1 at least one local or
-complete ordinary API error;69 startup unavailable;75 stopped/uncertain stream.
+recognized pre-write rejection;69 startup unavailable;75 stopped/uncertain stream.
 Original single-request exit codes remain unchanged.
 
 For dependent operations, use an interactive producer: send one request, read its

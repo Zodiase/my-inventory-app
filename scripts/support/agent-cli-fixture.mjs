@@ -22,6 +22,15 @@ global.fetch=async (_url,init)=>{
  if(body.itemId==='auth-failure')return new Response(JSON.stringify({ok:false,error:{code:'unauthorized',message:'Synthetic denial'}}),{status:401});
  if(body.itemId==='indeterminate')return new Response(JSON.stringify({ok:false,error:{code:'indeterminate',message:'Synthetic pending'}}),{status:409});
  if(body.itemId==='known-failure')return new Response(JSON.stringify({ok:false,error:{code:'invalid_input',message:'Synthetic failure'}}),{status:400});
+ const weird={
+  'unknown-error':[400,{ok:false,error:{code:'future_error',message:'Unknown outcome'}}],
+  'missing-result':[200,{ok:true}],
+  'inconsistent-success':[500,{ok:true,result:{}}],
+  'inconsistent-error':[200,{ok:false,error:{code:'invalid_input',message:'Wrong status'}}],
+  'malformed-error':[400,{ok:false,error:'invalid_input'}],
+  'unexpected-status':[418,{ok:false,error:{code:'invalid_input',message:'Wrong status'}}]
+ }[body.itemId];
+ if(weird)return new Response(JSON.stringify(weird[1]),{status:weird[0]});
  const state=fs.existsSync(process.env.FAKE_STATE)?JSON.parse(fs.readFileSync(process.env.FAKE_STATE,'utf8')):{};
  const writes=['create','update','move','lock','unlock','bindIdentity','createTag'];
  let replayed=false;
@@ -31,6 +40,7 @@ global.fetch=async (_url,init)=>{
    replayed=true;
   }else{state[body.requestId]=value;fs.writeFileSync(process.env.FAKE_STATE,JSON.stringify(state))}
  }
+ if(body.requestId==='after-complete-500'&&!replayed)return new Response(JSON.stringify({ok:false,error:{code:'internal_error',message:'Inspect server outcome'}}),{status:500});
  return new Response(JSON.stringify({ok:true,result:{echo:body},...(writes.includes(body.op)?{replayed}:{}),...(body.itemId==='large'?{padding:'x'.repeat(200000)}:{})}),{status:200});
 };
 `
