@@ -1,0 +1,37 @@
+{
+    "base": "dab73093efddb9c3e45673b7aa0eb97729a4fe03",
+    "artifacts": {
+        "types.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "all-scripts.log": {
+            "bytes": 18401,
+            "sha256": "e4b72a6d692584751dd1befd3454cad4c5a8902682f532132ac6cd3303cdfd5c"
+        },
+        "eslint.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.log": {
+            "bytes": 66,
+            "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        },
+        "green-admission-prototype.log": {
+            "bytes": 2331,
+            "sha256": "f495374dbad0bd94eb042ebdfe49fd0368da891f29374f530ee6b75df7620f4c"
+        },
+        "README.md": {
+            "bytes": 1681,
+            "sha256": "dcdd6adfe9175de2f49d501cc8232bde203730ee8b5c4f1f628bb1cb2529b76b"
+        },
+        "meteor-types.log": {
+            "bytes": 73,
+            "sha256": "411b5bc65b8d26456ccf3c685998fcc2b36e5a9637b484a6abfab94a8ad8a96c"
+        },
+        "red-existing-global-lock.log": {
+            "bytes": 4835,
+            "sha256": "2e9e6680007ac47a272a62c5e77eae82ca0e2598939d7f057ad52ff9e9fe8fdd"
+        }
+    }
+}

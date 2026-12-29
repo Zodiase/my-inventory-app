@@ -1,0 +1,97 @@
+TAP version 13
+# Subtest: strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+ok 1 - strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+  ---
+  duration_ms: 7.435375
+  type: 'test'
+  ...
+# Subtest: unrelated item corrections are admitted while only the overlapping item is quarantined
+not ok 2 - unrelated item corrections are admitted while only the overlapping item is quarantined
+  ---
+  duration_ms: 1.531958
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:130:1'
+  failureType: 'testCodeFailure'
+  error: 'Agent writer is busy or awaiting reconciliation; no new mutation was started'
+  code: 'busy'
+  stack: |-
+    fail (/private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:32:11)
+    /private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:346:20
+    async admission (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:98:9)
+    async TestContext.<anonymous> (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:136:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: incomplete dependencies block only the dependent request and do not reserve unrelated work
+not ok 3 - incomplete dependencies block only the dependent request and do not reserve unrelated work
+  ---
+  duration_ms: 0.35125
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:143:1'
+  failureType: 'testCodeFailure'
+  error: 'Agent writer is busy or awaiting reconciliation; no new mutation was started'
+  code: 'busy'
+  stack: |-
+    fail (/private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:32:11)
+    /private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:346:20
+    async admission (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:98:9)
+    async TestContext.<anonymous> (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:155:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: server derives deterministic create IDs, tag predicates and identity ownership
+ok 4 - server derives deterministic create IDs, tag predicates and identity ownership
+  ---
+  duration_ms: 0.585208
+  type: 'test'
+  ...
+# Subtest: hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+not ok 5 - hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+  ---
+  duration_ms: 1.170875
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:196:1'
+  failureType: 'testCodeFailure'
+  error: 'Agent writer is busy or awaiting reconciliation; no new mutation was started'
+  code: 'busy'
+  stack: |-
+    fail (/private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:32:11)
+    /private/var/folders/pd/0kncqs6s6nl7fzdnbkqng6qh0000gn/T/inventory-resource-contract-2sYKdn/service.js:346:20
+    async admission (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:98:9)
+    async TestContext.<anonymous> (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:211:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+ok 6 - identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+  ---
+  duration_ms: 0.219792
+  type: 'test'
+  ...
+# Subtest: preconditions detect stale versions, missing tags, reused create IDs and locked moves
+ok 7 - preconditions detect stale versions, missing tags, reused create IDs and locked moves
+  ---
+  duration_ms: 0.2595
+  type: 'test'
+  ...
+# Subtest: durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+ok 8 - durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+  ---
+  duration_ms: 0.58
+  type: 'test'
+  ...
+# Subtest: pure admission deliberately does not reserve; an atomic adapter remains mandatory
+ok 9 - pure admission deliberately does not reserve; an atomic adapter remains mandatory
+  ---
+  duration_ms: 0.229166
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 6
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 346.497833
