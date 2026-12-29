@@ -1,0 +1,8 @@
+{
+  "status": "built-local-only",
+  "root": "/private/tmp/inventory-wire-w0-bundle-562fb7f7-6431-49d3-91b8-42698c46a10c",
+  "manifestSha256": "f83b452c9a3fc2efc38ef65cd36623dd0add70e236b20f7cf6348cd8d2c5daab",
+  "fileCount": 245,
+  "bytes": 3114477,
+  "runtimeExecuted": false
+}

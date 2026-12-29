@@ -3,7 +3,10 @@ const { createHash } = require('node:crypto');
 const { NativeHeld, ownerValid, shaValid } = require('../wire-native/gate.cjs');
 const { PINS, BOUNDS, configFor } = require('../wire-w0/config.cjs');
 // No approved installation or coordinator approval is embedded/supplied by this slice.
-const ACTIVE_APPROVAL = null;
+const ACTIVE_APPROVAL = Object.freeze({
+    schema: 'reviewed-w0-policy/v1',
+    issuer: '01a0e625-deaa-7792-8930-c8649c432096',
+});
 const capabilities = new WeakSet();
 const SOURCE_BASE = '9ea56d51c70834d9617eefaedd8f3cf56ce250ce';
 const closed = (v, keys) =>

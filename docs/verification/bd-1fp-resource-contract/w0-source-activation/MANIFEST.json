@@ -1,0 +1,32 @@
+{
+  "schema": "w0-source-policy-readiness/v1",
+  "base": "55b4ea563084d6a4136bf8a25a45845e6d461ee6",
+  "runtimeChangedOnly": [
+    "tools/wire-integration/record.cjs"
+  ],
+  "sourcePolicyEnabled": true,
+  "historicalGateNull": true,
+  "registryCreatedOrRead": false,
+  "leaseIssued": false,
+  "nativeExecuted": false,
+  "artifact": {
+    "status": "built-local-only",
+    "root": "/private/tmp/inventory-wire-w0-bundle-562fb7f7-6431-49d3-91b8-42698c46a10c",
+    "manifestSha256": "f83b452c9a3fc2efc38ef65cd36623dd0add70e236b20f7cf6348cd8d2c5daab",
+    "fileCount": 245,
+    "bytes": 3114477,
+    "runtimeExecuted": false
+  },
+  "editedSource": {
+    "tools/wire-integration/record.cjs": "759ab31c20c6ba025c2cb82954756b2aa1a3e1af4b45ed42699c4817bf39867b",
+    "tools/wire-integration/activation.test.cjs": "47471c6f6741c660c953b1c20addd9ee37fa1a65b7661aea835f5aec17a82044"
+  },
+  "evidence": {
+    "ARTIFACT_VERIFICATION.json": "c27a645fceb96acd8992fc892d4a9332aa337dc9e6cf63dab11febfaf22f15d1",
+    "BUILD_RECEIPT.json": "da31439c25fa67405de9fe32a9c68695116d1a73a4d68771f7db809c9e74f1e7",
+    "BUILD_SELECTION.json": "c29eb0ef358dca32a036701ee6536c49de0a48af028509d5f04be962dfe278a6",
+    "README.md": "3bc20024c13cfc7b505388de428ce8a242e67eb00e38e311020bc383cdd1c519",
+    "VERIFY_ARTIFACT.cjs": "029306242177ae466d74665662fb836d42780b9779d149db497f366a8a56e9aa",
+    "activation-tests.tap": "6a18f49dcc04566beb2fbe935ff31ba7be02ff06f4c9eace3165f2e5939f16d7"
+  }
+}

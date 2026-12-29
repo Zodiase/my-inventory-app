@@ -1,0 +1,172 @@
+TAP version 13
+# Subtest: actual policy is enabled; historical gate remains null; importing modules performs no IO
+ok 1 - actual policy is enabled; historical gate remains null; importing modules performs no IO
+  ---
+  duration_ms: 12.086625
+  type: 'test'
+  ...
+# Subtest: missing registry denies in fake FS without native fallthrough
+ok 2 - missing registry denies in fake FS without native fallthrough
+  ---
+  duration_ms: 1.330333
+  type: 'test'
+  ...
+# Subtest: forged record hash rejected before any native module
+ok 3 - forged record hash rejected before any native module
+  ---
+  duration_ms: 1.531958
+  type: 'test'
+  ...
+# Subtest: wrong issuer rejected before any native module
+ok 4 - wrong issuer rejected before any native module
+  ---
+  duration_ms: 1.5525
+  type: 'test'
+  ...
+# Subtest: non-UUID provenance rejected before any native module
+ok 5 - non-UUID provenance rejected before any native module
+  ---
+  duration_ms: 1.866792
+  type: 'test'
+  ...
+# Subtest: extra permit field rejected before any native module
+ok 6 - extra permit field rejected before any native module
+  ---
+  duration_ms: 1.015875
+  type: 'test'
+  ...
+# Subtest: owner mismatch rejected before any native module
+ok 7 - owner mismatch rejected before any native module
+  ---
+  duration_ms: 1.108542
+  type: 'test'
+  ...
+# Subtest: source ancestry mismatch rejected before any native module
+ok 8 - source ancestry mismatch rejected before any native module
+  ---
+  duration_ms: 0.992708
+  type: 'test'
+  ...
+# Subtest: source hash mismatch rejected before any native module
+ok 9 - source hash mismatch rejected before any native module
+  ---
+  duration_ms: 1.72025
+  type: 'test'
+  ...
+# Subtest: source key mismatch rejected before any native module
+ok 10 - source key mismatch rejected before any native module
+  ---
+  duration_ms: 1.873458
+  type: 'test'
+  ...
+# Subtest: bundle mismatch rejected before any native module
+ok 11 - bundle mismatch rejected before any native module
+  ---
+  duration_ms: 1.132125
+  type: 'test'
+  ...
+# Subtest: wrong pin rejected before any native module
+ok 12 - wrong pin rejected before any native module
+  ---
+  duration_ms: 1.043208
+  type: 'test'
+  ...
+# Subtest: stale lease rejected before any native module
+ok 13 - stale lease rejected before any native module
+  ---
+  duration_ms: 1.116541
+  type: 'test'
+  ...
+# Subtest: not-yet-valid lease rejected before any native module
+ok 14 - not-yet-valid lease rejected before any native module
+  ---
+  duration_ms: 1.061
+  type: 'test'
+  ...
+# Subtest: unbounded run rejected before any native module
+ok 15 - unbounded run rejected before any native module
+  ---
+  duration_ms: 1.072708
+  type: 'test'
+  ...
+# Subtest: unbounded cleanup rejected before any native module
+ok 16 - unbounded cleanup rejected before any native module
+  ---
+  duration_ms: 1.145625
+  type: 'test'
+  ...
+# Subtest: registry mode rejected before any native module
+ok 17 - registry mode rejected before any native module
+  ---
+  duration_ms: 1.576875
+  type: 'test'
+  ...
+# Subtest: registry symlink rejected before any native module
+ok 18 - registry symlink rejected before any native module
+  ---
+  duration_ms: 1.647666
+  type: 'test'
+  ...
+# Subtest: writable permit rejected before any native module
+ok 19 - writable permit rejected before any native module
+  ---
+  duration_ms: 1.572167
+  type: 'test'
+  ...
+# Subtest: payload corruption rejected before any native module
+ok 20 - payload corruption rejected before any native module
+  ---
+  duration_ms: 3.55675
+  type: 'test'
+  ...
+# Subtest: payload writable rejected before any native module
+ok 21 - payload writable rejected before any native module
+  ---
+  duration_ms: 1.427125
+  type: 'test'
+  ...
+# Subtest: host source drift rejected before any native module
+ok 22 - host source drift rejected before any native module
+  ---
+  duration_ms: 1.585875
+  type: 'test'
+  ...
+# Subtest: positive host metadata capability and finite captured cleanup use fake registry only
+ok 23 - positive host metadata capability and finite captured cleanup use fake registry only
+  ---
+  duration_ms: 1.801375
+  type: 'test'
+  ...
+# Subtest: positive immutable entry metadata path validates ready hashes without loading native IO
+ok 24 - positive immutable entry metadata path validates ready hashes without loading native IO
+  ---
+  duration_ms: 1.705084
+  type: 'test'
+  ...
+# Subtest: invalid entry publication hash rejects
+ok 25 - invalid entry publication hash rejects
+  ---
+  duration_ms: 1.088833
+  type: 'test'
+  ...
+# Subtest: unregistered copied/forged/cross-VM capabilities cannot load native IO factories
+ok 26 - unregistered copied/forged/cross-VM capabilities cannot load native IO factories
+  ---
+  duration_ms: 4.11075
+  type: 'test'
+  ...
+# Subtest: host and entry native factories are intercepted even with positive VM capability
+ok 27 - host and entry native factories are intercepted even with positive VM capability
+  ---
+  duration_ms: 5.252209
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 125.297792
