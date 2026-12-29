@@ -1,0 +1,29 @@
+{
+    "schema": "accepted-pure-memory-source/v1",
+    "base": "3b7f11b1e4fa1269574d0c157908d1ebc976097c",
+    "acceptedHeads": {
+        "eligibility": "e5863611af45514c0f6240ed42e5b9adf5dbcde7",
+        "memory": "7319392b81a48bb9318824087bf28018f4f1296d",
+        "representation": "fcb193e510abf081ccc0557b32cf5e9faf073eb8"
+    },
+    "files": {
+        "tools/agent-terminal-eligibility/eligibility.ts": {
+            "bytes": 12904,
+            "sha256": "3ce83627d9da88b1bcf54587cd96157d1c7db7307b4e5e6baf0f3f461578303a"
+        },
+        "tools/agent-terminal-eligibility/pinned-semantics.mjs": {
+            "bytes": 12771,
+            "sha256": "6fc91d6ec425b70bf64b75d8d22eac886cac6a84fbb6378e13bdb2b6933bc2a6"
+        },
+        "tools/agent-memory-plumbing/plumbing.ts": {
+            "bytes": 21403,
+            "sha256": "941ad6231a822567b5d757b13c9f4a5399c60fcde4b7f01406707da78ec4aecf"
+        },
+        "tools/agent-representation-candidate/candidate.ts": {
+            "bytes": 6808,
+            "sha256": "08ad799db83f41d595d441b62e43974bed282a7a1b76dcf3744536f66c10db6e"
+        }
+    },
+    "acceptedHeadsRole": "historical-reviewed-inputs; current functional hashes include the PR200 boundary repair pending independent delta review",
+    "baseRole": "unchanged application source for generated pure semantics"
+}

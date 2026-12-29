@@ -1,0 +1,23 @@
+{
+  "schema": "portable-source-tools-compiler/v1",
+  "base": "3b7f11b1e4fa1269574d0c157908d1ebc976097c",
+  "typescriptVersion": "5.9.3",
+  "files": {
+    "meteor-app/package.json": {
+      "bytes": 4531,
+      "sha256": "80b3fd7522cbb0210843c6692e5aedf3279de54dc71414945cc58a1c907f1005"
+    },
+    "meteor-app/package-lock.json": {
+      "bytes": 600346,
+      "sha256": "6a0b1e46f3e1204e25b89c54c3c959edf37be0544cfe38d9ed6f4bda561b1532"
+    },
+    "meteor-app/node_modules/typescript/package.json": {
+      "bytes": 3620,
+      "sha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6"
+    },
+    "meteor-app/node_modules/typescript/lib/typescript.js": {
+      "bytes": 9112572,
+      "sha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675"
+    }
+  }
+}

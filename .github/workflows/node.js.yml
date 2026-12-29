@@ -40,6 +40,7 @@ jobs:
             - run: npm ci --ignore-scripts
             - run: npm ci --ignore-scripts --prefix meteor-app
             - run: npm run test:scripts
+            - run: node tools/source-tools/run.cjs
 
     type-check:
         name: Check types

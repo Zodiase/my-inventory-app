@@ -1,0 +1,36 @@
+{
+  "compilerVersion": "5.9.3",
+  "fragments": [
+    {
+      "name": "device",
+      "sha256": "8a09a9e254dd7f364dcb451ce2f583b07ca8acf1ab36112d7c3bf82d470da099"
+    },
+    {
+      "name": "AgentError",
+      "sha256": "937c4b252ea4edd20eb4cf327037a3b75c709270289e06ce433c4aaf26363dc6"
+    },
+    {
+      "name": "request-and-hash",
+      "sha256": "c00140b8c1b19ea7294c09682d04242a00bc8869f23c96362dd904ebd55802d7"
+    },
+    {
+      "name": "selector",
+      "sha256": "b96b65ff0e4a22448f2641e8cc5f5c44bfd560be20ec7e960922feffbf1e8759"
+    }
+  ],
+  "files": [
+    {
+      "name": "service",
+      "sha256": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d"
+    },
+    {
+      "name": "items",
+      "sha256": "c6005c3bca90f836c4b4c0f90b2cdb46bafa96a7e6f16ff4c1a941b37d0e0a7d"
+    },
+    {
+      "name": "device",
+      "sha256": "dc75cc97ec57c2a47663f1363828e71a0a4c184b907e486a879d382443cbf49e"
+    }
+  ],
+  "outputSha256": "6fc91d6ec425b70bf64b75d8d22eac886cac6a84fbb6378e13bdb2b6933bc2a6"
+}
