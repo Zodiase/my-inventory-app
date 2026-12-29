@@ -9,6 +9,7 @@ import { useLocation } from 'wouter';
 
 import { InventoryIdentitiesCollection } from '/imports/api/identities';
 import { InventoryItemsCollection, type InventoryItem } from '/imports/api/items';
+import { TagsCollection } from '/imports/api/tags';
 import type { SearchFragment } from '/imports/model/SearchFragment';
 import { AllItemsViewPresentation } from '/imports/ui/AllItemsView/AllItemsViewPresentation';
 import { LoadingState } from '/imports/ui/common/LoadingState';
@@ -115,7 +116,10 @@ export const AllItemsViewContainer = ({
 
         // If filters are provided, merge them with base query
         if (filters.length > 0) {
-            const filterQuery = buildSearchQuery(filters) as Mongo.Selector<InventoryItem>;
+            const filterQuery = buildSearchQuery(
+                filters,
+                TagsCollection.find().fetch()
+            ) as Mongo.Selector<InventoryItem>;
 
             // Combine base query (container scoping) with filter query (AND logic)
             const combinedQuery: Mongo.Selector<InventoryItem> = {

@@ -21,6 +21,7 @@ import { InventorySearchUnavailableError } from '/imports/search/InventorySearch
 import detectCircularReference from '/imports/utility/circularReference';
 import { patchDeviceProperties } from '/imports/utility/deviceDetails';
 import { escapeSearchText } from '/imports/utility/searchText';
+import { tagIdsIncludingDescendants } from '/imports/utility/tagHierarchy';
 
 import { scheduleAgentJournalIndex, waitForAgentJournalSequence } from '../search';
 
@@ -51,7 +52,12 @@ export const agentBackend: Backend = {
     taggedItems: async (tagId, after, limit) =>
         await InventoryItemsCollection.find(
             {
-                tagIds: tagId,
+                tagIds: {
+                    $in: tagIdsIncludingDescendants(
+                        [tagId],
+                        await TagsCollection.find({}, { fields: { parentTagId: 1 } }).fetchAsync()
+                    ),
+                },
                 ...(after === undefined ? {} : { _id: { $gt: after } }),
             },
             { limit, sort: { _id: 1 } }

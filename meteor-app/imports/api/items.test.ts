@@ -3,6 +3,7 @@ import assert from 'assert';
 import { Meteor } from 'meteor/meteor';
 import { Random } from 'meteor/random';
 
+import { TagsCollection } from '/imports/api/tags';
 import type InventoryItem from '/imports/model/InventoryItem';
 import RecordNotFoundException from '/imports/model/RecordNotFoundException';
 import type { SearchFragment } from '/imports/model/SearchFragment';
@@ -208,6 +209,61 @@ describe('items', function () {
     });
 
     describe('literal device retrieval', function () {
+        it('composes parent tags with ranked and literal device matches without duplicates or sibling leakage', async function () {
+            const root = Random.id();
+            const leaf = Random.id();
+            const sibling = Random.id();
+            const tagIds = [root, leaf, sibling];
+            const now = new Date();
+            for (const [_id, parentTagId] of [
+                [root, ''],
+                [leaf, root],
+                [sibling, ''],
+            ]) {
+                await TagsCollection.insertAsync({
+                    _id,
+                    parentTagId,
+                    name: _id,
+                    path: [],
+                    createdAt: now,
+                    modifiedAt: now,
+                });
+            }
+            const parent = await createTestItemDirect('Physical room', true);
+            const extra = { properties: { model: 'Harbor ZX-04', serialNumber: '00001234' } };
+            const direct = await createTestItemDirect('Direct', false, parent, { ...extra, tagIds: [root] });
+            const deep = await createTestItemDirect('Deep', false, parent, { ...extra, tagIds: [root, leaf] });
+            await createTestItemDirect('Sibling', false, parent, { ...extra, tagIds: [sibling] });
+            const before = await InventoryItemsCollection.findOneAsync(deep);
+            let restore = registerInventorySearchProvider({
+                search: async () => ({
+                    hits: [{ id: deep, score: 1, matchedFields: ['properties.model'] }],
+                    estimatedTotalHits: 1,
+                }),
+                health: async () => undefined,
+            });
+            const included: SearchFragment = { type: 'tagInclude', tagIds: [root] };
+            try {
+                const hits = await searchInventory([{ type: 'text', value: 'arbor' }, included]);
+                assert.deepStrictEqual(hits.map((hit) => hit.item._id).sort(), [direct, deep].sort());
+                assert.deepStrictEqual(
+                    hits.find((hit) => hit.item._id === deep)?.path.map((item) => item._id),
+                    [parent, deep]
+                );
+                assert.deepStrictEqual(await InventoryItemsCollection.findOneAsync(deep), before);
+                assert.deepStrictEqual(await searchItems([{ type: 'name', value: 'Harbor' }, included]), []);
+                restore();
+                restore = registerInventorySearchProvider(undefined);
+                await assert.rejects(
+                    async () => await searchInventoryMethod([{ type: 'text', value: 'arbor' }, included]),
+                    (error: unknown) => error instanceof Meteor.Error && error.error === 'search-unavailable'
+                );
+            } finally {
+                restore();
+                await TagsCollection.removeAsync({ _id: { $in: tagIds } });
+            }
+        });
+
         it('preserves omitted legacy values exactly while patching or clearing one property', async function () {
             const id = await createTestItemDirect('Legacy metadata', true, undefined, {
                 properties: {

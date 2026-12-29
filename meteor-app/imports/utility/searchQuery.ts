@@ -1,9 +1,15 @@
+/**
+ * Translate structured search fragments into Mongo selectors shared by server
+ * retrieval and local UI filtering. Tag selection includes descendants while
+ * independent fragments retain their existing AND/OR composition.
+ */
 import type { Filter } from 'mongodb';
 
 import type InventoryItem from '/imports/model/InventoryItem';
 import type SearchFragment from '/imports/model/SearchFragment';
 
 import { escapeSearchText } from './searchText';
+import { tagIdsIncludingDescendants, type TagParent } from './tagHierarchy';
 
 /**
  * Build a MongoDB query from search fragments.
@@ -32,7 +38,10 @@ import { escapeSearchText } from './searchText';
  * const results = await InventoryItemsCollection.find(query).fetchAsync();
  * ```
  */
-export const buildSearchQuery = (fragments: SearchFragment[]): Filter<InventoryItem> => {
+export const buildSearchQuery = (
+    fragments: SearchFragment[],
+    tags: readonly TagParent[] = []
+): Filter<InventoryItem> => {
     if (fragments.length === 0) {
         return {};
     }
@@ -60,7 +69,7 @@ export const buildSearchQuery = (fragments: SearchFragment[]): Filter<InventoryI
                 // Has ANY of the specified tags (OR logic within this fragment)
                 const condition: Filter<InventoryItem> = {
                     tagIds: {
-                        $in: fragment.tagIds,
+                        $in: tagIdsIncludingDescendants(fragment.tagIds, tags),
                     },
                 };
                 conditions.push(condition);
@@ -71,7 +80,7 @@ export const buildSearchQuery = (fragments: SearchFragment[]): Filter<InventoryI
                 // Does NOT have any of the specified tags (NOR logic)
                 const condition: Filter<InventoryItem> = {
                     tagIds: {
-                        $nin: fragment.tagIds,
+                        $nin: tagIdsIncludingDescendants(fragment.tagIds, tags),
                     },
                 };
                 conditions.push(condition);

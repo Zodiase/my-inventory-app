@@ -1,0 +1,15 @@
+
+Running 3 tests using 1 worker
+
+[1A[2K(node:40320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:40320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/3] [chromium] › tests/e2e/app/tag-descendants.spec.ts:45:5 › tag browsing and structured filters include descendants across locations, once per item
+[1A[2K[2/3] [chromium] › tests/e2e/app/tag-descendants.spec.ts:99:5 › agent taggedItems pages direct and descendant matches without changing assignments or containment
+[1A[2K[3/3] [chromium] › tests/e2e/app/tag-descendants.spec.ts:140:5 › parent-only publication includes descendants without relying on the UI to expand IDs
+[1A[2K  3 passed (4.2s)

@@ -1,0 +1,31 @@
+
+Running 19 tests using 1 worker
+
+[1A[2K(node:32200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K(node:32200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+
+[1A[2K[1/19] [chromium] › tests/e2e/app/device-details.spec.ts:24:5 › agent independently creates, edits, clears and searches device fields for items and containers
+[1A[2K[2/19] [chromium] › tests/e2e/app/device-details.spec.ts:212:5 › UI device fields preserve values through error, edit, MAC removal, clear and cancel
+[1A[2K[3/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear make alone
+[1A[2K[4/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear model alone
+[1A[2K[5/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear modelName alone
+[1A[2K[6/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear modelCombined alone
+[1A[2K[7/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear serialNumber alone
+[1A[2K[8/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI item can save and clear macAddresses alone
+[1A[2K[9/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear make alone
+[1A[2K[10/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear model alone
+[1A[2K[11/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear modelName alone
+[1A[2K[12/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear modelCombined alone
+[1A[2K[13/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear serialNumber alone
+[1A[2K[14/19] [chromium] › tests/e2e/app/device-details.spec.ts:265:13 › UI container can save and clear macAddresses alone
+[1A[2K[15/19] [chromium] › tests/e2e/app/device-details.spec.ts:346:5 › legacy records without device fields remain absent through an unrelated UI edit
+[1A[2K[16/19] [chromium] › tests/e2e/app/tag-descendants.spec.ts:60:5 › tag browsing and structured filters include descendants across locations, once per item
+[1A[2K[17/19] [chromium] › tests/e2e/app/tag-descendants.spec.ts:114:5 › agent taggedItems pages direct and descendant matches without changing assignments or containment
+[1A[2K[18/19] [chromium] › tests/e2e/app/tag-descendants.spec.ts:155:5 › parent-only publication includes descendants without relying on the UI to expand IDs
+[1A[2K[19/19] [chromium] › tests/e2e/app/tag-descendants.spec.ts:198:5 › parent filters compose with device literal searches, deduplication and physical scope
+[1A[2K  19 passed (59.0s)
