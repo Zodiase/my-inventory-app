@@ -1,0 +1,35 @@
+{
+    "kind": "synthetic subprocess/startup benchmark",
+    "node": "v22.23.3",
+    "samples": [
+        {
+            "repeat": 1,
+            "requests": 20,
+            "singleMs": 3053.9391250000003,
+            "batchMs": 559.297916,
+            "speedup": 5.460308428898205,
+            "singleDockerStarts": 20,
+            "batchDockerStarts": 2
+        },
+        {
+            "repeat": 2,
+            "requests": 20,
+            "singleMs": 3045.486791,
+            "batchMs": 446.28066600000056,
+            "speedup": 6.824151308853689,
+            "singleDockerStarts": 20,
+            "batchDockerStarts": 2
+        },
+        {
+            "repeat": 3,
+            "requests": 20,
+            "singleMs": 3063.706333,
+            "batchMs": 455.51195799999914,
+            "speedup": 6.725852700885639,
+            "singleDockerStarts": 20,
+            "batchDockerStarts": 2
+        }
+    ],
+    "medianSpeedup": 6.725852700885639,
+    "limitation": "Fake Docker runs the actual bridge with mocked fetch and persistent synthetic receipts. This measures startup amortization, not real Docker/Meteor throughput or household-write performance."
+}
