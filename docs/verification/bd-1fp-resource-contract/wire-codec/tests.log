@@ -1,0 +1,292 @@
+TAP version 13
+# Subtest: module import creates no runtime binding or process side effects
+ok 1 - module import creates no runtime binding or process side effects
+  ---
+  duration_ms: 0.788459
+  type: 'test'
+  ...
+# Subtest: legacy handshake fragmentation at every byte boundary and reply correlation preserve bytes
+ok 2 - legacy handshake fragmentation at every byte boundary and reply correlation preserve bytes
+  ---
+  duration_ms: 6.32275
+  type: 'test'
+  ...
+# Subtest: OP_MSG body and document sequences preserve non-target bytes without payload metadata
+ok 3 - OP_MSG body and document sequences preserve non-target bytes without payload metadata
+  ---
+  duration_ms: 2.20925
+  type: 'test'
+  ...
+# Subtest: sequence-before-body is accepted, both section orders preserve exact bytes
+ok 4 - sequence-before-body is accepted, both section orders preserve exact bytes
+  ---
+  duration_ms: 0.18825
+  type: 'test'
+  ...
+# Subtest: coalesced requests and split replies correlate each request, not global response ID
+ok 5 - coalesced requests and split replies correlate each request, not global response ID
+  ---
+  duration_ms: 0.338333
+  type: 'test'
+  ...
+# Subtest: connection epochs isolate reused IDs; same session int64 identity survives reconnect
+ok 6 - connection epochs isolate reused IDs; same session int64 identity survives reconnect
+  ---
+  duration_ms: 0.743917
+  type: 'test'
+  ...
+# Subtest: exact signed int64 transaction values remain distinct above 2^53
+ok 7 - exact signed int64 transaction values remain distinct above 2^53
+  ---
+  duration_ms: 0.301167
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: lossy double
+ok 8 - reject invalid transaction identity: lossy double
+  ---
+  duration_ms: 0.307792
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: negative
+ok 9 - reject invalid transaction identity: negative
+  ---
+  duration_ms: 0.333959
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: missing session
+ok 10 - reject invalid transaction identity: missing session
+  ---
+  duration_ms: 0.277
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: timestamp type
+ok 11 - reject invalid transaction identity: timestamp type
+  ---
+  duration_ms: 0.155
+  type: 'test'
+  ...
+# Subtest: only synthetic UUID session shape is accepted; raw session never leaks
+ok 12 - only synthetic UUID session shape is accepted; raw session never leaks
+  ---
+  duration_ms: 0.113792
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 1
+ok 13 - explicit unsupported OP_MSG flags fail closed: 1
+  ---
+  duration_ms: 0.106125
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 2
+ok 14 - explicit unsupported OP_MSG flags fail closed: 2
+  ---
+  duration_ms: 0.148458
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 65536
+ok 15 - explicit unsupported OP_MSG flags fail closed: 65536
+  ---
+  duration_ms: 0.1115
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 4
+ok 16 - explicit unsupported OP_MSG flags fail closed: 4
+  ---
+  duration_ms: 0.070958
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 131072
+ok 17 - explicit unsupported OP_MSG flags fail closed: 131072
+  ---
+  duration_ms: 0.065833
+  type: 'test'
+  ...
+# Subtest: OP_COMPRESSED is rejected without parsing or logging payload
+ok 18 - OP_COMPRESSED is rejected without parsing or logging payload
+  ---
+  duration_ms: 0.074542
+  type: 'test'
+  ...
+# Subtest: compression negotiation is refused in requests and replies
+ok 19 - compression negotiation is refused in requests and replies
+  ---
+  duration_ms: 0.125084
+  type: 'test'
+  ...
+# Subtest: legacy handshake reconnect and OP_MSG hello pass-through both work
+ok 20 - legacy handshake reconnect and OP_MSG hello pass-through both work
+  ---
+  duration_ms: 0.057541
+  type: 'test'
+  ...
+# Subtest: non-handshake traffic before confirmed handshake cannot silently bypass
+ok 21 - non-handshake traffic before confirmed handshake cannot silently bypass
+  ---
+  duration_ms: 0.068416
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: -1
+ok 22 - invalid declared frame length fails before allocation: -1
+  ---
+  duration_ms: 0.036875
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 0
+ok 23 - invalid declared frame length fails before allocation: 0
+  ---
+  duration_ms: 0.02675
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 4
+ok 24 - invalid declared frame length fails before allocation: 4
+  ---
+  duration_ms: 0.026084
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 15
+ok 25 - invalid declared frame length fails before allocation: 15
+  ---
+  duration_ms: 0.026084
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 16777217
+ok 26 - invalid declared frame length fails before allocation: 16777217
+  ---
+  duration_ms: 0.02675
+  type: 'test'
+  ...
+# Subtest: truncated frame and malformed native BSON errors are sanitized
+ok 27 - truncated frame and malformed native BSON errors are sanitized
+  ---
+  duration_ms: 0.123958
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: duplicate body
+ok 28 - malformed/unsupported sections: duplicate body
+  ---
+  duration_ms: 0.071209
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: unknown section
+ok 29 - malformed/unsupported sections: unknown section
+  ---
+  duration_ms: 0.063417
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: short sequence
+ok 30 - malformed/unsupported sections: short sequence
+  ---
+  duration_ms: 0.054
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: oversized sequence
+ok 31 - malformed/unsupported sections: oversized sequence
+  ---
+  duration_ms: 0.052708
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: duplicate sequence ID
+ok 32 - malformed/unsupported sections: duplicate sequence ID
+  ---
+  duration_ms: 0.056542
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: dotted sequence path
+ok 33 - malformed/unsupported sections: dotted sequence path
+  ---
+  duration_ms: 0.053584
+  type: 'test'
+  ...
+# Subtest: body sequence collision and missing body are rejected
+ok 34 - body sequence collision and missing body are rejected
+  ---
+  duration_ms: 0.120875
+  type: 'test'
+  ...
+# Subtest: duplicate BSON command/metadata keys cannot hide an alternate transaction
+ok 35 - duplicate BSON command/metadata keys cannot hide an alternate transaction
+  ---
+  duration_ms: 0.117041
+  type: 'test'
+  ...
+# Subtest: depth, element, section, document and frames-per-feed caps are enforced
+ok 36 - depth, element, section, document and frames-per-feed caps are enforced
+  ---
+  duration_ms: 0.268291
+  type: 'test'
+  ...
+# Subtest: outstanding capacity exposes pure backpressure and permits server drain
+ok 37 - outstanding capacity exposes pure backpressure and permits server drain
+  ---
+  duration_ms: 0.086667
+  type: 'test'
+  ...
+# Subtest: buffer budgets, active/lifetime epoch caps and abandoned state are bounded
+ok 38 - buffer budgets, active/lifetime epoch caps and abandoned state are bounded
+  ---
+  duration_ms: 0.076125
+  type: 'test'
+  ...
+# Subtest: request ID collisions, uncorrelated replies and protocol mismatch fail closed
+ok 39 - request ID collisions, uncorrelated replies and protocol mismatch fail closed
+  ---
+  duration_ms: 0.165208
+  type: 'test'
+  ...
+# Subtest: unknown command and all reply payload text stay outside metadata
+ok 40 - unknown command and all reply payload text stay outside metadata
+  ---
+  duration_ms: 0.076125
+  type: 'test'
+  ...
+# Subtest: source chunk mutation after feed cannot mutate retained/returned frame bytes
+ok 41 - source chunk mutation after feed cannot mutate retained/returned frame bytes
+  ---
+  duration_ms: 0.059917
+  type: 'test'
+  ...
+# Subtest: unterminated cstrings, bad UTF8, sparse arrays and malformed reply shape fail closed
+ok 42 - unterminated cstrings, bad UTF8, sparse arrays and malformed reply shape fail closed
+  ---
+  duration_ms: 0.204375
+  type: 'test'
+  ...
+# Subtest: legacy non-handshake queries and legacy reply cursor/flags are explicitly unsupported
+ok 43 - legacy non-handshake queries and legacy reply cursor/flags are explicitly unsupported
+  ---
+  duration_ms: 0.077083
+  type: 'test'
+  ...
+# Subtest: empty chunks are inert, close discards partial bytes and metadata remains immutable
+ok 44 - empty chunks are inert, close discards partial bytes and metadata remains immutable
+  ---
+  duration_ms: 0.306084
+  type: 'test'
+  ...
+# Subtest: constructor rejects unknown/expanded limits and unsupported dependencies without echo
+ok 45 - constructor rejects unknown/expanded limits and unsupported dependencies without echo
+  ---
+  duration_ms: 0.101
+  type: 'test'
+  ...
+# Subtest: native BSON value decoding errors are sanitized and BSON code is not evaluated
+ok 46 - native BSON value decoding errors are sanitized and BSON code is not evaluated
+  ---
+  duration_ms: 0.218791
+  type: 'test'
+  ...
+# Subtest: malformed binary lengths and partial headers stay within strict buffer accounting
+ok 47 - malformed binary lengths and partial headers stay within strict buffer accounting
+  ---
+  duration_ms: 0.099167
+  type: 'test'
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 47
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 89.094875

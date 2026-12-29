@@ -1,0 +1,43 @@
+{
+  "base": "f46238ff2eca223e4351a3f3ccc5aa788b3d8c4b",
+  "status": "pure in-memory component; review pending",
+  "tests": {
+    "focused": 47,
+    "failed": 0,
+    "type": "synthetic Node tests, real pinned BSON encoder/decoder"
+  },
+  "runtime": {
+    "node": "v22.23.3",
+    "bson": "4.7.2"
+  },
+  "dependencySource": {
+    "package.json": {
+      "bytes": 3589,
+      "sha256": "59cc3a6afea0baff9a70a16a58f87cf12a315406c5c3ffda6d07c1842981f216"
+    },
+    "lib/parser/deserializer.js": {
+      "bytes": 30330,
+      "sha256": "a78130552d5324e5f43fefb63785838bffc07c95087cb83736ff671287d96e0f"
+    },
+    "lib/long.js": {
+      "bytes": 37209,
+      "sha256": "16e24a702550eec7f0d2389fccc97a124267e05e28135a3cbfe0e3992e952a4b"
+    }
+  },
+  "sideEffects": {
+    "DockerMongoSocketsListeners": "none started",
+    "appPackageLockChanges": false,
+    "newDependencies": false,
+    "processFaults": false,
+    "sevenWireScenarios": "UNEXECUTED"
+  },
+  "cleanup": "No runtime assets created; only owned worktree and evidence retained for review",
+  "limits": [
+    "not a proxy or general protocol forwarder",
+    "pure advisory pressure, not socket backpressure",
+    "streaming/exhaust/compression/checksum unsupported",
+    "actual handshake/options/bypass/oracle remain W0",
+    "no replica/failover/unknown-wire-commit proof",
+    "returned raw frame bytes must not be logged; metadata/errors sanitized"
+  ]
+}

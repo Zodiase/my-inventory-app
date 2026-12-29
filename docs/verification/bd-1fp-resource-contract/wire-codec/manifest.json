@@ -1,0 +1,40 @@
+{
+  "base": "f46238ff2eca223e4351a3f3ccc5aa788b3d8c4b",
+  "source": {
+    "tools/wire-codec/codec.cjs": {
+      "bytes": 17567,
+      "sha256": "882b7ad255f0b7d5faf53b91f678da2111b8e2dc48657658d5159c4bd48efec0"
+    },
+    "tools/wire-codec/codec.test.cjs": {
+      "bytes": 21361,
+      "sha256": "dd53207983d5f02aa585a5c1d10a7f42cc3a0782b07568d03a313f4731a71ef9"
+    },
+    "tools/wire-codec/README.md": {
+      "bytes": 6651,
+      "sha256": "496ccb3c39a7fa4361e0038c7c7a6d02090a42d784594ecb71e56c99d88c11ad"
+    }
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 1389,
+      "sha256": "fa35282d146e2adcdac8e9251da49596b32affa0696caf48e51956937ebbdc31"
+    },
+    "format.log": {
+      "bytes": 66,
+      "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+    },
+    "receipt.json": {
+      "bytes": 1413,
+      "sha256": "039de566ee666cbeae6b99e083e4c1d72e178006b5d1aaa5ee487521f1345874"
+    },
+    "syntax.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests.log": {
+      "bytes": 9507,
+      "sha256": "839ae24747ca38ff0e778197fefff5a0eee121e8ddbceb411a2366beea2ec426"
+    }
+  },
+  "faultScenarios": "UNEXECUTED"
+}
