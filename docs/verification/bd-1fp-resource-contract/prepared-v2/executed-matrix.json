@@ -1,0 +1,212 @@
+[
+    {
+        "case": "1",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "seven mutations/current device patch/root unset/exact restart replay/atomic per-request outbox; no numeric journal counter"
+    },
+    {
+        "case": "2",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "same-key PREPARE idempotent durable ownership; different content conflicts"
+    },
+    {
+        "case": "3",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "concurrent same-key BEGIN reserves one attempt and enters body once"
+    },
+    {
+        "case": "4",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "unknown PREPARE acknowledgement after actual commit keeps durable scope; overlap blocked/disjoint proceeds; first body needs positive ownership"
+    },
+    {
+        "case": "5",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "unknown BEGIN ack with positive same-local-token confirmation enters once, no new reservation"
+    },
+    {
+        "case": "6",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "unknown BEGIN + unavailable confirmation retains active attempt/claims; new client never resumes, explicit fence terminal"
+    },
+    {
+        "case": "7",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "ack loss AFTER actual domain commit resolves original completed majority receipt without body rerun"
+    },
+    {
+        "case": "8",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "known before-commit abort leaves no domain/ledger/outbox effects but retains durable quarantine until positive fence; no body retry"
+    },
+    {
+        "case": "9",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual late old snapshot loses to generation fence before body; all losing effects absent"
+    },
+    {
+        "case": "10",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual domain transaction wins intent write conflict; contending fence aborts, later fence returns completed replay"
+    },
+    {
+        "case": "11",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "fence winner invalidates a late BEGIN; no reservation/body/effects"
+    },
+    {
+        "case": "12",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "fence ack loss AFTER actual commit rediscovered terminal by new client; no local absence/TTL release or body retry"
+    },
+    {
+        "case": "13",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual SIGKILL before-body + new-client durable quarantine/no body resume; unrelated transaction commits without numeric counter"
+    },
+    {
+        "case": "14",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual SIGKILL after-body + new-client durable quarantine/no body resume; unrelated transaction commits without numeric counter"
+    },
+    {
+        "case": "15",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual late PREPARE commit + injected ack loss; absence authorizes neither fence nor abort, disjoint work proceeds"
+    },
+    {
+        "case": "16",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "parent footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)"
+    },
+    {
+        "case": "17",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "tag footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)"
+    },
+    {
+        "case": "18",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "identity footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)"
+    },
+    {
+        "case": "19",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "stale generation ownership fails closed with no body or owner eviction"
+    },
+    {
+        "case": "20",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "stale token ownership fails closed with no body or owner eviction"
+    },
+    {
+        "case": "21",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "BEGIN wins actual write conflict; later explicit fence invalidates its confirmed authorization before body"
+    },
+    {
+        "case": "22",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "fence transaction abort rolls back generation/terminal state AND claim release; no local absence/timeout release"
+    },
+    {
+        "case": "23",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "unavailable per-intent outcome read fails overlapping preparation closed while disjoint transaction commits"
+    },
+    {
+        "case": "24",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "compatible read owners persist; capacity rejects atomically with no partial intent or eviction"
+    },
+    {
+        "case": "25",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "orphan claim ownership fails closed and remains untouched"
+    },
+    {
+        "case": "26",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "legacy/nonparticipant/household namespace/standalone capability gates fail closed; no migration or repair"
+    },
+    {
+        "case": "27",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "actual collection-specific hashed lsid/txnNumber demonstrates domain/identity/tag/ledger/outbox/terminal release share one transaction"
+    },
+    {
+        "case": "28",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "incomplete declared dependency blocks only dependent without reservation; completed atomic dependency permits"
+    },
+    {
+        "case": "29",
+        "outcome": "PASS",
+        "provenance": "actual isolated Mongo; exact limits in description/contract",
+        "description": "unreviewed capability fields fail closed before reservation; no schema normalization or repair"
+    },
+    {
+        "case": "real-wire-unknown",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "No packet/connection fault or unresolved real Mongo commit outcome injected"
+    },
+    {
+        "case": "multi-node-failover",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "One replica-set member only, no quorum/failover proof"
+    },
+    {
+        "case": "mixed-production-writers",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "No UI/import/background integration or live business/index inspection"
+    },
+    {
+        "case": "legacy-migration",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "No migration/reconciliation or existing audit/lock modification"
+    },
+    {
+        "case": "journal-consumer",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "No numeric journal/search-readiness integration or outbox consumer"
+    },
+    {
+        "case": "same-key-retry-policy",
+        "outcome": "UNEXECUTED_RELEASE_GATE",
+        "provenance": "not claimed",
+        "description": "Fenced outcomes terminal; no authorized body rerun workflow"
+    }
+]

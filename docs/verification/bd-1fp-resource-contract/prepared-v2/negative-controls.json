@@ -1,0 +1,48 @@
+{
+    "passed": true,
+    "controls": [
+        {
+            "mode": "baseline",
+            "normalInvariant": "aborted domain retains durable resource owners",
+            "ownerCount": 2,
+            "normalInvariantPass": true,
+            "abortedRequestLedgerRows": 0,
+            "targetNameUnchanged": true,
+            "overlapAdmitted": false,
+            "meaning": "GREEN baseline"
+        },
+        {
+            "mode": "release-outside-transaction",
+            "normalInvariant": "aborted domain retains durable resource owners",
+            "ownerCount": 0,
+            "normalInvariantPass": false,
+            "abortedRequestLedgerRows": 0,
+            "targetNameUnchanged": true,
+            "overlapAdmitted": true,
+            "meaning": "RED compiled fault leaked claim release despite domain abort"
+        },
+        {
+            "mode": "baseline",
+            "normalInvariant": "losing old snapshot does not enter body after a positive fence",
+            "bodyCalls": 0,
+            "normalInvariantPass": true,
+            "committedDomainRows": 0,
+            "committedLedgerRows": 0,
+            "meaning": "GREEN baseline"
+        },
+        {
+            "mode": "skip-early-cas",
+            "normalInvariant": "losing old snapshot does not enter body after a positive fence",
+            "bodyCalls": 1,
+            "normalInvariantPass": false,
+            "committedDomainRows": 0,
+            "committedLedgerRows": 0,
+            "meaning": "RED body authorization only; final intent CAS/transaction conflict STILL prevented every committed effect. No false both-commits claim."
+        }
+    ],
+    "variantProvenance": "Only disposable compiled JS copies changed: release session removed; early modifying CAS removed plus matching revision bookkeeping adjustment. Source TS unchanged.",
+    "limits": [
+        "No real network/replica failover",
+        "Early-CAS removal does NOT defeat all atomic safety because final intent CAS and Mongo conflict remain; observed RED is unauthorized body entry, not committed data loss"
+    ]
+}

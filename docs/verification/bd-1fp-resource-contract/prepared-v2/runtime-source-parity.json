@@ -1,0 +1,18 @@
+{
+    "frozenBase": "a0e6c3343d61a0bbbb4c7b40f1da596bd69b0625",
+    "productionApp": "4139bc8d0b8472a58b2993410695814446f5413d",
+    "unchangedFiles": {
+        "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+        "meteor-app/server/agent/http.ts": "092776bdabd46c314e42ca6f98e69ccb502f1daa90937de71e324618cb0f17b6",
+        "meteor-app/server/agent/backend.ts": "0dccb433c74f1ce10df54870241d7f2747af1fa63b9fd9545c949763b5cf43f2",
+        "meteor-app/server/agent/index.ts": "3637d107493136c14f1d3ed3172b51c4003966b22614820d98d15e53f0282424",
+        "meteor-app/server/agent/resourceScope.ts": "9cc9a74306c08589b8edd365cfa2d372a5daf77094b172e058bc13f08c5e72ff",
+        "meteor-app/server/agent/scopedTransactionPrototype.ts": "f76863d2bd27176d04bbe3fa31a58bc3647ffc9a172bcc4d0761d6f95b116f31",
+        "meteor-app/server/main.ts": "25c7cbbfe7951c7effd9a23c768368686fd09c8a8e47feda1c1dd133eb7fba74",
+        "meteor-app/package.json": "80b3fd7522cbb0210843c6692e5aedf3279de54dc71414945cc58a1c907f1005"
+    },
+    "diff": "",
+    "startupImportScan": "",
+    "publicParserChanges": false,
+    "liveOperations": false
+}

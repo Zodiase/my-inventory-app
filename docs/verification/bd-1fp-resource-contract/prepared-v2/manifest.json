@@ -1,0 +1,92 @@
+{
+    "base": "a0e6c3343d61a0bbbb4c7b40f1da596bd69b0625",
+    "status": "partial unimported isolated v2; independent review pending; no live authority",
+    "source": {
+        "meteor-app/server/agent/preparedMutationPrototype.ts": {
+            "bytes": 37273,
+            "sha256": "c85f392f0bf4f4c4f08dd34076a651cfc5dc2619f884435ffb2555dd66613688"
+        },
+        "meteor-app/server/agent/preparedMutationBackend.ts": {
+            "bytes": 6830,
+            "sha256": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779"
+        },
+        "scripts/support/prepared-mutation-acceptance.cjs": {
+            "bytes": 39445,
+            "sha256": "aae6d0201d067d770f7ea1441ce88eb59459772c96de6e553cc31c976f612c7b"
+        },
+        "scripts/support/prepared-mutation-crash-child.cjs": {
+            "bytes": 1168,
+            "sha256": "11117c41188fc10ca58df486bf985a9eab7998ca5bf235b22a5a65b6975cd516"
+        },
+        "scripts/support/prepared-mutation-negative.cjs": {
+            "bytes": 6760,
+            "sha256": "88f96e2aadb6431eaba315aab957842758a2a33542a58a97517ec44063a21526"
+        },
+        "docs/AGENT_V2_BEGIN_REFINEMENT.md": {
+            "bytes": 2104,
+            "sha256": "434f65f4f2234599b6faf3323d09e71f7249d8c4ff14e5bdc53d76dd68c1ba9e"
+        },
+        "docs/AGENT_PREPARED_MUTATION_PROTOTYPE.md": {
+            "bytes": 11805,
+            "sha256": "36cba607bd42c4304fe34bf821fb151c0b93d61312a58bffa110e9530d3aeb9f"
+        }
+    },
+    "artifacts": {
+        "types.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "eslint.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.log": {
+            "bytes": 132,
+            "sha256": "2941e4554b8ac9e56c55f1d561b10c95c3e93e99417bce694684d14adbe2df34"
+        },
+        "negative-runtime-and-cleanup.json": {
+            "bytes": 3864,
+            "sha256": "abfa12f019520b0ed19c612caff0e849ee3cfd7c9bed553ef317798ef9ff6d23"
+        },
+        "negative-controls.json": {
+            "bytes": 2081,
+            "sha256": "172e9c13578458bb7fcfe82e5fc03186b5a41d9935f0592ddb93f725791ecaec"
+        },
+        "positive-runtime-and-cleanup.json": {
+            "bytes": 3995,
+            "sha256": "7e1c45ae8e9dd5bd1567ca08af990a5e9061eeedb730cb8e6217db445fca7b40"
+        },
+        "runtime-source-parity.json": {
+            "bytes": 1180,
+            "sha256": "9c5ab4c1ef5239fd136ac65ec229648f38910593f8b4d32faa00cb38b05a1902"
+        },
+        "README.md": {
+            "bytes": 1549,
+            "sha256": "f49d54421da90e65957728e87ef5a2f8b06a6b80a801b09b8adc1c692c912fd3"
+        },
+        "harness.mjs": {
+            "bytes": 7465,
+            "sha256": "37dadb780558445f92f961e89b9046d61b8bcc7f8e2023f38b92d288fd483c9d"
+        },
+        "session-commands.jsonl": {
+            "bytes": 753138,
+            "sha256": "c948842f9e3fe7206daba1b8e29861054469358b8f2576e8572ad2026d32a065"
+        },
+        "negative-harness.mjs": {
+            "bytes": 8413,
+            "sha256": "f2e243d307e15d34f38db6779a18d6aeab2a58ac88af548563f573facabe3ecd"
+        },
+        "positive-checks.json": {
+            "bytes": 3988,
+            "sha256": "bf5a7e4ead61e124093be222f05d3012f6b75166dd4c5f28be97674f553126a0"
+        },
+        "scripts.log": {
+            "bytes": 19546,
+            "sha256": "aee629d10b04419d66d3cd6b3ba70085053e31b6f070287275b3d510492ac5a6"
+        },
+        "executed-matrix.json": {
+            "bytes": 9328,
+            "sha256": "94e09c0dc3da3de5014bd4fcff203487e26dba1791e4244affca43826aab5e4a"
+        }
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "passed": true,
+    "checks": [
+        "seven mutations/current device patch/root unset/exact restart replay/atomic per-request outbox; no numeric journal counter",
+        "same-key PREPARE idempotent durable ownership; different content conflicts",
+        "concurrent same-key BEGIN reserves one attempt and enters body once",
+        "unknown PREPARE acknowledgement after actual commit keeps durable scope; overlap blocked/disjoint proceeds; first body needs positive ownership",
+        "unknown BEGIN ack with positive same-local-token confirmation enters once, no new reservation",
+        "unknown BEGIN + unavailable confirmation retains active attempt/claims; new client never resumes, explicit fence terminal",
+        "ack loss AFTER actual domain commit resolves original completed majority receipt without body rerun",
+        "known before-commit abort leaves no domain/ledger/outbox effects but retains durable quarantine until positive fence; no body retry",
+        "actual late old snapshot loses to generation fence before body; all losing effects absent",
+        "actual domain transaction wins intent write conflict; contending fence aborts, later fence returns completed replay",
+        "fence winner invalidates a late BEGIN; no reservation/body/effects",
+        "fence ack loss AFTER actual commit rediscovered terminal by new client; no local absence/TTL release or body retry",
+        "actual SIGKILL before-body + new-client durable quarantine/no body resume; unrelated transaction commits without numeric counter",
+        "actual SIGKILL after-body + new-client durable quarantine/no body resume; unrelated transaction commits without numeric counter",
+        "actual late PREPARE commit + injected ack loss; absence authorizes neither fence nor abort, disjoint work proceeds",
+        "parent footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)",
+        "tag footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)",
+        "identity footprint drift rejected before body/effects, original claims retained (raw synthetic fault only)",
+        "stale generation ownership fails closed with no body or owner eviction",
+        "stale token ownership fails closed with no body or owner eviction",
+        "BEGIN wins actual write conflict; later explicit fence invalidates its confirmed authorization before body",
+        "fence transaction abort rolls back generation/terminal state AND claim release; no local absence/timeout release",
+        "unavailable per-intent outcome read fails overlapping preparation closed while disjoint transaction commits",
+        "compatible read owners persist; capacity rejects atomically with no partial intent or eviction",
+        "orphan claim ownership fails closed and remains untouched",
+        "legacy/nonparticipant/household namespace/standalone capability gates fail closed; no migration or repair",
+        "actual collection-specific hashed lsid/txnNumber demonstrates domain/identity/tag/ledger/outbox/terminal release share one transaction",
+        "incomplete declared dependency blocks only dependent without reservation; completed atomic dependency permits",
+        "unreviewed capability fields fail closed before reservation; no schema normalization or repair"
+    ],
+    "topology": {
+        "version": "4.4.29",
+        "setName": "bd1fp",
+        "maxWireVersion": 9,
+        "members": 1,
+        "network": "none; shared isolated namespace; zero published ports"
+    },
+    "driver": "4.17.2",
+    "faultLimits": [
+        "ack losses injected AFTER actual successful commit",
+        "before-network commit abort injection is not real network unknown/failover",
+        "late domain/fence schedules use actual concurrent Mongo transactions",
+        "actual separate Node process SIGKILL and raw synthetic drift/capacity controls are tested; real replica failover remains untested"
+    ]
+}

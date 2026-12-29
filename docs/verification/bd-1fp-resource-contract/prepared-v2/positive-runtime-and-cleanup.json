@@ -1,0 +1,86 @@
+{
+    "root": "/private/tmp/bd1fp-v2-rs-gK9uz4",
+    "source": "a0e6c3343d61a0bbbb4c7b40f1da596bd69b0625",
+    "uncommittedCandidate": true,
+    "sourceHashes": {
+        "meteor-app/server/agent/preparedMutationPrototype.ts": "c85f392f0bf4f4c4f08dd34076a651cfc5dc2619f884435ffb2555dd66613688",
+        "meteor-app/server/agent/preparedMutationBackend.ts": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779",
+        "meteor-app/server/agent/resourceScope.ts": "9cc9a74306c08589b8edd365cfa2d372a5daf77094b172e058bc13f08c5e72ff",
+        "meteor-app/server/agent/service.ts": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+        "scripts/support/prepared-mutation-acceptance.cjs": "aae6d0201d067d770f7ea1441ce88eb59459772c96de6e553cc31c976f612c7b",
+        "scripts/support/prepared-mutation-crash-child.cjs": "11117c41188fc10ca58df486bf985a9eab7998ca5bf235b22a5a65b6975cd516"
+    },
+    "fixtureIds": {
+        "rs": "b15a8f994df1a6d2da117c37793cc9b56edf50ceb8b6ce30c8ca18a48ee5f805",
+        "standalone": "d372775a19478b9ce91bbb0d0d1ab5d0a23bbd83708efb657aad2a91e2564cf7",
+        "test": "4e3f4ead026e7cce74b6e0d0123b4cf8133f8b8df4189fdac839138060fc901b"
+    },
+    "runtime": [
+        {
+            "id": "b15a8f994df1a6d2da117c37793cc9b56edf50ceb8b6ce30c8ca18a48ee5f805",
+            "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+            "network": "none",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "volume",
+                    "name": "5533ede22de98e3f5365174bca4f57d5dd1f390e6cf4d9e072c27799cdbe03be",
+                    "target": "/data/configdb",
+                    "readWrite": true
+                },
+                {
+                    "type": "volume",
+                    "name": "e114642391e930840519714d28ca693b61e44807b54df88e099741460df885dd",
+                    "target": "/data/db",
+                    "readWrite": true
+                }
+            ]
+        },
+        {
+            "id": "d372775a19478b9ce91bbb0d0d1ab5d0a23bbd83708efb657aad2a91e2564cf7",
+            "image": "sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+            "network": "container:b15a8f994df1a6d2da117c37793cc9b56edf50ceb8b6ce30c8ca18a48ee5f805",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "volume",
+                    "name": "c5a0f460fef224cf404e8962551598ca1bda5ec3f319ae414cf6bc64e174a91d",
+                    "target": "/data/configdb",
+                    "readWrite": true
+                },
+                {
+                    "type": "volume",
+                    "name": "e81e69aed9ad80b7267754cadeec8f9475af37efe228a345c13faaefb256e260",
+                    "target": "/data/db",
+                    "readWrite": true
+                }
+            ]
+        },
+        {
+            "id": "4e3f4ead026e7cce74b6e0d0123b4cf8133f8b8df4189fdac839138060fc901b",
+            "image": "sha256:1898d4a5faea00281665b4292384302bde068ebbb1cd953148dadcf09b24f56d",
+            "network": "container:b15a8f994df1a6d2da117c37793cc9b56edf50ceb8b6ce30c8ca18a48ee5f805",
+            "bindings": {},
+            "mounts": [
+                {
+                    "type": "bind",
+                    "target": "/deps",
+                    "readWrite": false
+                },
+                {
+                    "type": "bind",
+                    "target": "/fixture",
+                    "readWrite": false
+                }
+            ]
+        }
+    ],
+    "testExit": 0,
+    "stderr": "(node:1) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.\n(Use `node --trace-deprecation ...` to show where the warning was created)",
+    "cleanup": {
+        "ownedFixturesRemoved": true,
+        "noPublishedPorts": true,
+        "noHouseholdConnections": true,
+        "ownedAnonymousVolumesRemoved": 4
+    }
+}
