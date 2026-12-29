@@ -5,7 +5,7 @@
  */
 import { Box, CheckBox, Form, FormField, Text, TextArea, TextInput } from 'grommet';
 import type { FormExtendedEvent } from 'grommet';
-import React, { useState, useRef, useLayoutEffect, type ReactElement } from 'react';
+import React, { Children, useState, useRef, useLayoutEffect, type ReactElement, type ReactNode } from 'react';
 
 import type { InventoryItem } from '/imports/model/InventoryItem';
 import { MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_NAME_LENGTH } from '/imports/model/ItemConstants';
@@ -64,6 +64,9 @@ export interface ItemFormProps {
 
     /** Callback when creating a new tag from the form */
     onCreateNewTag?: () => void;
+
+    /** Opt in to reserved phone form actions; default callers keep their original DOM layout. */
+    phoneFormActions?: boolean;
 }
 
 export const ItemForm = ({
@@ -74,6 +77,7 @@ export const ItemForm = ({
     error,
     availableTags,
     onCreateNewTag,
+    phoneFormActions = false,
 }: ItemFormProps): ReactElement => {
     const [name, setName] = useState(initialValues.name ?? '');
     const [description, setDescription] = useState(initialValues.description ?? '');
@@ -232,173 +236,201 @@ export const ItemForm = ({
     const hasError = typeof error === 'string' && error !== '';
     const displayError = hasValidationError ? validationError : hasError ? error : '';
 
+    const fields: ReactElement<{ children?: ReactNode }> = (
+        <>
+            {/* Show loading spinner overlay during submission */}
+            {isActuallySubmitting && (
+                <Box
+                    style={{
+                        position: 'absolute',
+                        top: 0,
+                        left: 0,
+                        right: 0,
+                        bottom: 0,
+                        zIndex: 100,
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'rgba(255, 255, 255, 0.8)',
+                    }}
+                >
+                    <LoadingSpinner size="medium" />
+                </Box>
+            )}
+
+            {displayError !== '' && (
+                <Box
+                    background="status-error"
+                    pad="small"
+                    round="small"
+                    border={{ color: 'status-error', size: 'small' }}
+                >
+                    <Text color="white" size="small">
+                        {displayError}
+                    </Text>
+                </Box>
+            )}
+
+            <FormField
+                name="name"
+                label="Name"
+                required
+                help={
+                    <Text
+                        size="small"
+                        color={
+                            nameLength > MAX_ITEM_NAME_LENGTH
+                                ? 'status-error'
+                                : nameLength > MAX_ITEM_NAME_LENGTH * SCROLL_THRESHOLD_RATIO
+                                ? 'status-warning'
+                                : 'dark-6'
+                        }
+                    >
+                        {nameLength} / {MAX_ITEM_NAME_LENGTH} characters
+                    </Text>
+                }
+            >
+                <TextInput
+                    name="name"
+                    value={name}
+                    onChange={(event) => {
+                        setName(event.target.value);
+                    }}
+                    placeholder="Enter item name"
+                    disabled={isActuallySubmitting}
+                    autoFocus
+                    maxLength={MAX_ITEM_NAME_LENGTH + SCROLL_PADDING_PX}
+                />
+            </FormField>
+
+            <FormField
+                name="description"
+                label="Description"
+                help={
+                    <Text
+                        size="small"
+                        color={
+                            descriptionLength > MAX_ITEM_DESCRIPTION_LENGTH
+                                ? 'status-error'
+                                : descriptionLength > MAX_ITEM_DESCRIPTION_LENGTH * WARNING_THRESHOLD_PERCENT
+                                ? 'status-warning'
+                                : 'dark-6'
+                        }
+                    >
+                        {descriptionLength} / {MAX_ITEM_DESCRIPTION_LENGTH} characters
+                    </Text>
+                }
+            >
+                <TextArea
+                    name="description"
+                    value={description}
+                    onChange={(event) => {
+                        setDescription(event.target.value);
+                    }}
+                    placeholder="Enter optional description"
+                    disabled={isActuallySubmitting}
+                    resize="vertical"
+                    rows={5}
+                    maxLength={5050}
+                />
+            </FormField>
+
+            <Box pad={{ vertical: 'small' }}>
+                <CheckBox
+                    name="isContainer"
+                    label="This item is a container (can hold other items)"
+                    checked={isContainer}
+                    onChange={(event) => {
+                        setIsContainer(event.target.checked);
+                    }}
+                    disabled={isActuallySubmitting}
+                />
+            </Box>
+
+            <DeviceDetailsEditor
+                value={device}
+                errors={deviceErrors}
+                disabled={isActuallySubmitting}
+                onChange={(value) => {
+                    setDeviceErrors((previous) => {
+                        const next = { ...previous };
+                        for (const field of ['make', 'model', 'serialNumber'] as const) {
+                            if (device[field] !== value[field]) Reflect.deleteProperty(next, field);
+                        }
+                        for (const key of Object.keys(previous).filter((key) => key.startsWith('macAddresses'))) {
+                            const match = /^macAddresses\.(\d+)\.(label|address)$/u.exec(key);
+                            if (match === null) {
+                                if (device.macAddresses.length !== value.macAddresses.length)
+                                    Reflect.deleteProperty(next, key);
+                                continue;
+                            }
+                            const oldRow = device.macAddresses[Number(match[1])];
+                            const newIndex = value.macAddresses.findIndex((row) => row.key === oldRow.key);
+                            const field = match[2] as 'label' | 'address';
+                            Reflect.deleteProperty(next, key);
+                            if (newIndex >= 0 && oldRow[field] === value.macAddresses[newIndex][field])
+                                next[`macAddresses.${newIndex}.${field}`] = previous[key];
+                        }
+                        return next;
+                    });
+                    setDevice(value);
+                }}
+                nextKey={() => nextMacKey.current++}
+            />
+
+            {availableTags !== undefined && (
+                <TagSelector
+                    availableTags={availableTags}
+                    phoneFormActions={phoneFormActions}
+                    selectedTagIds={selectedTagIds}
+                    onToggleTag={(tagId, isSelected) => {
+                        setSelectedTagIds((currentTagIds) =>
+                            isSelected
+                                ? [...new Set([...currentTagIds, tagId])]
+                                : currentTagIds.filter((currentTagId) => currentTagId !== tagId)
+                        );
+                    }}
+                    onCreateNewTag={onCreateNewTag}
+                    disabled={isActuallySubmitting}
+                />
+            )}
+        </>
+    );
+    // Grommet's gap insertion inspects direct React children; a Fragment hides field boundaries.
+    const fieldChildren = Children.toArray(fields.props.children);
+
     return (
         <Form
             ref={formRef}
+            className={phoneFormActions ? 'phone-form' : undefined}
             style={{ width: '100%', maxWidth: '48rem', minWidth: 0, margin: '0 auto' }}
             onSubmit={(event) => {
                 void handleSubmit(event);
             }}
             validate="blur"
         >
-            <Box gap="medium" pad="medium" width="100%" style={{ minWidth: 0 }}>
-                {/* Show loading spinner overlay during submission */}
-                {isActuallySubmitting && (
-                    <Box
-                        style={{
-                            position: 'absolute',
-                            top: 0,
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            zIndex: 100,
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            background: 'rgba(255, 255, 255, 0.8)',
-                        }}
-                    >
-                        <LoadingSpinner size="medium" />
+            <Box
+                className={phoneFormActions ? 'phone-form-layout' : undefined}
+                gap={phoneFormActions ? undefined : 'medium'}
+                pad="medium"
+                width="100%"
+                style={{ minWidth: 0 }}
+            >
+                {phoneFormActions ? (
+                    <Box className="phone-form-body" pad="medium" width="100%">
+                        {fieldChildren}
                     </Box>
+                ) : (
+                    fieldChildren
                 )}
 
-                {displayError !== '' && (
-                    <Box
-                        background="status-error"
-                        pad="small"
-                        round="small"
-                        border={{ color: 'status-error', size: 'small' }}
-                    >
-                        <Text color="white" size="small">
-                            {displayError}
-                        </Text>
-                    </Box>
-                )}
-
-                <FormField
-                    name="name"
-                    label="Name"
-                    required
-                    help={
-                        <Text
-                            size="small"
-                            color={
-                                nameLength > MAX_ITEM_NAME_LENGTH
-                                    ? 'status-error'
-                                    : nameLength > MAX_ITEM_NAME_LENGTH * SCROLL_THRESHOLD_RATIO
-                                    ? 'status-warning'
-                                    : 'dark-6'
-                            }
-                        >
-                            {nameLength} / {MAX_ITEM_NAME_LENGTH} characters
-                        </Text>
-                    }
+                <Box
+                    className={phoneFormActions ? 'phone-form-actions' : undefined}
+                    direction="row"
+                    wrap
+                    gap={phoneFormActions ? undefined : 'medium'}
+                    justify="end"
                 >
-                    <TextInput
-                        name="name"
-                        value={name}
-                        onChange={(event) => {
-                            setName(event.target.value);
-                        }}
-                        placeholder="Enter item name"
-                        disabled={isActuallySubmitting}
-                        autoFocus
-                        maxLength={MAX_ITEM_NAME_LENGTH + SCROLL_PADDING_PX}
-                    />
-                </FormField>
-
-                <FormField
-                    name="description"
-                    label="Description"
-                    help={
-                        <Text
-                            size="small"
-                            color={
-                                descriptionLength > MAX_ITEM_DESCRIPTION_LENGTH
-                                    ? 'status-error'
-                                    : descriptionLength > MAX_ITEM_DESCRIPTION_LENGTH * WARNING_THRESHOLD_PERCENT
-                                    ? 'status-warning'
-                                    : 'dark-6'
-                            }
-                        >
-                            {descriptionLength} / {MAX_ITEM_DESCRIPTION_LENGTH} characters
-                        </Text>
-                    }
-                >
-                    <TextArea
-                        name="description"
-                        value={description}
-                        onChange={(event) => {
-                            setDescription(event.target.value);
-                        }}
-                        placeholder="Enter optional description"
-                        disabled={isActuallySubmitting}
-                        resize="vertical"
-                        rows={5}
-                        maxLength={5050}
-                    />
-                </FormField>
-
-                <Box pad={{ vertical: 'small' }}>
-                    <CheckBox
-                        name="isContainer"
-                        label="This item is a container (can hold other items)"
-                        checked={isContainer}
-                        onChange={(event) => {
-                            setIsContainer(event.target.checked);
-                        }}
-                        disabled={isActuallySubmitting}
-                    />
-                </Box>
-
-                <DeviceDetailsEditor
-                    value={device}
-                    errors={deviceErrors}
-                    disabled={isActuallySubmitting}
-                    onChange={(value) => {
-                        setDeviceErrors((previous) => {
-                            const next = { ...previous };
-                            for (const field of ['make', 'model', 'serialNumber'] as const) {
-                                if (device[field] !== value[field]) Reflect.deleteProperty(next, field);
-                            }
-                            for (const key of Object.keys(previous).filter((key) => key.startsWith('macAddresses'))) {
-                                const match = /^macAddresses\.(\d+)\.(label|address)$/u.exec(key);
-                                if (match === null) {
-                                    if (device.macAddresses.length !== value.macAddresses.length)
-                                        Reflect.deleteProperty(next, key);
-                                    continue;
-                                }
-                                const oldRow = device.macAddresses[Number(match[1])];
-                                const newIndex = value.macAddresses.findIndex((row) => row.key === oldRow.key);
-                                const field = match[2] as 'label' | 'address';
-                                Reflect.deleteProperty(next, key);
-                                if (newIndex >= 0 && oldRow[field] === value.macAddresses[newIndex][field])
-                                    next[`macAddresses.${newIndex}.${field}`] = previous[key];
-                            }
-                            return next;
-                        });
-                        setDevice(value);
-                    }}
-                    nextKey={() => nextMacKey.current++}
-                />
-
-                {availableTags !== undefined && (
-                    <TagSelector
-                        availableTags={availableTags}
-                        selectedTagIds={selectedTagIds}
-                        onToggleTag={(tagId, isSelected) => {
-                            setSelectedTagIds((currentTagIds) =>
-                                isSelected
-                                    ? [...new Set([...currentTagIds, tagId])]
-                                    : currentTagIds.filter((currentTagId) => currentTagId !== tagId)
-                            );
-                        }}
-                        onCreateNewTag={onCreateNewTag}
-                        disabled={isActuallySubmitting}
-                    />
-                )}
-
-                <Box direction="row" wrap gap="medium" justify="end">
                     {onCancel !== undefined && (
                         <TouchButton
                             type="button"

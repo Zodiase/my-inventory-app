@@ -319,6 +319,7 @@ export const ItemDetailView: React.FC<RouteItemDetailViewProps> = ({ deleteRetur
 
             {isEditing && (
                 <ItemDialog
+                    phoneFormActions
                     title="Edit Item"
                     onClose={() => {
                         setIsEditing(false);
@@ -326,6 +327,7 @@ export const ItemDetailView: React.FC<RouteItemDetailViewProps> = ({ deleteRetur
                 >
                     {errorMessage !== undefined && <Text color="status-critical">{errorMessage}</Text>}
                     <ItemForm
+                        phoneFormActions
                         initialValues={item}
                         availableTags={allTags}
                         onSubmit={handleUpdateItem}

@@ -29,6 +29,9 @@ export interface TagSelectorProps {
     /** Whether the selector is disabled (e.g., during async operations) */
     disabled?: boolean;
 
+    /** Remove the inner phone list cap only within the opt-in form body. */
+    phoneFormActions?: boolean;
+
     /** Optional message to display when no tags are available */
     emptyMessage?: string;
 }
@@ -60,6 +63,7 @@ export const TagSelector: React.FC<TagSelectorProps> = ({
     onCreateNewTag,
     disabled = false,
     emptyMessage = 'No tags available',
+    phoneFormActions = false,
 }) => {
     const handleToggle = (tagId: string, checked: boolean): void => {
         if (onToggleTag !== undefined && !disabled) {
@@ -90,7 +94,12 @@ export const TagSelector: React.FC<TagSelectorProps> = ({
                     <Text color="dark-3">{emptyMessage}</Text>
                 </Box>
             ) : (
-                <Box gap="xsmall" overflow="auto" style={{ maxHeight: '400px', WebkitOverflowScrolling: 'touch' }}>
+                <Box
+                    className={phoneFormActions ? 'phone-form-tags' : undefined}
+                    gap="xsmall"
+                    overflow="auto"
+                    style={{ maxHeight: '400px', WebkitOverflowScrolling: 'touch' }}
+                >
                     {availableTags.map((tag) => (
                         <Box
                             key={tag._id}
