@@ -1,0 +1,25 @@
+TAP version 13
+# Subtest: unknown or malformed persisted resource coverage fails closed before overlap decisions
+not ok 1 - unknown or malformed persisted resource coverage fails closed before overlap decisions
+  ---
+  duration_ms: 8.06475
+  type: 'test'
+  location: '/private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:351:1'
+  failureType: 'testCodeFailure'
+  error: 'Missing expected exception: {"key":"[\\"future-resource\\",\\"a\\"]","mode":"write","expectedVersion":"20ccb3d1c6ef3be0acf3dc63016cbd4b0ffeb7c4ca329fdf7ae02a591c5de486"}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  stack: |-
+    TestContext.<anonymous> (file:///private/tmp/inventory-bd-1fp-1/scripts/agent-resource-scope.test.mjs:376:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 312.460125

@@ -1,0 +1,70 @@
+TAP version 13
+# Subtest: strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+ok 1 - strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+  ---
+  duration_ms: 6.830708
+  type: 'test'
+  ...
+# Subtest: unrelated item corrections are admitted while only the overlapping item is quarantined
+ok 2 - unrelated item corrections are admitted while only the overlapping item is quarantined
+  ---
+  duration_ms: 1.140875
+  type: 'test'
+  ...
+# Subtest: incomplete dependencies block only the dependent request and do not reserve unrelated work
+ok 3 - incomplete dependencies block only the dependent request and do not reserve unrelated work
+  ---
+  duration_ms: 0.301333
+  type: 'test'
+  ...
+# Subtest: server derives deterministic create IDs, tag predicates and identity ownership
+ok 4 - server derives deterministic create IDs, tag predicates and identity ownership
+  ---
+  duration_ms: 1.144417
+  type: 'test'
+  ...
+# Subtest: hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+ok 5 - hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+  ---
+  duration_ms: 0.710625
+  type: 'test'
+  ...
+# Subtest: identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+ok 6 - identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+  ---
+  duration_ms: 0.186958
+  type: 'test'
+  ...
+# Subtest: preconditions detect stale versions, missing tags, reused create IDs and locked moves
+ok 7 - preconditions detect stale versions, missing tags, reused create IDs and locked moves
+  ---
+  duration_ms: 0.244542
+  type: 'test'
+  ...
+# Subtest: durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+ok 8 - durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+  ---
+  duration_ms: 0.494375
+  type: 'test'
+  ...
+# Subtest: pure admission deliberately does not reserve; an atomic adapter remains mandatory
+ok 9 - pure admission deliberately does not reserve; an atomic adapter remains mandatory
+  ---
+  duration_ms: 0.261416
+  type: 'test'
+  ...
+# Subtest: unknown or malformed persisted resource coverage fails closed before overlap decisions
+ok 10 - unknown or malformed persisted resource coverage fails closed before overlap decisions
+  ---
+  duration_ms: 0.586958
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 280.52475

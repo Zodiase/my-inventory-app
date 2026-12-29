@@ -37,7 +37,9 @@ Admission first preserves exact completed replay and conflict behavior. It never
 resumes an existing pending/indeterminate request. Incomplete/missing declared
 dependencies block only that dependent request without reserving it. Pending
 scoped records quarantine only overlapping read/write resources; read/read alone
-is compatible. Unknown/unreviewed legacy pending scopes fail closed with
+is compatible. Persisted scopes require closed shapes, unique claims, canonical two-string JSON
+keys of supported kinds, and kind-specific mode/hash/absence rules. Unknown,
+malformed or unreviewed legacy pending scopes fail closed with
 migration_required. Completed legacy records still replay.
 
 ## Transaction adapter — required next gate, not implemented
@@ -45,6 +47,10 @@ migration_required. Completed legacy records still replay.
 Pure admission does not reserve anything: two calls over an empty snapshot can
 both admit the same resource. A test explicitly demonstrates this limitation.
 Do not wrap this prototype in a separate read-then-write lock implementation.
+
+Before deriving any current-state preconditions, the adapter must resolve exact
+completed replay by original request key/fingerprint. Re-deriving an already
+completed update against changed current state would incorrectly reject replay.
 
 A future adapter must verify replica-set/transaction capability and fail closed
 if unavailable. Within one session/transaction it must read authoritative state,

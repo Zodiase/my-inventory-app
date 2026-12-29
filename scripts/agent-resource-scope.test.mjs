@@ -346,3 +346,64 @@ test('pure admission deliberately does not reserve; an atomic adapter remains ma
         (e) => e.code === 'resource_busy'
     );
 });
+
+test('unknown or malformed persisted resource coverage fails closed before overlap decisions', async () => {
+    const f = fixture();
+    const a = parse(update(f, 'a'));
+    const b = parse(update(f, 'b'));
+    const scope = await derive(b, f.snapshot);
+    const validHash = version('snapshot');
+    const invalidClaims = [
+        { key: '["future-resource","a"]', mode: 'write', expectedVersion: validHash },
+        { key: 'not-a-resource-key', mode: 'write', expectedVersion: null },
+        { key: '["tag-siblings",broken', mode: 'write' },
+        { key: '["item","a","extra"]', mode: 'write', expectedVersion: validHash },
+        { key: '[ "item", "a" ]', mode: 'write', expectedVersion: validHash },
+        { key: '["item",""]', mode: 'write', expectedVersion: validHash },
+        { key: '["identity","not-a-hash"]', mode: 'write', expectedVersion: null },
+        { key: key('item', 'a'), mode: 'read', expectedVersion: null },
+        { key: key('item', 'a'), mode: 'write', expectedVersion: null },
+        { key: key('tag', 'a'), mode: 'write', expectedVersion: null },
+        { key: key('tag', 'a'), mode: 'read', expectedVersion: null },
+        { key: key('tag', 'a'), mode: 'write', expectedVersion: validHash },
+        { key: key('item-identities', 'a'), mode: 'write', expectedVersion: null },
+        { key: key('identity', validHash), mode: 'read', expectedVersion: validHash },
+        { key: key('tag-siblings', ''), mode: 'write', expectedVersion: null },
+        { key: key('tag-siblings', ''), mode: 'read' },
+        { key: key('item', 'a'), mode: 'write', expectedVersion: validHash, extra: true },
+    ];
+    for (const claim of invalidClaims) {
+        const pending = record(a, { schemaVersion: 1, claims: [claim] });
+        assert.throws(
+            () => assess(b, scope, [pending]),
+            (e) => e.code === 'migration_required',
+            JSON.stringify(claim)
+        );
+    }
+    const good = await derive(a, f.snapshot);
+    for (const malformed of [
+        { schemaVersion: 1, claims: [...good.claims, ...good.claims] },
+        { schemaVersion: 1, claims: good.claims, extra: true },
+    ])
+        assert.throws(
+            () => assess(b, scope, [record(a, malformed)]),
+            (e) => e.code === 'migration_required'
+        );
+    assert.equal(assess(b, scope, [record(a, JSON.parse(JSON.stringify(good)))]), 'admit');
+    for (const command of [
+        create('valid-new-item'),
+        { op: 'createTag', requestId: 'valid-new-tag', source, tag: { name: 'New tag' } },
+        {
+            op: 'bindIdentity',
+            requestId: 'valid-binding',
+            source,
+            itemId: 'a',
+            expectedVersion: version(f.items.get('a')),
+            externalIdentity: { namespace: 'id', value: 'new' },
+        },
+    ]) {
+        const pendingMutation = parse(command);
+        const pendingScope = await derive(pendingMutation, f.snapshot);
+        assert.equal(assess(b, scope, [record(pendingMutation, JSON.parse(JSON.stringify(pendingScope)))]), 'admit');
+    }
+});

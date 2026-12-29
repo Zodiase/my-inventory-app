@@ -44,6 +44,7 @@ export interface AdmissionRecord {
 const MAX_DEPENDENCIES = 100;
 const MAX_REQUEST_ID = 200;
 const MAX_ANCESTORS = 1000;
+const RESOURCE_KEY_PARTS = 2;
 const mutations = new Set(['create', 'update', 'move', 'lock', 'unlock', 'bindIdentity', 'createTag']);
 const fail = (code: string, message: string): never => {
     throw new AgentError(code, message);
@@ -166,25 +167,65 @@ export const scopesOverlap = (left: ResourceScope, right: ResourceScope): boolea
     });
 };
 
+const isHash = (value: unknown): value is string => typeof value === 'string' && /^[a-f0-9]{64}$/u.test(value);
+const isResourceClaim = (value: unknown): value is ResourceClaim => {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+    const claim = value as Record<string, unknown>;
+    if (
+        Object.keys(claim).some((field) => !['key', 'mode', 'expectedVersion'].includes(field)) ||
+        typeof claim.key !== 'string' ||
+        (claim.mode !== 'read' && claim.mode !== 'write')
+    )
+        return false;
+    let tuple: unknown = null;
+    try {
+        tuple = JSON.parse(claim.key);
+    } catch {
+        return false;
+    }
+    if (!Array.isArray(tuple) || tuple.length !== RESOURCE_KEY_PARTS || JSON.stringify(tuple) !== claim.key)
+        return false;
+    const [kind, id] = tuple as unknown[];
+    if (
+        typeof kind !== 'string' ||
+        typeof id !== 'string' ||
+        id.length > MAX_REQUEST_ID ||
+        (id === '' && kind !== 'tag-siblings')
+    )
+        return false;
+    if (kind === 'tag-siblings') return claim.mode === 'write' && !Object.hasOwn(claim, 'expectedVersion');
+    if (kind === 'identity')
+        return (
+            isHash(id) && claim.mode === 'write' && (claim.expectedVersion === null || isHash(claim.expectedVersion))
+        );
+    if (kind === 'item-identities') return isHash(claim.expectedVersion);
+    if (kind === 'item')
+        return (
+            isHash(claim.expectedVersion) ||
+            (claim.mode === 'write' && claim.expectedVersion === null && /^agent-[a-f0-9]{64}$/u.test(id))
+        );
+    if (kind === 'tag')
+        return claim.mode === 'read'
+            ? isHash(claim.expectedVersion)
+            : claim.expectedVersion === null && /^agent-tag-[a-f0-9]{64}$/u.test(id);
+    return false;
+};
 const isResourceScope = (value: unknown): value is ResourceScope => {
-    if (typeof value !== 'object' || value === null) return false;
-    const candidate = value as { schemaVersion?: unknown; claims?: unknown };
-    return (
-        candidate.schemaVersion === 1 &&
-        Array.isArray(candidate.claims) &&
-        candidate.claims.length > 0 &&
-        candidate.claims.every((entry: unknown) => {
-            if (typeof entry !== 'object' || entry === null) return false;
-            const claim = entry as { key?: unknown; mode?: unknown; expectedVersion?: unknown };
-            return (
-                typeof claim.key === 'string' &&
-                (claim.mode === 'read' || claim.mode === 'write') &&
-                (claim.expectedVersion === null ||
-                    (typeof claim.expectedVersion === 'string' && /^[a-f0-9]{64}$/u.test(claim.expectedVersion)) ||
-                    (claim.expectedVersion === undefined && claim.key.startsWith('["tag-siblings",')))
-            );
-        })
-    );
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+    const candidate = value as Record<string, unknown>;
+    if (
+        Object.keys(candidate).some((field) => !['schemaVersion', 'claims'].includes(field)) ||
+        candidate.schemaVersion !== 1 ||
+        !Array.isArray(candidate.claims) ||
+        candidate.claims.length === 0
+    )
+        return false;
+    const keys = new Set<string>();
+    return candidate.claims.every((claim: unknown) => {
+        if (!isResourceClaim(claim) || keys.has(claim.key)) return false;
+        keys.add(claim.key);
+        return true;
+    });
 };
 
 /** Evaluate only a trusted durable ledger snapshot inside the future admission transaction. */

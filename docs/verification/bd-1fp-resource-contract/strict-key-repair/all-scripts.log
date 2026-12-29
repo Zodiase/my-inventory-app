@@ -1,0 +1,502 @@
+TAP version 13
+# Subtest: nested items, source and visible notes, identity lookup, correction and move history
+ok 1 - nested items, source and visible notes, identity lookup, correction and move history
+  ---
+  duration_ms: 9.981792
+  type: 'test'
+  ...
+# Subtest: exact replay survives service restart and changed payload conflicts
+ok 2 - exact replay survives service restart and changed payload conflicts
+  ---
+  duration_ms: 0.626709
+  type: 'test'
+  ...
+# Subtest: search journal barrier rejects lag, then permits retrieval at the completed point
+ok 3 - search journal barrier rejects lag, then permits retrieval at the completed point
+  ---
+  duration_ms: 0.452375
+  type: 'test'
+  ...
+# Subtest: stale correction and external identity reuse conflict without mutation
+ok 4 - stale correction and external identity reuse conflict without mutation
+  ---
+  duration_ms: 0.6015
+  type: 'test'
+  ...
+# Subtest: crash after inventory mutation before ledger completion stays indeterminate across restart
+ok 5 - crash after inventory mutation before ledger completion stays indeterminate across restart
+  ---
+  duration_ms: 0.270375
+  type: 'test'
+  ...
+# Subtest: invalid parent, cycles and malformed input do not reserve requests
+ok 6 - invalid parent, cycles and malformed input do not reserve requests
+  ---
+  duration_ms: 0.528041
+  type: 'test'
+  ...
+# Subtest: simultaneous duplicate requests cannot create twice
+ok 7 - simultaneous duplicate requests cannot create twice
+  ---
+  duration_ms: 0.240292
+  type: 'test'
+  ...
+# Subtest: HTTP requires opt-in, bearer auth and loopback with no browser/proxy headers
+ok 8 - HTTP requires opt-in, bearer auth and loopback with no browser/proxy headers
+  ---
+  duration_ms: 2.983917
+  type: 'test'
+  ...
+# Subtest: HTTP reports required search dependency failure distinctly
+ok 9 - HTTP reports required search dependency failure distinctly
+  ---
+  duration_ms: 0.600042
+  type: 'test'
+  ...
+# Subtest: HTTP reports search journal lag distinctly from an empty result
+ok 10 - HTTP reports search journal lag distinctly from an empty result
+  ---
+  duration_ms: 0.535458
+  type: 'test'
+  ...
+# Subtest: Meteor dev proxy accepts one verified loopback hop, retaining auth and production isolation
+ok 11 - Meteor dev proxy accepts one verified loopback hop, retaining auth and production isolation
+  ---
+  duration_ms: 0.5215
+  type: 'test'
+  ...
+# Subtest: live hierarchy discovers new descendants and moves without intake receipts; reads do not mutate
+ok 12 - live hierarchy discovers new descendants and moves without intake receipts; reads do not mutate
+  ---
+  duration_ms: 0.982
+  type: 'test'
+  ...
+# Subtest: children pagination covers large sibling sets and root items without silently dropping rows
+ok 13 - children pagination covers large sibling sets and root items without silently dropping rows
+  ---
+  duration_ms: 7.295625
+  type: 'test'
+  ...
+# Subtest: bounded search finds names, descriptions and aliases with current location context
+ok 14 - bounded search finds names, descriptions and aliases with current location context
+  ---
+  duration_ms: 0.817333
+  type: 'test'
+  ...
+# Subtest: search omits a hit that disappears before its location path resolves
+ok 15 - search omits a hit that disappears before its location path resolves
+  ---
+  duration_ms: 0.161167
+  type: 'test'
+  ...
+# Subtest: hierarchy rejects cycles, invalid selectors and missing or noncontainer roots
+ok 16 - hierarchy rejects cycles, invalid selectors and missing or noncontainer roots
+  ---
+  duration_ms: 0.403958
+  type: 'test'
+  ...
+# Subtest: tag hierarchy, literal discovery, assignment, removal, replay and stale guards
+ok 17 - tag hierarchy, literal discovery, assignment, removal, replay and stale guards
+  ---
+  duration_ms: 2.400667
+  type: 'test'
+  ...
+# Subtest: tag creation crash exposes deterministic candidate and blocks duplicate retry
+ok 18 - tag creation crash exposes deterministic candidate and blocks duplicate retry
+  ---
+  duration_ms: 0.229833
+  type: 'test'
+  ...
+# Subtest: tag pagination and malformed requests are bounded and read only
+ok 19 - tag pagination and malformed requests are bounded and read only
+  ---
+  duration_ms: 4.842833
+  type: 'test'
+  ...
+# Subtest: invalid device writes reserve nothing; identifier searches retain lag and outage errors
+ok 20 - invalid device writes reserve nothing; identifier searches retain lag and outage errors
+  ---
+  duration_ms: 0.460959
+  type: 'test'
+  ...
+# Subtest: strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+ok 21 - strict dependency envelope rejects caller scopes and keeps legacy fingerprints
+  ---
+  duration_ms: 13.557834
+  type: 'test'
+  ...
+# Subtest: unrelated item corrections are admitted while only the overlapping item is quarantined
+ok 22 - unrelated item corrections are admitted while only the overlapping item is quarantined
+  ---
+  duration_ms: 1.380084
+  type: 'test'
+  ...
+# Subtest: incomplete dependencies block only the dependent request and do not reserve unrelated work
+ok 23 - incomplete dependencies block only the dependent request and do not reserve unrelated work
+  ---
+  duration_ms: 0.347833
+  type: 'test'
+  ...
+# Subtest: server derives deterministic create IDs, tag predicates and identity ownership
+ok 24 - server derives deterministic create IDs, tag predicates and identity ownership
+  ---
+  duration_ms: 1.310541
+  type: 'test'
+  ...
+# Subtest: hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+ok 25 - hierarchy guards block ancestor moves and reciprocal moves, while sibling branches share read ancestors
+  ---
+  duration_ms: 0.797875
+  type: 'test'
+  ...
+# Subtest: identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+ok 26 - identity scopes conflict across target items and aggregate readbacks guard concurrent binding
+  ---
+  duration_ms: 0.211917
+  type: 'test'
+  ...
+# Subtest: preconditions detect stale versions, missing tags, reused create IDs and locked moves
+ok 27 - preconditions detect stale versions, missing tags, reused create IDs and locked moves
+  ---
+  duration_ms: 0.285959
+  type: 'test'
+  ...
+# Subtest: durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+ok 28 - durable restart decisions preserve replay/conflicts and never silently resume pending outcomes
+  ---
+  duration_ms: 0.567625
+  type: 'test'
+  ...
+# Subtest: pure admission deliberately does not reserve; an atomic adapter remains mandatory
+ok 29 - pure admission deliberately does not reserve; an atomic adapter remains mandatory
+  ---
+  duration_ms: 0.305958
+  type: 'test'
+  ...
+# Subtest: unknown or malformed persisted resource coverage fails closed before overlap decisions
+ok 30 - unknown or malformed persisted resource coverage fails closed before overlap decisions
+  ---
+  duration_ms: 0.656083
+  type: 'test'
+  ...
+# Subtest: check-prerequisites accepts a pinned feature directory on master via .specify/feature.json
+ok 31 - check-prerequisites accepts a pinned feature directory on master via .specify/feature.json
+  ---
+  duration_ms: 305.357541
+  type: 'test'
+  ...
+# Subtest: removes generated Meteor local state while preserving the local DB
+ok 32 - removes generated Meteor local state while preserving the local DB
+  ---
+  duration_ms: 16.277292
+  type: 'test'
+  ...
+# Subtest: MAC formats normalize equivalently and malformed/nonstring writes reject
+ok 33 - MAC formats normalize equivalently and malformed/nonstring writes reject
+  ---
+  duration_ms: 2.444125
+  type: 'test'
+  ...
+# Subtest: independent field patches and explicit clears preserve other metadata
+ok 34 - independent field patches and explicit clears preserve other metadata
+  ---
+  duration_ms: 4.875666
+  type: 'test'
+  ...
+# Subtest: literal device selector escapes regex text and canonicalizes address queries
+ok 35 - literal device selector escapes regex text and canonicalizes address queries
+  ---
+  duration_ms: 0.17275
+  type: 'test'
+  ...
+# Subtest: capability fails closed; recorder and drain exclude private payloads
+ok 36 - capability fails closed; recorder and drain exclude private payloads
+  ---
+  duration_ms: 1.830916
+  type: 'test'
+  ...
+# Subtest: alias overflow and ring truncation cannot pretend to preserve exact identity
+ok 37 - alias overflow and ring truncation cannot pretend to preserve exact identity
+  ---
+  duration_ms: 4.140333
+  type: 'test'
+  ...
+# Subtest: same native commit batch links child and gate without assuming parent means child
+ok 38 - same native commit batch links child and gate without assuming parent means child
+  ---
+  duration_ms: 0.241
+  type: 'test'
+  ...
+# Subtest: hot reload, unsupported callback and stopped producer remain explicit
+ok 39 - hot reload, unsupported callback and stopped producer remain explicit
+  ---
+  duration_ms: 0.271541
+  type: 'test'
+  ...
+# Subtest: records each original getter once and keeps OR short-circuit skips
+ok 40 - records each original getter once and keeps OR short-circuit skips
+  ---
+  duration_ms: 0.689209
+  type: 'test'
+  ...
+# Subtest: drain cannot promote malformed or truncated evidence to complete
+ok 41 - drain cannot promote malformed or truncated evidence to complete
+  ---
+  duration_ms: 0.202334
+  type: 'test'
+  ...
+# Subtest: malformed supplied metadata and damaged last-commit correlation fail closed
+ok 42 - malformed supplied metadata and damaged last-commit correlation fail closed
+  ---
+  duration_ms: 0.346084
+  type: 'test'
+  ...
+# Subtest: interrupted tracker path is valid; later shell commits cannot complete a missing route
+ok 43 - interrupted tracker path is valid; later shell commits cannot complete a missing route
+  ---
+  duration_ms: 1.556041
+  type: 'test'
+  ...
+# Subtest: synthetic phase-before-exception retains an interrupted path and linked public category
+ok 44 - synthetic phase-before-exception retains an interrupted path and linked public category
+  ---
+  duration_ms: 1.637
+  type: 'test'
+  ...
+# Subtest: route and shell commits share native batch but preserve their own immutable frames
+ok 45 - route and shell commits share native batch but preserve their own immutable frames
+  ---
+  duration_ms: 0.764166
+  type: 'test'
+  ...
+# Subtest: stage2 expanded markers overflow honestly and v1 output remains identical
+ok 46 - stage2 expanded markers overflow honestly and v1 output remains identical
+  ---
+  duration_ms: 6.658833
+  type: 'test'
+  ...
+# Subtest: public errors never store private fields and early errors remain unlinked across rapid navigation
+ok 47 - public errors never store private fields and early errors remain unlinked across rapid navigation
+  ---
+  duration_ms: 0.361708
+  type: 'test'
+  ...
+# Subtest: original hooks, reactive callbacks and getter evaluation order are unchanged from merged baseline
+ok 48 - original hooks, reactive callbacks and getter evaluation order are unchanged from merged baseline
+  ---
+  duration_ms: 17.408667
+  type: 'test'
+  ...
+# Subtest: public observer ignores subframes, never serializes errors or console handles, and removes listeners
+ok 49 - public observer ignores subframes, never serializes errors or console handles, and removes listeners
+  ---
+  duration_ms: 5.253666
+  type: 'test'
+  ...
+# Subtest: correlates DDP readiness with samples without retaining private payloads
+ok 50 - correlates DDP readiness with samples without retaining private payloads
+  ---
+  duration_ms: 1.529416
+  type: 'test'
+  ...
+# Subtest: bounds retained history, aliases and frames while keeping the latest failure state
+ok 51 - bounds retained history, aliases and frames while keeping the latest failure state
+  ---
+  duration_ms: 3.901208
+  type: 'test'
+  ...
+# Subtest: a stalled browser cannot hang failure capture, and the artifact reports incomplete sampling
+ok 52 - a stalled browser cannot hang failure capture, and the artifact reports incomplete sampling
+  ---
+  duration_ms: 509.401583
+  type: 'test'
+  ...
+# Subtest: caps socket observers and removes all listeners after capture
+ok 53 - caps socket observers and removes all listeners after capture
+  ---
+  duration_ms: 1.780667
+  type: 'test'
+  ...
+# Subtest: F01/F09 new epoch cancels pending and rejects old results; repeated mode entry is idempotent
+ok 54 - F01/F09 new epoch cancels pending and rejects old results; repeated mode entry is idempotent
+  ---
+  duration_ms: 2.111
+  type: 'test'
+  ...
+# Subtest: F02 literal UUID case and numeric zeros survive, product is not an owned identity
+ok 55 - F02 literal UUID case and numeric zeros survive, product is not an owned identity
+  ---
+  duration_ms: 0.243709
+  type: 'test'
+  ...
+# Subtest: F03 grammar rejects empty, whitespace, truncated, control, URLs and unknown action versions
+ok 56 - F03 grammar rejects empty, whitespace, truncated, control, URLs and unknown action versions
+  ---
+  duration_ms: 0.06025
+  type: 'test'
+  ...
+# Subtest: F04 clean pause resumes immediately; interrupted partial requires a discarded boundary
+ok 57 - F04 clean pause resumes immediately; interrupted partial requires a discarded boundary
+  ---
+  duration_ms: 0.087834
+  type: 'test'
+  ...
+# Subtest: F05/F07 doubled empty delimiters never duplicate; identical reads remain distinct
+ok 58 - F05/F07 doubled empty delimiters never duplicate; identical reads remain distinct
+  ---
+  duration_ms: 0.067042
+  type: 'test'
+  ...
+# Subtest: F08 capture ABC resolves C/A/B without reordering or replacing latest evidence
+ok 59 - F08 capture ABC resolves C/A/B without reordering or replacing latest evidence
+  ---
+  duration_ms: 0.08075
+  type: 'test'
+  ...
+# Subtest: F12 scan commands are unavailable off/paused, reserved invalid verbs never reach resolution
+ok 60 - F12 scan commands are unavailable off/paused, reserved invalid verbs never reach resolution
+  ---
+  duration_ms: 0.053958
+  type: 'test'
+  ...
+# Subtest: F13 every allowlisted command and tap have matching semantic mode and capture effects
+ok 61 - F13 every allowlisted command and tap have matching semantic mode and capture effects
+  ---
+  duration_ms: 0.1255
+  type: 'test'
+  ...
+# Subtest: F15 retry links original, retains failed outcome, rejects previous attempt and cancellation results
+ok 62 - F15 retry links original, retains failed outcome, rejects previous attempt and cancellation results
+  ---
+  duration_ms: 0.289709
+  type: 'test'
+  ...
+# Subtest: F16 pending backpressure is visible and no unseen queued read survives resume
+ok 63 - F16 pending backpressure is visible and no unseen queued read survives resume
+  ---
+  duration_ms: 0.319083
+  type: 'test'
+  ...
+# Subtest: record bound also applies to repeated interruptions and discarded reads
+ok 64 - record bound also applies to repeated interruptions and discarded reads
+  ---
+  duration_ms: 0.263209
+  type: 'test'
+  ...
+# Subtest: targeted negative controls fail at partial concat, stale epoch, outside command and duplicate delimiter guards
+ok 65 - targeted negative controls fail at partial concat, stale epoch, outside command and duplicate delimiter guards
+  ---
+  duration_ms: 72.483958
+  type: 'test'
+  ...
+# Subtest: F15/F16 existing-record retry retains full history and shares explicit pending/attempt guards
+ok 66 - F15/F16 existing-record retry retains full history and shares explicit pending/attempt guards
+  ---
+  duration_ms: 0.598667
+  type: 'test'
+  ...
+# Subtest: verified same-input scan transitions continue, cancel old epoch and accept the next frame
+ok 67 - verified same-input scan transitions continue, cancel old epoch and accept the next frame
+  ---
+  duration_ms: 0.089708
+  type: 'test'
+  ...
+# Subtest: continuation authorization cannot bypass interruption, partial boundary or tap transitions
+ok 68 - continuation authorization cannot bypass interruption, partial boundary or tap transitions
+  ---
+  duration_ms: 0.091542
+  type: 'test'
+  ...
+# Subtest: negative control detects removal of verified-context gate
+ok 69 - negative control detects removal of verified-context gate
+  ---
+  duration_ms: 9.755833
+  type: 'test'
+  ...
+# Subtest: benchmark refuses an index outside the disposable namespace
+ok 70 - benchmark refuses an index outside the disposable namespace
+  ---
+  duration_ms: 93.346333
+  type: 'test'
+  ...
+# Subtest: benchmark requires confirmation for an explicitly named disposable index
+ok 71 - benchmark requires confirmation for an explicitly named disposable index
+  ---
+  duration_ms: 93.85825
+  type: 'test'
+  ...
+# Subtest: formats visual delta percentages for PR comments
+ok 72 - formats visual delta percentages for PR comments
+  ---
+  duration_ms: 0.534792
+  type: 'test'
+  ...
+# Subtest: builds changed visual report with diff and composite files
+ok 73 - builds changed visual report with diff and composite files
+  ---
+  duration_ms: 145.703042
+  type: 'test'
+  ...
+# Subtest: focuses changed composites around the padded changed bounds
+ok 74 - focuses changed composites around the padded changed bounds
+  ---
+  duration_ms: 58.45675
+  type: 'test'
+  ...
+# Subtest: renders changed composite as a translucent overlay on the after image
+ok 75 - renders changed composite as a translucent overlay on the after image
+  ---
+  duration_ms: 44.300125
+  type: 'test'
+  ...
+# Subtest: builds unchanged visual report without composite file
+ok 76 - builds unchanged visual report without composite file
+  ---
+  duration_ms: 1.832458
+  type: 'test'
+  ...
+# Subtest: builds scan-first PR comment with changed evidence gallery
+ok 77 - builds scan-first PR comment with changed evidence gallery
+  ---
+  duration_ms: 0.266958
+  type: 'test'
+  ...
+# Subtest: selects core route smoke for ordinary UI changes
+ok 78 - selects core route smoke for ordinary UI changes
+  ---
+  duration_ms: 1.242875
+  type: 'test'
+  ...
+# Subtest: selects core and focused Items screenshots for Items view changes
+ok 79 - selects core and focused Items screenshots for Items view changes
+  ---
+  duration_ms: 0.113833
+  type: 'test'
+  ...
+# Subtest: selects core and focused Tags screenshots for Tags view changes
+ok 80 - selects core and focused Tags screenshots for Tags view changes
+  ---
+  duration_ms: 0.0665
+  type: 'test'
+  ...
+# Subtest: selects all scenarios for shared visual infrastructure changes
+ok 81 - selects all scenarios for shared visual infrastructure changes
+  ---
+  duration_ms: 0.109834
+  type: 'test'
+  ...
+# Subtest: selects no scenarios for docs-only changes
+ok 82 - selects no scenarios for docs-only changes
+  ---
+  duration_ms: 0.055375
+  type: 'test'
+  ...
+1..82
+# tests 82
+# suites 0
+# pass 82
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 649.996208

@@ -1,0 +1,33 @@
+{
+    "reviewedBase": "cccdf59ab139e0a179ff3290fa5245abb6a35413",
+    "artifacts": {
+        "types.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "all-scripts.log": {
+            "bytes": 18638,
+            "sha256": "ede1f692b4e0de9fac62984bcfd4faa37c062d7ff92cd3ee7d381000038e98d1"
+        },
+        "eslint.log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "format.log": {
+            "bytes": 66,
+            "sha256": "17aa973d3f004560237d9a95171210b0671deff23d61628eecf7322ff5938f20"
+        },
+        "green.log": {
+            "bytes": 2580,
+            "sha256": "64b9c634970cffc8245132c82b316e75ef43d19d6812258c64b4a504e47dfb24"
+        },
+        "README.md": {
+            "bytes": 1693,
+            "sha256": "cd31d1b748a75747686339d9f25387538cc67eefa19698861506afffcf2815b6"
+        },
+        "red-before-fix.log": {
+            "bytes": 982,
+            "sha256": "ef93de6dfc85d4311bbd0f90378946ae8f69dac2ee9243aa4886a12c54a72b11"
+        }
+    }
+}
