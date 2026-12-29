@@ -1,0 +1,105 @@
+{
+  "build": {
+    "status": "built-local-only",
+    "root": "/private/tmp/inventory-wire-w0-bundle-8d098874-14ec-4f09-b9de-de1f0edbdc05",
+    "manifestSha256": "d55f5b46b8628ff88b93ae3ad533571986e7f25c31f58be1223a7ce443962343",
+    "fileCount": 245,
+    "bytes": 3114147,
+    "runtimeExecuted": false
+  },
+  "verify": {
+    "status": "verified-local-only",
+    "root": "/private/tmp/inventory-wire-w0-bundle-8d098874-14ec-4f09-b9de-de1f0edbdc05",
+    "manifestHash": "d55f5b46b8628ff88b93ae3ad533571986e7f25c31f58be1223a7ce443962343",
+    "fileCount": 246,
+    "bytes": 3196238,
+    "runtimeExecuted": false
+  },
+  "payload": {
+    "sources": {
+      "tools/wire-codec/codec.cjs": "882b7ad255f0b7d5faf53b91f678da2111b8e2dc48657658d5159c4bd48efec0",
+      "tools/wire-w0/audit.cjs": "ef829142ded6f99fd5ff5b58f01c844669470c5182e3183a7f0e91f8fbf7a224",
+      "tools/wire-w0/bridge.cjs": "5945b70aadb990644ff45852386c91b082be9e4dd645a9aa51ead36cb01c17f0",
+      "tools/wire-w0/config.cjs": "095505edb6ff02237e699a5a8531d31220060c05446ffe2dcee98c184f4314c6",
+      "tools/wire-w0/runner.cjs": "ab2f42a9c18a6af2ed34586871e51abc08c4ec35bc3c5e368b8a13a7526fa348",
+      "tools/wire-w0/scenario.cjs": "ce1131afdc7fc9f2e3aede465ba3c43770fe8370640598466d285dcbaf3483c4",
+      "tools/wire-w0/witness.cjs": "01e5e7b508b6723bc80b8eb5c062231c4fd0cfb914fdf95158b3b359f01293f4",
+      "tools/wire-native/docker.cjs": "28897ba3bf6db8680871368ad34d4cf16b97affe657b1223760ec9cab3a3aed5",
+      "tools/wire-native/entry-io.cjs": "a0b3cf87a6791956974763bba3000a02dbc450efaeed02518ac4caee0ba24812",
+      "tools/wire-native/entry.cjs": "0be8247762f170bebac516774db0a3bb287c678caa14522b82a0472f382a3558",
+      "tools/wire-native/gate.cjs": "13d0bd212a7bf58c295e136a029b694142a3d69f0f1d4c413b2a3aeab6691654",
+      "tools/wire-native/io.cjs": "b36e3fb362ce162e85711190143551d7170b0614669fce051ca21e1744f82f1d",
+      "tools/wire-native/journal.cjs": "19d2f89059ec9cd0abb1a71084ab7d3034edfb05bb6ceb462aec6b497ec630fc",
+      "tools/wire-native/mongo.cjs": "3458cc1f03ec24a843c452a9c4b8dc31085e75d6ddc8947107fe44244aca5a84",
+      "tools/wire-native/network.cjs": "e4e57864cc4371c6deb04eb46ddb2cafa542b5828d88d0d96aef60e319f1c28c",
+      "tools/wire-native/process.cjs": "a6cd6deb7598571fdc26befd1ad6929a75fb1a739bdb0f406c6f6a38b0b93992",
+      "tools/wire-native/verify-bundle.cjs": "615e1ad0e421392df7985f73710948935a54a355ddf9d5385658be16d0955c23",
+      "tools/wire-host/controller.cjs": "7d551b88a38e3269faccaef5f39199775c88fdecabd402eea9a4df9e208cc0ca",
+      "tools/wire-host/receipt.cjs": "983b02486fb6c59f5eb1a78c6b12deb9e18dbafde453f8e94f87bc35cd513466",
+      "tools/wire-integration/controller.cjs": "29902d7d5cfbd3ac8fb18b98ceee2e53170197e1e3e683dfbf5b3f3b7b60654b",
+      "tools/wire-integration/docker.cjs": "459b06c4e873534d2472be651e750121ad8f6d10e2ba01d02e68791463e40572",
+      "tools/wire-integration/entry.cjs": "26ee60fa48e3c48b07265f3f7a1bdb51b5dd54ad883c31f76d3bd5ead2a022e2",
+      "tools/wire-integration/export.cjs": "18619f1f829ca0492be34c404660fc90666d4122675e5287d96f0b30f85a1129",
+      "tools/wire-integration/fixed-process.cjs": "e008b812346a9aff64c64a00731fbcbe77a7911d32b8798effa5c3a81167365b",
+      "tools/wire-integration/identity.cjs": "9cbf55a31a48bec7e8c7a4adb5fbc4b90eead2c9c59855bade7a2f6018cc5b42",
+      "tools/wire-integration/meter.cjs": "684f8e7d1d8f6807016416e04909e3af76ea997bd448b5b2c2ccf2d3141eb275",
+      "tools/wire-integration/mongo.cjs": "c66d0e6108acf4499b061a220d9c7ef99ade972f481b3ab282f6acdf6835b476",
+      "tools/wire-integration/ownership.cjs": "8dade2e1fe6ce4f8a21fe99cdb598f5b6501057bb933b59ccde3db5178368217",
+      "tools/wire-integration/payload.cjs": "6327e76bd14d9860c810376eef0643e375716bb125370769c1504cf986527365",
+      "tools/wire-integration/ports.cjs": "d03aa911ccbc1ac63c3dcdcf4e9452bc71ff307dc3483132532255893e44b680",
+      "tools/wire-integration/probe-io.cjs": "2a9b87a1e53401dfe707b21647f51eba2018e423084a90a4bbe1199db9cd7949",
+      "tools/wire-integration/proof.cjs": "1d4af68677c4d7d0e79bf01716b25a5b500b1d928632e8ec206f74514cd6d0ac",
+      "tools/wire-integration/record.cjs": "f7fd7e2fff9807b2a89b4b10046acb5e0296a504229b94c885f9763b053b00ca",
+      "tools/wire-integration/resources.cjs": "21d4d31cb7d20934a5f7c5bdfd778bc7323102914a28f244671420859368d34b"
+    },
+    "fileCount": 245,
+    "bytes": 3114147,
+    "manifestHash": "d55f5b46b8628ff88b93ae3ad533571986e7f25c31f58be1223a7ce443962343"
+  },
+  "staticChecks": {
+    "sourceArtifactMappings": 34,
+    "syntaxChecked": 218,
+    "unresolvedRequires": [
+      {
+        "file": "node_modules/mongodb/lib/bson.js",
+        "spec": "bson-ext"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "kerberos"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "@mongodb-js/zstd"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "@aws-sdk/credential-providers"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "snappy"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "snappy/package.json"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "@mongodb-js/saslprep"
+      },
+      {
+        "file": "node_modules/mongodb/lib/deps.js",
+        "spec": "aws4"
+      },
+      {
+        "file": "node_modules/mongodb/lib/utils.js",
+        "spec": "mongodb-client-encryption"
+      }
+    ],
+    "classification": "Optional driver integrations omitted; no driver or native binding was loaded"
+  },
+  "historicalNotCandidate": [
+    "/private/tmp/inventory-wire-w0-bundle-e9ec6d70-c5cf-44bb-98ca-2f393f4307c9"
+  ]
+}

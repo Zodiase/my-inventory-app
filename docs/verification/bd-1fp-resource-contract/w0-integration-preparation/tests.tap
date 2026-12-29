@@ -1,0 +1,952 @@
+TAP version 13
+# Subtest: module import creates no runtime binding or process side effects
+ok 1 - module import creates no runtime binding or process side effects
+  ---
+  duration_ms: 0.906583
+  type: 'test'
+  ...
+# Subtest: legacy handshake fragmentation at every byte boundary and reply correlation preserve bytes
+ok 2 - legacy handshake fragmentation at every byte boundary and reply correlation preserve bytes
+  ---
+  duration_ms: 10.182541
+  type: 'test'
+  ...
+# Subtest: OP_MSG body and document sequences preserve non-target bytes without payload metadata
+ok 3 - OP_MSG body and document sequences preserve non-target bytes without payload metadata
+  ---
+  duration_ms: 1.884625
+  type: 'test'
+  ...
+# Subtest: sequence-before-body is accepted, both section orders preserve exact bytes
+ok 4 - sequence-before-body is accepted, both section orders preserve exact bytes
+  ---
+  duration_ms: 0.201417
+  type: 'test'
+  ...
+# Subtest: coalesced requests and split replies correlate each request, not global response ID
+ok 5 - coalesced requests and split replies correlate each request, not global response ID
+  ---
+  duration_ms: 0.376667
+  type: 'test'
+  ...
+# Subtest: connection epochs isolate reused IDs; same session int64 identity survives reconnect
+ok 6 - connection epochs isolate reused IDs; same session int64 identity survives reconnect
+  ---
+  duration_ms: 0.628208
+  type: 'test'
+  ...
+# Subtest: exact signed int64 transaction values remain distinct above 2^53
+ok 7 - exact signed int64 transaction values remain distinct above 2^53
+  ---
+  duration_ms: 0.284958
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: lossy double
+ok 8 - reject invalid transaction identity: lossy double
+  ---
+  duration_ms: 0.436917
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: negative
+ok 9 - reject invalid transaction identity: negative
+  ---
+  duration_ms: 0.320334
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: missing session
+ok 10 - reject invalid transaction identity: missing session
+  ---
+  duration_ms: 0.3185
+  type: 'test'
+  ...
+# Subtest: reject invalid transaction identity: timestamp type
+ok 11 - reject invalid transaction identity: timestamp type
+  ---
+  duration_ms: 0.163625
+  type: 'test'
+  ...
+# Subtest: only synthetic UUID session shape is accepted; raw session never leaks
+ok 12 - only synthetic UUID session shape is accepted; raw session never leaks
+  ---
+  duration_ms: 0.110583
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 1
+ok 13 - explicit unsupported OP_MSG flags fail closed: 1
+  ---
+  duration_ms: 0.10575
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 2
+ok 14 - explicit unsupported OP_MSG flags fail closed: 2
+  ---
+  duration_ms: 0.146375
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 65536
+ok 15 - explicit unsupported OP_MSG flags fail closed: 65536
+  ---
+  duration_ms: 0.110625
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 4
+ok 16 - explicit unsupported OP_MSG flags fail closed: 4
+  ---
+  duration_ms: 0.070208
+  type: 'test'
+  ...
+# Subtest: explicit unsupported OP_MSG flags fail closed: 131072
+ok 17 - explicit unsupported OP_MSG flags fail closed: 131072
+  ---
+  duration_ms: 0.065583
+  type: 'test'
+  ...
+# Subtest: OP_COMPRESSED is rejected without parsing or logging payload
+ok 18 - OP_COMPRESSED is rejected without parsing or logging payload
+  ---
+  duration_ms: 0.065542
+  type: 'test'
+  ...
+# Subtest: compression negotiation is refused in requests and replies
+ok 19 - compression negotiation is refused in requests and replies
+  ---
+  duration_ms: 0.138042
+  type: 'test'
+  ...
+# Subtest: legacy handshake reconnect and OP_MSG hello pass-through both work
+ok 20 - legacy handshake reconnect and OP_MSG hello pass-through both work
+  ---
+  duration_ms: 0.066334
+  type: 'test'
+  ...
+# Subtest: non-handshake traffic before confirmed handshake cannot silently bypass
+ok 21 - non-handshake traffic before confirmed handshake cannot silently bypass
+  ---
+  duration_ms: 0.075
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: -1
+ok 22 - invalid declared frame length fails before allocation: -1
+  ---
+  duration_ms: 0.046041
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 0
+ok 23 - invalid declared frame length fails before allocation: 0
+  ---
+  duration_ms: 0.047
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 4
+ok 24 - invalid declared frame length fails before allocation: 4
+  ---
+  duration_ms: 0.030125
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 15
+ok 25 - invalid declared frame length fails before allocation: 15
+  ---
+  duration_ms: 0.029792
+  type: 'test'
+  ...
+# Subtest: invalid declared frame length fails before allocation: 16777217
+ok 26 - invalid declared frame length fails before allocation: 16777217
+  ---
+  duration_ms: 0.028792
+  type: 'test'
+  ...
+# Subtest: truncated frame and malformed native BSON errors are sanitized
+ok 27 - truncated frame and malformed native BSON errors are sanitized
+  ---
+  duration_ms: 0.130584
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: duplicate body
+ok 28 - malformed/unsupported sections: duplicate body
+  ---
+  duration_ms: 0.075542
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: unknown section
+ok 29 - malformed/unsupported sections: unknown section
+  ---
+  duration_ms: 0.061291
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: short sequence
+ok 30 - malformed/unsupported sections: short sequence
+  ---
+  duration_ms: 0.060708
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: oversized sequence
+ok 31 - malformed/unsupported sections: oversized sequence
+  ---
+  duration_ms: 0.060875
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: duplicate sequence ID
+ok 32 - malformed/unsupported sections: duplicate sequence ID
+  ---
+  duration_ms: 0.06075
+  type: 'test'
+  ...
+# Subtest: malformed/unsupported sections: dotted sequence path
+ok 33 - malformed/unsupported sections: dotted sequence path
+  ---
+  duration_ms: 0.058916
+  type: 'test'
+  ...
+# Subtest: body sequence collision and missing body are rejected
+ok 34 - body sequence collision and missing body are rejected
+  ---
+  duration_ms: 0.127334
+  type: 'test'
+  ...
+# Subtest: duplicate BSON command/metadata keys cannot hide an alternate transaction
+ok 35 - duplicate BSON command/metadata keys cannot hide an alternate transaction
+  ---
+  duration_ms: 0.149417
+  type: 'test'
+  ...
+# Subtest: depth, element, section, document and frames-per-feed caps are enforced
+ok 36 - depth, element, section, document and frames-per-feed caps are enforced
+  ---
+  duration_ms: 0.307209
+  type: 'test'
+  ...
+# Subtest: outstanding capacity exposes pure backpressure and permits server drain
+ok 37 - outstanding capacity exposes pure backpressure and permits server drain
+  ---
+  duration_ms: 0.103083
+  type: 'test'
+  ...
+# Subtest: buffer budgets, active/lifetime epoch caps and abandoned state are bounded
+ok 38 - buffer budgets, active/lifetime epoch caps and abandoned state are bounded
+  ---
+  duration_ms: 0.092834
+  type: 'test'
+  ...
+# Subtest: request ID collisions, uncorrelated replies and protocol mismatch fail closed
+ok 39 - request ID collisions, uncorrelated replies and protocol mismatch fail closed
+  ---
+  duration_ms: 0.191542
+  type: 'test'
+  ...
+# Subtest: unknown command and all reply payload text stay outside metadata
+ok 40 - unknown command and all reply payload text stay outside metadata
+  ---
+  duration_ms: 0.096583
+  type: 'test'
+  ...
+# Subtest: source chunk mutation after feed cannot mutate retained/returned frame bytes
+ok 41 - source chunk mutation after feed cannot mutate retained/returned frame bytes
+  ---
+  duration_ms: 0.06675
+  type: 'test'
+  ...
+# Subtest: unterminated cstrings, bad UTF8, sparse arrays and malformed reply shape fail closed
+ok 42 - unterminated cstrings, bad UTF8, sparse arrays and malformed reply shape fail closed
+  ---
+  duration_ms: 0.242708
+  type: 'test'
+  ...
+# Subtest: legacy non-handshake queries and legacy reply cursor/flags are explicitly unsupported
+ok 43 - legacy non-handshake queries and legacy reply cursor/flags are explicitly unsupported
+  ---
+  duration_ms: 0.609042
+  type: 'test'
+  ...
+# Subtest: empty chunks are inert, close discards partial bytes and metadata remains immutable
+ok 44 - empty chunks are inert, close discards partial bytes and metadata remains immutable
+  ---
+  duration_ms: 0.113958
+  type: 'test'
+  ...
+# Subtest: constructor rejects unknown/expanded limits and unsupported dependencies without echo
+ok 45 - constructor rejects unknown/expanded limits and unsupported dependencies without echo
+  ---
+  duration_ms: 0.116458
+  type: 'test'
+  ...
+# Subtest: native BSON value decoding errors are sanitized and BSON code is not evaluated
+ok 46 - native BSON value decoding errors are sanitized and BSON code is not evaluated
+  ---
+  duration_ms: 0.279708
+  type: 'test'
+  ...
+# Subtest: malformed binary lengths and partial headers stay within strict buffer accounting
+ok 47 - malformed binary lengths and partial headers stay within strict buffer accounting
+  ---
+  duration_ms: 0.139958
+  type: 'test'
+  ...
+# Subtest: defaults/imports/native flag perform no I/O and native gate stays null
+ok 48 - defaults/imports/native flag perform no I/O and native gate stays null
+  ---
+  duration_ms: 2.394667
+  type: 'test'
+  ...
+# Subtest: successful composition captures all five identities before work and exactly cleans them
+ok 49 - successful composition captures all five identities before work and exactly cleans them
+  ---
+  duration_ms: 4.517292
+  type: 'test'
+  ...
+# Subtest: insufficient memoryAvailable fails before creation
+ok 50 - insufficient memoryAvailable fails before creation
+  ---
+  duration_ms: 0.182958
+  type: 'test'
+  ...
+# Subtest: insufficient diskAvailable fails before creation
+ok 51 - insufficient diskAvailable fails before creation
+  ---
+  duration_ms: 0.091458
+  type: 'test'
+  ...
+# Subtest: image preflight drift rejects before native plan
+ok 52 - image preflight drift rejects before native plan
+  ---
+  duration_ms: 0.1605
+  type: 'test'
+  ...
+# Subtest: hash preflight drift rejects before native plan
+ok 53 - hash preflight drift rejects before native plan
+  ---
+  duration_ms: 0.091041
+  type: 'test'
+  ...
+# Subtest: topology preflight drift rejects before native plan
+ok 54 - topology preflight drift rejects before native plan
+  ---
+  duration_ms: 0.12225
+  type: 'test'
+  ...
+# Subtest: socket preflight drift rejects before native plan
+ok 55 - socket preflight drift rejects before native plan
+  ---
+  duration_ms: 0.297084
+  type: 'test'
+  ...
+# Subtest: namespace preflight drift rejects before native plan
+ok 56 - namespace preflight drift rejects before native plan
+  ---
+  duration_ms: 0.26
+  type: 'test'
+  ...
+# Subtest: bundle hash drift prevents resource inspection and all creation
+ok 57 - bundle hash drift prevents resource inspection and all creation
+  ---
+  duration_ms: 0.366166
+  type: 'test'
+  ...
+# Subtest: invalid or expired contract rejects before filesystem/resource/Docker I/O
+ok 58 - invalid or expired contract rejects before filesystem/resource/Docker I/O
+  ---
+  duration_ms: 0.18625
+  type: 'test'
+  ...
+# Subtest: lease expiry forbids further fresh work but captured provenance permits cleanup
+ok 59 - lease expiry forbids further fresh work but captured provenance permits cleanup
+  ---
+  duration_ms: 1.024709
+  type: 'test'
+  ...
+# Subtest: late unknown creation retains identity uncertainty and all possible dependencies
+ok 60 - late unknown creation retains identity uncertainty and all possible dependencies
+  ---
+  duration_ms: 1.123209
+  type: 'test'
+  ...
+# Subtest: unknown existence retains affected container and dependencies
+ok 61 - unknown existence retains affected container and dependencies
+  ---
+  duration_ms: 0.842208
+  type: 'test'
+  ...
+# Subtest: cleanup deadline expiration retains assets instead of granting new work
+ok 62 - cleanup deadline expiration retains assets instead of granting new work
+  ---
+  duration_ms: 0.975417
+  type: 'test'
+  ...
+# Subtest: malformed child receipt rejected and raw canary never appears in result
+ok 63 - malformed child receipt rejected and raw canary never appears in result
+  ---
+  duration_ms: 0.678333
+  type: 'test'
+  ...
+# Subtest: ownership drift prevents starting affected resource and cleanup cannot erase it
+ok 64 - ownership drift prevents starting affected resource and cleanup cannot erase it
+  ---
+  duration_ms: 0.246959
+  type: 'test'
+  ...
+# Subtest: an owner cannot be reused within a controller even after cleanup
+ok 65 - an owner cannot be reused within a controller even after cleanup
+  ---
+  duration_ms: 1.287167
+  type: 'test'
+  ...
+# Subtest: native I/O ports cannot masquerade as the guarded mock composition
+ok 66 - native I/O ports cannot masquerade as the guarded mock composition
+  ---
+  duration_ms: 0.061334
+  type: 'test'
+  ...
+# Subtest: bounded create timeout retains a late-created resource without retry or cleanup
+ok 67 - bounded create timeout retains a late-created resource without retry or cleanup
+  ---
+  duration_ms: 0.215334
+  type: 'test'
+  ...
+# Subtest: exclusive ownership journal failure prevents every create
+ok 68 - exclusive ownership journal failure prevents every create
+  ---
+  duration_ms: 0.072291
+  type: 'test'
+  ...
+# Subtest: child status/schema/audit and unsafe metadata all reject with fixed errors
+ok 69 - child status/schema/audit and unsafe metadata all reject with fixed errors
+  ---
+  duration_ms: 0.785334
+  type: 'test'
+  ...
+# Subtest: held defaults/native calls and fake capability cannot activate native modules
+ok 70 - held defaults/native calls and fake capability cannot activate native modules
+  ---
+  duration_ms: 5.269208
+  type: 'test'
+  ...
+# Subtest: complete guarded composition measures before larger allocation and cleans exact five identities
+ok 71 - complete guarded composition measures before larger allocation and cleans exact five identities
+  ---
+  duration_ms: 12.752292
+  type: 'test'
+  ...
+# Subtest: owner external record mismatch rejects before ports
+ok 72 - owner external record mismatch rejects before ports
+  ---
+  duration_ms: 0.169666
+  type: 'test'
+  ...
+# Subtest: source external record mismatch rejects before ports
+ok 73 - source external record mismatch rejects before ports
+  ---
+  duration_ms: 0.150208
+  type: 'test'
+  ...
+# Subtest: bundle external record mismatch rejects before ports
+ok 74 - bundle external record mismatch rejects before ports
+  ---
+  duration_ms: 0.100666
+  type: 'test'
+  ...
+# Subtest: lease external record mismatch rejects before ports
+ok 75 - lease external record mismatch rejects before ports
+  ---
+  duration_ms: 0.085583
+  type: 'test'
+  ...
+# Subtest: cleanup external record mismatch rejects before ports
+ok 76 - cleanup external record mismatch rejects before ports
+  ---
+  duration_ms: 0.161458
+  type: 'test'
+  ...
+# Subtest: source-hash external record mismatch rejects before ports
+ok 77 - source-hash external record mismatch rejects before ports
+  ---
+  duration_ms: 0.091834
+  type: 'test'
+  ...
+# Subtest: shared native phase implementation permits only captured cleanup after run expiry
+ok 78 - shared native phase implementation permits only captured cleanup after run expiry
+  ---
+  duration_ms: 0.326167
+  type: 'test'
+  ...
+# Subtest: unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+ok 79 - unavailable/low VM resource proof stops before Mongo/runner; only probe allocation exists
+  ---
+  duration_ms: 0.911166
+  type: 'test'
+  ...
+# Subtest: late probe creation retains both volumes and unknown anchor without retry
+ok 80 - late probe creation retains both volumes and unknown anchor without retry
+  ---
+  duration_ms: 0.393209
+  type: 'test'
+  ...
+# Subtest: usage excess stops work before Mongo and never becomes a hard-quota claim
+ok 81 - usage excess stops work before Mongo and never becomes a hard-quota claim
+  ---
+  duration_ms: 0.651334
+  type: 'test'
+  ...
+# Subtest: interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+ok 82 - interval-meter uncertainty stops captured workloads and denies subsequent fresh work
+  ---
+  duration_ms: 3.373084
+  type: 'test'
+  ...
+# Subtest: native boolean flip alone does not satisfy native result schema
+ok 83 - native boolean flip alone does not satisfy native result schema
+  ---
+  duration_ms: 0.125625
+  type: 'test'
+  ...
+# Subtest: native proof rejects route
+ok 84 - native proof rejects route
+  ---
+  duration_ms: 0.127625
+  type: 'test'
+  ...
+# Subtest: native proof rejects session
+ok 85 - native proof rejects session
+  ---
+  duration_ms: 0.100125
+  type: 'test'
+  ...
+# Subtest: native proof rejects causal-barrier
+ok 86 - native proof rejects causal-barrier
+  ---
+  duration_ms: 0.098083
+  type: 'test'
+  ...
+# Subtest: native proof rejects majority
+ok 87 - native proof rejects majority
+  ---
+  duration_ms: 0.072125
+  type: 'test'
+  ...
+# Subtest: native proof rejects ownership
+ok 88 - native proof rejects ownership
+  ---
+  duration_ms: 0.058292
+  type: 'test'
+  ...
+# Subtest: native proof rejects mock-evidence
+ok 89 - native proof rejects mock-evidence
+  ---
+  duration_ms: 0.056292
+  type: 'test'
+  ...
+# Subtest: native proof rejects commit
+ok 90 - native proof rejects commit
+  ---
+  duration_ms: 0.136292
+  type: 'test'
+  ...
+# Subtest: native proof rejects canary
+ok 91 - native proof rejects canary
+  ---
+  duration_ms: 0.140375
+  type: 'test'
+  ...
+# Subtest: synthetic native-schema positive control preserves exact transaction integer
+ok 92 - synthetic native-schema positive control preserves exact transaction integer
+  ---
+  duration_ms: 0.094292
+  type: 'test'
+  ...
+# Subtest: MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+ok 93 - MemAvailable single kB field is distinct from cap/host totals; bigint statfs no rounding
+  ---
+  duration_ms: 0.15425
+  type: 'test'
+  ...
+# Subtest: probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+ok 94 - probe measures both exact RO empty mounts; unknown units/mount/permission fail closed
+  ---
+  duration_ms: 0.750292
+  type: 'test'
+  ...
+# Subtest: allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+ok 95 - allocated-block meter rejects symlink/crossmount/unreadable paths without following them
+  ---
+  duration_ms: 0.503875
+  type: 'test'
+  ...
+# Subtest: actual native command phase classifier admits only captured cleanup targets
+ok 96 - actual native command phase classifier admits only captured cleanup targets
+  ---
+  duration_ms: 0.162084
+  type: 'test'
+  ...
+# Subtest: positive resource predicate rejects stale/provenance values and never sums shared free space
+ok 97 - positive resource predicate rejects stale/provenance values and never sums shared free space
+  ---
+  duration_ms: 2.61925
+  type: 'test'
+  ...
+# Subtest: layer/control/log accounting unknown or excess prevents Mongo allocation
+ok 98 - layer/control/log accounting unknown or excess prevents Mongo allocation
+  ---
+  duration_ms: 2.011917
+  type: 'test'
+  ...
+# Subtest: probe ownership snapshot rejects unknown resources and changed RO mounts
+ok 99 - probe ownership snapshot rejects unknown resources and changed RO mounts
+  ---
+  duration_ms: 2.048417
+  type: 'test'
+  ...
+# Subtest: missing volume-nocopy prevents probe start and larger allocation
+ok 100 - missing volume-nocopy prevents probe start and larger allocation
+  ---
+  duration_ms: 0.292417
+  type: 'test'
+  ...
+# Subtest: payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+ok 101 - payload integrity validator hashes all declared bytes and refuses drift/owner mismatch
+  ---
+  duration_ms: 0.511167
+  type: 'test'
+  ...
+# Subtest: bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+ok 102 - bounded allocated-block traversal rejects excess depth/entries/time and permission faults
+  ---
+  duration_ms: 0.396292
+  type: 'test'
+  ...
+# Subtest: new driver telemetry captures adapter hook barrier separately from first snapshot read
+ok 103 - new driver telemetry captures adapter hook barrier separately from first snapshot read
+  ---
+  duration_ms: 0.898083
+  type: 'test'
+  ...
+# Subtest: actual usage-meter implementation has no backlog and latches timeout before stopping workload
+ok 104 - actual usage-meter implementation has no backlog and latches timeout before stopping workload
+  ---
+  duration_ms: 0.175375
+  type: 'test'
+  ...
+# Subtest: actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+ok 105 - actual bundle wrapper frames probe/usage/baseline outputs and keeps held/default paths silent
+  ---
+  duration_ms: 8.491917
+  type: 'test'
+  ...
+# Subtest: version exports new closed nonsecret copies; published versions cannot be mutated
+ok 106 - version exports new closed nonsecret copies; published versions cannot be mutated
+  ---
+  duration_ms: 2.466875
+  type: 'test'
+  ...
+# Subtest: identity observations reject nonroot/groups/capability/mapping and read-denial drift
+ok 107 - identity observations reject nonroot/groups/capability/mapping and read-denial drift
+  ---
+  duration_ms: 0.126
+  type: 'test'
+  ...
+# Subtest: all three proposed roots are RO with explicit UID and no privileged fallback
+ok 108 - all three proposed roots are RO with explicit UID and no privileged fallback
+  ---
+  duration_ms: 1.144875
+  type: 'test'
+  ...
+# Subtest: default import/default entry/build/verify paths perform no IO
+ok 109 - default import/default entry/build/verify paths perform no IO
+  ---
+  duration_ms: 2.886166
+  type: 'test'
+  ...
+# Subtest: forged native flags/contract/hash cannot activate any IO
+ok 110 - forged native flags/contract/hash cannot activate any IO
+  ---
+  duration_ms: 0.273292
+  type: 'test'
+  ...
+# Subtest: mock authority cannot fall through to real system bindings
+ok 111 - mock authority cannot fall through to real system bindings
+  ---
+  duration_ms: 0.2235
+  type: 'test'
+  ...
+# Subtest: Docker argv fixed/sterile, owner metadata capture mandatory before start
+ok 112 - Docker argv fixed/sterile, owner metadata capture mandatory before start
+  ---
+  duration_ms: 1.2065
+  type: 'test'
+  ...
+# Subtest: unknown/foreign identity cannot be stopped or deleted even if syntactically valid
+ok 113 - unknown/foreign identity cannot be stopped or deleted even if syntactically valid
+  ---
+  duration_ms: 0.157
+  type: 'test'
+  ...
+# Subtest: named volume identity/mount ownership and image/network drift reject
+ok 114 - named volume identity/mount ownership and image/network drift reject
+  ---
+  duration_ms: 0.184083
+  type: 'test'
+  ...
+# Subtest: unknown existence is not treated as absence
+ok 115 - unknown existence is not treated as absence
+  ---
+  duration_ms: 0.147958
+  type: 'test'
+  ...
+# Subtest: no arbitrary action, executable, URI or shell plan can be selected
+ok 116 - no arbitrary action, executable, URI or shell plan can be selected
+  ---
+  duration_ms: 0.116042
+  type: 'test'
+  ...
+# Subtest: journal writes immutable owned metadata only and commits capture after durable sink
+ok 117 - journal writes immutable owned metadata only and commits capture after durable sink
+  ---
+  duration_ms: 1.1015
+  type: 'test'
+  ...
+# Subtest: journal failure never marks a resource captured
+ok 118 - journal failure never marks a resource captured
+  ---
+  duration_ms: 1.469875
+  type: 'test'
+  ...
+# Subtest: mock socket adapter records roles and blocks direct fault-client bypass before connect
+ok 119 - mock socket adapter records roles and blocks direct fault-client bypass before connect
+  ---
+  duration_ms: 0.446041
+  type: 'test'
+  ...
+# Subtest: bounded process logic is mock-only and escalates timeout only on its owned child
+ok 120 - bounded process logic is mock-only and escalates timeout only on its owned child
+  ---
+  duration_ms: 0.284042
+  type: 'test'
+  ...
+# Subtest: process stdout is bounded and not emitted as logs
+ok 121 - process stdout is bounded and not emitted as logs
+  ---
+  duration_ms: 0.096167
+  type: 'test'
+  ...
+# Subtest: Mongo wrapper fixes endpoint/options, propagates roles and unwraps same session
+ok 122 - Mongo wrapper fixes endpoint/options, propagates roles and unwraps same session
+  ---
+  duration_ms: 0.879875
+  type: 'test'
+  ...
+# Subtest: workload validates isolated namespace before lazy factory and counts body entries
+ok 123 - workload validates isolated namespace before lazy factory and counts body entries
+  ---
+  duration_ms: 0.269167
+  type: 'test'
+  ...
+# Subtest: Mongo mount target/suffix/rw and duplicate targets reject before start
+ok 124 - Mongo mount target/suffix/rw and duplicate targets reject before start
+  ---
+  duration_ms: 0.446417
+  type: 'test'
+  ...
+# Subtest: no explicit run does no IO and never even reads supplied adapters
+ok 125 - no explicit run does no IO and never even reads supplied adapters
+  ---
+  duration_ms: 1.396208
+  type: 'test'
+  ...
+# Subtest: runtime mode and unknown options fail before any native adapter fallback
+ok 126 - runtime mode and unknown options fail before any native adapter fallback
+  ---
+  duration_ms: 0.323625
+  type: 'test'
+  ...
+# Subtest: default imports contain no native binding/process/filesystem fallback
+ok 127 - default imports contain no native binding/process/filesystem fallback
+  ---
+  duration_ms: 0.601625
+  type: 'test'
+  ...
+# Subtest: mock baseline captures ownership before starts/write, uses fixed no-publish plans, coherent snapshot and exact cleanup
+ok 128 - mock baseline captures ownership before starts/write, uses fixed no-publish plans, coherent snapshot and exact cleanup
+  ---
+  duration_ms: 5.966041
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: namespace
+ok 129 - preflight failclosed: namespace
+  ---
+  duration_ms: 0.12325
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: nonloopback
+ok 130 - preflight failclosed: nonloopback
+  ---
+  duration_ms: 0.113333
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: publish
+ok 131 - preflight failclosed: publish
+  ---
+  duration_ms: 0.061541
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: hash
+ok 132 - preflight failclosed: hash
+  ---
+  duration_ms: 0.215625
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: memory
+ok 133 - preflight failclosed: memory
+  ---
+  duration_ms: 0.268583
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: disk
+ok 134 - preflight failclosed: disk
+  ---
+  duration_ms: 0.286167
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: native
+ok 135 - preflight failclosed: native
+  ---
+  duration_ms: 0.122083
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: artifact
+ok 136 - preflight failclosed: artifact
+  ---
+  duration_ms: 0.110833
+  type: 'test'
+  ...
+# Subtest: preflight failclosed: version
+ok 137 - preflight failclosed: version
+  ---
+  duration_ms: 0.055625
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: initialize
+ok 138 - known mock failure cleanup/redaction: initialize
+  ---
+  duration_ms: 0.487833
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: execute
+ok 139 - known mock failure cleanup/redaction: execute
+  ---
+  duration_ms: 0.717875
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: snapshotRead
+ok 140 - known mock failure cleanup/redaction: snapshotRead
+  ---
+  duration_ms: 1.680333
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: persistOwnership
+ok 141 - known mock failure cleanup/redaction: persistOwnership
+  ---
+  duration_ms: 0.123375
+  type: 'test'
+  ...
+# Subtest: known mock failure cleanup/redaction: insideRunner
+ok 142 - known mock failure cleanup/redaction: insideRunner
+  ---
+  duration_ms: 0.325584
+  type: 'test'
+  ...
+# Subtest: unknown creation identity and foreign ownership retain, never remove by guessed name
+ok 143 - unknown creation identity and foreign ownership retain, never remove by guessed name
+  ---
+  duration_ms: 0.170167
+  type: 'test'
+  ...
+# Subtest: ownership drift at cleanup retains remaining mounts/dependencies instead of deleting them
+ok 144 - ownership drift at cleanup retains remaining mounts/dependencies instead of deleting them
+  ---
+  duration_ms: 0.74825
+  type: 'test'
+  ...
+# Subtest: deadline, disk budget, bypass, causal barrier and snapshot errors cannot pass W0
+ok 145 - deadline, disk budget, bypass, causal barrier and snapshot errors cannot pass W0
+  ---
+  duration_ms: 9.320375
+  type: 'test'
+  ...
+# Subtest: mock pass-through preserves bytes and pauses/resumes on socket pressure without dropping
+ok 146 - mock pass-through preserves bytes and pauses/resumes on socket pressure without dropping
+  ---
+  duration_ms: 0.203958
+  type: 'test'
+  ...
+# Subtest: unsupported streaming/exhaust is a capability failure, not silent pass-through
+ok 147 - unsupported streaming/exhaust is a capability failure, not silent pass-through
+  ---
+  duration_ms: 0.149125
+  type: 'test'
+  ...
+# Subtest: log schema refuses raw bytes, tokens and unallowlisted text without echo
+ok 148 - log schema refuses raw bytes, tokens and unallowlisted text without echo
+  ---
+  duration_ms: 0.097417
+  type: 'test'
+  ...
+# Subtest: fresh owner and owner reuse guards cannot fall through to unrelated fixtures
+ok 149 - fresh owner and owner reuse guards cannot fall through to unrelated fixtures
+  ---
+  duration_ms: 0.466208
+  type: 'test'
+  ...
+# Subtest: ambiguous absence after cleanup is retained as unknown, not treated as successful deletion
+ok 150 - ambiguous absence after cleanup is retained as unknown, not treated as successful deletion
+  ---
+  duration_ms: 0.523
+  type: 'test'
+  ...
+# Subtest: client cleanup failures block baseline instead of returning a stale successful summary
+ok 151 - client cleanup failures block baseline instead of returning a stale successful summary
+  ---
+  duration_ms: 0.412583
+  type: 'test'
+  ...
+# Subtest: closing one idle pair does not confuse another pair outstanding correlation
+ok 152 - closing one idle pair does not confuse another pair outstanding correlation
+  ---
+  duration_ms: 0.19875
+  type: 'test'
+  ...
+# Subtest: empty non-array publishing metadata and inconsistent transaction logs are rejected
+ok 153 - empty non-array publishing metadata and inconsistent transaction logs are rejected
+  ---
+  duration_ms: 0.109333
+  type: 'test'
+  ...
+# Subtest: unknown owner absence cannot authorize fixture creation
+ok 154 - unknown owner absence cannot authorize fixture creation
+  ---
+  duration_ms: 0.049041
+  type: 'test'
+  ...
+# Subtest: raw inspection environment/mount extras are not copied into ownership receipts
+ok 155 - raw inspection environment/mount extras are not copied into ownership receipts
+  ---
+  duration_ms: 0.489
+  type: 'test'
+  ...
+# Subtest: database namespace preserves the full owner and required prefix within61 bytes
+ok 156 - database namespace preserves the full owner and required prefix within61 bytes
+  ---
+  duration_ms: 0.052958
+  type: 'test'
+  ...
+# Subtest: closed owner-bound namespace and UTF8 byte guard reject malformed/over-limit preflight
+ok 157 - closed owner-bound namespace and UTF8 byte guard reject malformed/over-limit preflight
+  ---
+  duration_ms: 0.144166
+  type: 'test'
+  ...
+1..157
+# tests 157
+# suites 0
+# pass 157
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124.1665
