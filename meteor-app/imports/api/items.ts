@@ -6,6 +6,7 @@ import { Meteor } from 'meteor/meteor';
 import type { Mongo } from 'meteor/mongo';
 import { Random } from 'meteor/random';
 
+import { TagsCollection } from '/imports/api/tags';
 import type InventoryItem from '/imports/model/InventoryItem';
 import type InventorySearchResult from '/imports/model/InventorySearchResult';
 import { MAX_ITEM_DESCRIPTION_LENGTH, MAX_ITEM_NAME_LENGTH } from '/imports/model/ItemConstants';
@@ -23,6 +24,7 @@ import { NamedCollection } from '/imports/utility/NamedCollection';
 import type NoId from '/imports/utility/NoId';
 import type RecordInput from '/imports/utility/RecordInput';
 import { buildSearchQuery } from '/imports/utility/searchQuery';
+import { tagIdsIncludingDescendants } from '/imports/utility/tagHierarchy';
 // import strictSelector from '/imports/utility/strictSelector'; // Will be used by safely* methods
 
 export type { InventoryItem } from '/imports/model/InventoryItem';
@@ -594,7 +596,12 @@ export const searchItems = async (fragments: SearchFragment[]): Promise<Inventor
     );
     const nonScopeFragments = fragments.filter((fragment) => fragment.type !== 'containerScope');
     const conditions: Array<Mongo.Selector<InventoryItem>> = [];
-    const baseQuery = buildSearchQuery(nonScopeFragments) as Mongo.Selector<InventoryItem>;
+    const baseQuery = buildSearchQuery(
+        nonScopeFragments,
+        nonScopeFragments.some((fragment) => fragment.type === 'tagInclude' || fragment.type === 'tagExclude')
+            ? await TagsCollection.find({}, { fields: { parentTagId: 1 } }).fetchAsync()
+            : []
+    ) as Mongo.Selector<InventoryItem>;
 
     if (Object.keys(baseQuery).length > 0) {
         conditions.push(baseQuery);
@@ -635,7 +642,12 @@ export const searchInventory = async (fragments: SearchFragment[]): Promise<Inve
     );
     const nonScopeFragments = structuredFragments.filter((fragment) => fragment.type !== 'containerScope');
     const conditions: Array<Mongo.Selector<InventoryItem>> = [];
-    const structuredQuery = buildSearchQuery(nonScopeFragments) as Mongo.Selector<InventoryItem>;
+    const structuredQuery = buildSearchQuery(
+        nonScopeFragments,
+        nonScopeFragments.some((fragment) => fragment.type === 'tagInclude' || fragment.type === 'tagExclude')
+            ? await TagsCollection.find({}, { fields: { parentTagId: 1 } }).fetchAsync()
+            : []
+    ) as Mongo.Selector<InventoryItem>;
     if (Object.keys(structuredQuery).length > 0) conditions.push(structuredQuery);
     for (const fragment of scopeFragments) {
         if (fragment.type === 'containerScope' && fragment.containerRootId !== null) {
@@ -844,17 +856,17 @@ if (Meteor.isServer) {
     });
 
     /**
-     * Publish items that have any of the specified tags.
+     * Publish items assigned any selected tag or a descendant tag.
      *
      * @param tagIds - Array of tag IDs to filter by
      * @returns Cursor for items with matching tags
      *
      * @remarks
-     * Returns items that have AT LEAST ONE of the specified tags.
+     * Returns items that have AT LEAST ONE of the selected tags or their descendants.
      * Used for filtering items by tag selection.
      * Empty array returns no items.
      */
-    Meteor.publish('items.byTags', function publishItemsByTags(tagIds: string[]) {
+    Meteor.publish('items.byTags', async function publishItemsByTags(tagIds: string[]) {
         logger.log('Publishing items.byTags', { tagIds });
 
         if (!Array.isArray(tagIds) || tagIds.length === 0) {
@@ -862,8 +874,12 @@ if (Meteor.isServer) {
             return;
         }
 
+        const matchingTagIds = tagIdsIncludingDescendants(
+            tagIds,
+            await TagsCollection.find({}, { fields: { parentTagId: 1 } }).fetchAsync()
+        );
         return InventoryItemsCollection.find({
-            $or: [{ tagIds: { $in: tagIds } }, { isContainer: true }],
+            $or: [{ tagIds: { $in: matchingTagIds } }, { isContainer: true }],
         });
     });
 
