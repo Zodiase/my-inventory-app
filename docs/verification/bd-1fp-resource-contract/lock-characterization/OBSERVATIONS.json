@@ -1,0 +1,279 @@
+{
+  "scope": "PURE_VM_FAKE_COLLECTIONS_ONLY",
+  "businessBehaviorChanged": false,
+  "nativeMongoExecuted": false,
+  "meteorStarted": false,
+  "householdAccessed": false,
+  "observations": [
+    {
+      "case": "lock-precheck-write-gap",
+      "observedCurrentBehavior": "accepted_after_intervening_edit",
+      "expectedBusinessCAS": "reject_stale_expected_version_at_write",
+      "request": {
+        "op": "lock",
+        "requestId": "synthetic-lock",
+        "source": {
+          "system": "pure-lock-characterization",
+          "reference": "synthetic-only"
+        },
+        "itemId": "target",
+        "expectedVersion": "db6a9b54d88f468990c9934e15c227c5d551ef9ed54f28ef422e8d661fc6045d"
+      },
+      "before": {
+        "item": {
+          "_id": "target",
+          "name": "Synthetic target",
+          "isContainer": false,
+          "locked": false,
+          "tagIds": [],
+          "properties": {
+            "make": "Synthetic Manufacturer",
+            "model": "Harbor ZX-04",
+            "serialNumber": "00001234",
+            "macAddresses": [
+              {
+                "label": "Wi-Fi",
+                "address": "AA:BB:CC:DD:EE:01"
+              },
+              {
+                "label": "Ethernet",
+                "address": "AA:BB:CC:DD:EE:02"
+              }
+            ],
+            "purchaseFrom": "Synthetic source",
+            "customPreserve": "unchanged"
+          },
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "modifiedAt": "2026-01-01T00:00:00.000Z"
+        },
+        "version": "db6a9b54d88f468990c9934e15c227c5d551ef9ed54f28ef422e8d661fc6045d",
+        "externalIdentities": []
+      },
+      "after": {
+        "item": {
+          "_id": "target",
+          "name": "Synthetic target",
+          "isContainer": false,
+          "locked": true,
+          "tagIds": [],
+          "properties": {
+            "make": "Synthetic Manufacturer",
+            "model": "Harbor ZX-04",
+            "serialNumber": "00001234",
+            "macAddresses": [
+              {
+                "label": "Wi-Fi",
+                "address": "AA:BB:CC:DD:EE:01"
+              },
+              {
+                "label": "Ethernet",
+                "address": "AA:BB:CC:DD:EE:02"
+              }
+            ],
+            "purchaseFrom": "Synthetic source",
+            "customPreserve": "unchanged"
+          },
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "modifiedAt": "2026-12-29T17:27:36.363Z",
+          "description": "Synthetic intervening edit"
+        },
+        "version": "a4317a145243fe81be6da1bac9b6c1164b2bc8a8a84b2c71780591cade84e35d",
+        "externalIdentities": []
+      },
+      "actualWrites": [
+        {
+          "name": "items",
+          "operation": "update",
+          "selector": {
+            "_id": "target"
+          },
+          "modifier": {
+            "$set": {
+              "description": "Synthetic intervening edit",
+              "modifiedAt": "2026-12-29T17:27:36.363Z"
+            }
+          },
+          "matched": true
+        },
+        {
+          "name": "items",
+          "operation": "update",
+          "selector": {
+            "_id": "target"
+          },
+          "modifier": {
+            "$set": {
+              "locked": true,
+              "modifiedAt": "2026-12-29T17:27:36.363Z"
+            }
+          },
+          "matched": true
+        }
+      ],
+      "noUnrelatedMetadataLoss": true
+    },
+    {
+      "case": "unlock-precheck-write-gap",
+      "observedCurrentBehavior": "accepted_after_intervening_edit",
+      "expectedBusinessCAS": "reject_stale_expected_version_at_write",
+      "request": {
+        "op": "unlock",
+        "requestId": "synthetic-unlock",
+        "source": {
+          "system": "pure-lock-characterization",
+          "reference": "synthetic-only"
+        },
+        "itemId": "target",
+        "expectedVersion": "8e4af6ae15e42c64177e24fe91edb34841db25bd2558c248760f9eff3f6e14a7"
+      },
+      "before": {
+        "item": {
+          "_id": "target",
+          "name": "Synthetic target",
+          "isContainer": false,
+          "locked": true,
+          "tagIds": [],
+          "properties": {
+            "make": "Synthetic Manufacturer",
+            "model": "Harbor ZX-04",
+            "serialNumber": "00001234",
+            "macAddresses": [
+              {
+                "label": "Wi-Fi",
+                "address": "AA:BB:CC:DD:EE:01"
+              },
+              {
+                "label": "Ethernet",
+                "address": "AA:BB:CC:DD:EE:02"
+              }
+            ],
+            "purchaseFrom": "Synthetic source",
+            "customPreserve": "unchanged"
+          },
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "modifiedAt": "2026-01-01T00:00:00.000Z"
+        },
+        "version": "8e4af6ae15e42c64177e24fe91edb34841db25bd2558c248760f9eff3f6e14a7",
+        "externalIdentities": []
+      },
+      "after": {
+        "item": {
+          "_id": "target",
+          "name": "Synthetic target",
+          "isContainer": false,
+          "locked": false,
+          "tagIds": [],
+          "properties": {
+            "make": "Synthetic Manufacturer",
+            "model": "Harbor ZX-04",
+            "serialNumber": "00001234",
+            "macAddresses": [
+              {
+                "label": "Wi-Fi",
+                "address": "AA:BB:CC:DD:EE:01"
+              },
+              {
+                "label": "Ethernet",
+                "address": "AA:BB:CC:DD:EE:02"
+              }
+            ],
+            "purchaseFrom": "Synthetic source",
+            "customPreserve": "unchanged"
+          },
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "modifiedAt": "2026-12-29T17:27:36.370Z",
+          "description": "Synthetic intervening edit"
+        },
+        "version": "881a08e1bc217d1e1b0ac5d60ed78a52bd7d06b8bdcb5118c2fdd086ec71ed58",
+        "externalIdentities": []
+      },
+      "actualWrites": [
+        {
+          "name": "items",
+          "operation": "update",
+          "selector": {
+            "_id": "target"
+          },
+          "modifier": {
+            "$set": {
+              "description": "Synthetic intervening edit",
+              "modifiedAt": "2026-12-29T17:27:36.373Z"
+            }
+          },
+          "matched": true
+        },
+        {
+          "name": "items",
+          "operation": "update",
+          "selector": {
+            "_id": "target"
+          },
+          "modifier": {
+            "$set": {
+              "locked": false,
+              "modifiedAt": "2026-12-29T17:27:36.370Z"
+            }
+          },
+          "matched": true
+        }
+      ],
+      "noUnrelatedMetadataLoss": true
+    },
+    {
+      "case": "prepared-backend-snapshot-guard",
+      "unchangedAccepted": true,
+      "staleBeforeGuardRejected": true,
+      "actualCalls": [
+        {
+          "op": "findOne",
+          "name": "prepared_items",
+          "selector": {
+            "_id": "prepared"
+          }
+        },
+        {
+          "op": "replaceOne",
+          "name": "prepared_items",
+          "selector": {
+            "_id": "prepared"
+          },
+          "next": {
+            "_id": "prepared",
+            "name": "Synthetic prepared",
+            "isContainer": false,
+            "locked": true,
+            "tagIds": [],
+            "properties": {
+              "make": "Synthetic Manufacturer",
+              "model": "Harbor ZX-04",
+              "serialNumber": "00001234",
+              "macAddresses": [
+                {
+                  "label": "Wi-Fi",
+                  "address": "AA:BB:CC:DD:EE:01"
+                },
+                {
+                  "label": "Ethernet",
+                  "address": "AA:BB:CC:DD:EE:02"
+                }
+              ],
+              "purchaseFrom": "Synthetic source",
+              "customPreserve": "unchanged"
+            },
+            "createdAt": "2026-01-01T00:00:00.000Z",
+            "modifiedAt": "2026-12-29T17:27:36.404Z"
+          }
+        },
+        {
+          "op": "findOne",
+          "name": "prepared_items",
+          "selector": {
+            "_id": "prepared"
+          }
+        }
+      ],
+      "sameSessionPassed": true,
+      "mongoTransactionConflictExecuted": false
+    }
+  ]
+}

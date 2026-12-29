@@ -1,0 +1,34 @@
+{
+  "scope": "SOURCE_VM_FAKE_COLLECTION_CHARACTERIZATION_ONLY",
+  "cases": [
+    {
+      "case": "LOCK-CAS-PARITY",
+      "currentControls": "PASS",
+      "servicePrecheck": true,
+      "actualLockWriteSelector": "_id_only",
+      "interveningEditAcceptedBothDirections": true,
+      "unrelatedMetadataLossObserved": false,
+      "futureCASExpectedRed": 2,
+      "actualMongoRaceExecuted": false
+    },
+    {
+      "case": "LOCK-MEANING",
+      "currentControls": "PASS",
+      "ownMetadataEditable": true,
+      "ownMoveDeleteForbidden": true,
+      "childrenAddMoveIntoLockedContainerAllowed": true,
+      "idempotentStateAndReplayPreserved": true
+    },
+    {
+      "case": "PROTOTYPE_SNAPSHOT_COMPARISON",
+      "actualF462BackendCalled": true,
+      "staleBeforeGuardRejected": true,
+      "sameSessionPassed": true,
+      "replacementSelector": "_id_only",
+      "mongoConflictAfterGuard": "UNEXECUTED"
+    }
+  ],
+  "productionOrPrototypeBehaviorChanged": false,
+  "W0Release": "WITHDRAWN",
+  "householdAccess": false
+}

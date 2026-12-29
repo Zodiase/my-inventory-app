@@ -1,0 +1,85 @@
+{
+  "base": "10062e9658760b524faa1a4bd5190fe44b812af8",
+  "production": "3b7f11b1e4fa1269574d0c157908d1ebc976097c",
+  "release": "4139bc8d0b8472a58b2993410695814446f5413d",
+  "prototype": "f46238ff2eca223e4351a3f3ccc5aa788b3d8c4b",
+  "files": [
+    {
+      "file": "meteor-app/server/agent/service.ts",
+      "sha256": "f1ca4c28cb5c1ce0a58ff62aa4f55431d7cdb2da4e394c86aa36d0ee56a6bd5d",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/server/agent/backend.ts",
+      "sha256": "0dccb433c74f1ce10df54870241d7f2747af1fa63b9fd9545c949763b5cf43f2",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/api/items.ts",
+      "sha256": "c6005c3bca90f836c4b4c0f90b2cdb46bafa96a7e6f16ff4c1a941b37d0e0a7d",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/utility/deviceDetails.ts",
+      "sha256": "dc75cc97ec57c2a47663f1363828e71a0a4c184b907e486a879d382443cbf49e",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/utility/circularReference.ts",
+      "sha256": "a8e6507a2096036e4b3eb38e083c2aa0a577dfa0c14eec732997aa8302d0b064",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/server/agent/preparedMutationBackend.ts",
+      "sha256": "22471e398ddbbb6be8ae068b5ebeec30bd5d6d2b086d4f92e30ac95ccfd9d779",
+      "prototypeF462Parity": true
+    },
+    {
+      "file": "meteor-app/server/agent/preparedMutationPrototype.ts",
+      "sha256": "f7e368a5e2140666ac24cea00e38c2e0ace9ddf24d56a13c669f98b3d7b9d3a6",
+      "prototypeF462Parity": true
+    },
+    {
+      "file": "meteor-app/imports/model/ItemConstants.ts",
+      "sha256": "11fac30b8ec295572ed897710d59f1c9d26194cda59aafec74ee3d5100cb648e",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/model/RecordNotFoundException.ts",
+      "sha256": "06ca372cee7a0b8eeb7f9b1ce891809c22b8bc8d1a101beae3c5921ac1e14e74",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/utility/deviceSearch.ts",
+      "sha256": "d6a3e041471bba87e0823d1659245885da814f15360425514aa0b5475dc69ab2",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/utility/searchText.ts",
+      "sha256": "cd4ed2b11ce8b17eb6966f8be09136433179ed39fbe8ef1e382842cc722e581e",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    },
+    {
+      "file": "meteor-app/imports/utility/tagHierarchy.ts",
+      "sha256": "dba4cfaa23a82281e15ad656e3f6b15a4579400ff7c949594d22f23c63b2c0fe",
+      "production3b7Parity": true,
+      "release4139Parity": true
+    }
+  ],
+  "compiler": {
+    "path": "/Volumes/Expansion/workspace/my-inventory-app/meteor-app/node_modules/typescript",
+    "version": "5.9.3",
+    "packageSha256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+    "entrySha256": "3ae902c92cc44dace175c0e69e13a4b0899f6983c6121d76b9ab8dd5795e7675",
+    "existingLocalOnly": true
+  }
+}

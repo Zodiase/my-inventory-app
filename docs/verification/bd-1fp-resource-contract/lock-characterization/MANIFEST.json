@@ -1,0 +1,27 @@
+{
+  "schema": "lock-source-characterization/v1",
+  "base": "10062e9658760b524faa1a4bd5190fe44b812af8",
+  "test": "scripts/agent-lock-characterization.test.mjs",
+  "testSha256": "76f226ff52fd1cd89820469898e8e944755172ac869b565eaa6492413b1bd99f",
+  "productionBehaviorChanged": false,
+  "prototypeBehaviorChanged": false,
+  "currentBehaviorTests": {
+    "pass": 18,
+    "futureOnlySkipped": 2
+  },
+  "futureCASBusinessRed": {
+    "expectedFailures": 2,
+    "policyImplemented": false
+  },
+  "meteorOrMongoExecuted": false,
+  "W0Release": "WITHDRAWN",
+  "files": {
+    "CURRENT_BEHAVIOR_GREEN.tap": "272d71921bcf1d07ebfa4442efd61cb9b8b5690dcb682227387229f767f0ba82",
+    "FINDINGS.json": "3ba01d8fbb9b6d431666c19a9aea7ed1f89b30cd7b658704952cf85ac46e3efa",
+    "FUTURE_CAS_BUSINESS_RED.tap": "a99b6ac6d05da3ea3ce404908fb94d95fdac602aacbfbf44d5a1d3a390ae132d",
+    "HISTORICAL_AUDIT_REFERENCE.json": "19a41121b1509da5415afc267c8351ef62507bc96a2ffeaa474848bb03340e13",
+    "OBSERVATIONS.json": "baacde82ba2e8a605580209ba9b3162e0f50af814185086fec5e66c94ea51c88",
+    "REPORT.md": "ab8cfa168f59cd3bad24d1aa865db6eecfe5ce486472e21eabf29225c912aec3",
+    "SOURCE_PINS.json": "cc91ade9072fe338d2982b5f8ed83bc629311b5611115affb58cfa5a65416cc3"
+  }
+}

@@ -1,0 +1,130 @@
+TAP version 13
+# Subtest: actual modules instantiate fake collections only; Meteor startup, native/driver/fs/process imports cannot fall through
+ok 1 - actual modules instantiate fake collections only; Meteor startup, native/driver/fs/process imports cannot fall through
+  ---
+  duration_ms: 4.893791
+  type: 'test'
+  ...
+# Subtest: VM application require map rejects native modules and Meteor startup calls before real loads
+ok 2 - VM application require map rejects native modules and Meteor startup calls before real loads
+  ---
+  duration_ms: 2.06775
+  type: 'test'
+  ...
+# Subtest: lock: unchanged snapshot passes actual service/backend/helper with _id-only write
+ok 3 - lock: unchanged snapshot passes actual service/backend/helper with _id-only write
+  ---
+  duration_ms: 11.255459
+  type: 'test'
+  ...
+# Subtest: lock: stale before service precheck rejects without reserve or item write
+ok 4 - lock: stale before service precheck rejects without reserve or item write
+  ---
+  duration_ms: 2.014166
+  type: 'test'
+  ...
+# Subtest: lock: actual nonparticipant helper edit after precheck is accepted by _id-only lock write; unrelated metadata survives
+ok 5 - lock: actual nonparticipant helper edit after precheck is accepted by _id-only lock write; unrelated metadata survives
+  ---
+  duration_ms: 2.434209
+  type: 'test'
+  ...
+# Subtest: unlock: unchanged snapshot passes actual service/backend/helper with _id-only write
+ok 6 - unlock: unchanged snapshot passes actual service/backend/helper with _id-only write
+  ---
+  duration_ms: 2.341041
+  type: 'test'
+  ...
+# Subtest: unlock: stale before service precheck rejects without reserve or item write
+ok 7 - unlock: stale before service precheck rejects without reserve or item write
+  ---
+  duration_ms: 2.074667
+  type: 'test'
+  ...
+# Subtest: unlock: actual nonparticipant helper edit after precheck is accepted by _id-only lock write; unrelated metadata survives
+ok 8 - unlock: actual nonparticipant helper edit after precheck is accepted by _id-only lock write; unrelated metadata survives
+  ---
+  duration_ms: 5.298334
+  type: 'test'
+  ...
+# Subtest: paired actual metadata patch uses snapshot selector and rejects intervening edit after reserve as indeterminate
+ok 9 - paired actual metadata patch uses snapshot selector and rejects intervening edit after reserve as indeterminate
+  ---
+  duration_ms: 2.554416
+  type: 'test'
+  ...
+# Subtest: locked own metadata remains editable through actual agent update + conditional helper
+ok 10 - locked own metadata remains editable through actual agent update + conditional helper
+  ---
+  duration_ms: 2.278917
+  type: 'test'
+  ...
+# Subtest: own locked move is rejected by service validation and by direct actual helper
+ok 11 - own locked move is rejected by service validation and by direct actual helper
+  ---
+  duration_ms: 2.235583
+  type: 'test'
+  ...
+# Subtest: own locked delete forbidden; unlocked leaf delete positive control
+ok 12 - own locked delete forbidden; unlocked leaf delete positive control
+  ---
+  duration_ms: 1.960791
+  type: 'test'
+  ...
+# Subtest: actual service + helper allow adding a child to locked container without modifying parent
+ok 13 - actual service + helper allow adding a child to locked container without modifying parent
+  ---
+  duration_ms: 2.388875
+  type: 'test'
+  ...
+# Subtest: actual service + helper allow moving unlocked child into and out of locked container
+ok 14 - actual service + helper allow moving unlocked child into and out of locked container
+  ---
+  duration_ms: 2.351583
+  type: 'test'
+  ...
+# Subtest: locked noncontainer still cannot accept a child (type rule remains independent)
+ok 15 - locked noncontainer still cannot accept a child (type rule remains independent)
+  ---
+  duration_ms: 1.954917
+  type: 'test'
+  ...
+# Subtest: same request lock/unlock replay performs no second write; fresh same-state requests preserve structural meaning
+ok 16 - same request lock/unlock replay performs no second write; fresh same-state requests preserve structural meaning
+  ---
+  duration_ms: 4.697583
+  type: 'test'
+  ...
+# Subtest: actual exported UI aliases permit repeated lock/unlock without metadata/property changes
+ok 17 - actual exported UI aliases permit repeated lock/unlock without metadata/property changes
+  ---
+  duration_ms: 7.7445
+  type: 'test'
+  ...
+# Subtest: actual f462 prepared backend snapshot guard: unchanged succeeds/session propagated; stale-before-guard rejects
+ok 18 - actual f462 prepared backend snapshot guard: unchanged succeeds/session propagated; stale-before-guard rejects
+  ---
+  duration_ms: 2.753542
+  type: 'test'
+  ...
+# Subtest: FUTURE BUSINESS RED: lock rejects edit after expectedVersion precheck
+ok 19 - FUTURE BUSINESS RED: lock rejects edit after expectedVersion precheck # SKIP
+  ---
+  duration_ms: 0.0205
+  type: 'test'
+  ...
+# Subtest: FUTURE BUSINESS RED: unlock rejects edit after expectedVersion precheck
+ok 20 - FUTURE BUSINESS RED: unlock rejects edit after expectedVersion precheck # SKIP
+  ---
+  duration_ms: 0.014375
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 2
+# todo 0
+# duration_ms 341.904

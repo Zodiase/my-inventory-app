@@ -1,0 +1,13 @@
+{
+  "files": {
+    "REPORT.md": "e4ef63f82193aafb47d86a202a4cc4f3ae06f1304c7deac058a5b30cef51348a",
+    "future-acceptance.json": "b7d14f54e6125a4931cc3d84fa2904ca9e4d2fd9fb83caa8aaa3b9218eb61f0c",
+    "source-manifest.json": "014393f8188299a7f565d47306463d816327cdfff7ee2efc18593f9e8f08ad01"
+  },
+  "historicalExecutedFlagsRewritten": false,
+  "followupCases": [
+    "LOCK-CAS-PARITY",
+    "LOCK-MEANING"
+  ],
+  "runtimeOrMongoProof": false
+}
