@@ -1,0 +1,97 @@
+{
+  "status": "PARTIAL_SOURCE_ARTIFACT_PREPARATION",
+  "base": "52fef8acf26602fbb9fde33443309c41123b0bad",
+  "date": "2026-12-29 America/Los_Angeles",
+  "tests": {
+    "nativeMock": 16,
+    "w0Mock": 33,
+    "codecPure": 47,
+    "total": 96,
+    "passed": 96,
+    "failed": 0,
+    "skipped": 0
+  },
+  "artifact": {
+    "build": {
+      "status": "built-local-only",
+      "root": "/private/tmp/inventory-wire-w0-bundle-cd980cc9-8370-4663-a641-24a506df1fbf",
+      "manifestSha256": "1da29f02e29c5fd46a02e941f8f0bacdd7c310a1c2358a45ed79345c7718cf61",
+      "fileCount": 228,
+      "bytes": 2981612,
+      "runtimeExecuted": false
+    },
+    "verify": {
+      "status": "verified-local-only",
+      "root": "/private/tmp/inventory-wire-w0-bundle-cd980cc9-8370-4663-a641-24a506df1fbf",
+      "manifestHash": "1da29f02e29c5fd46a02e941f8f0bacdd7c310a1c2358a45ed79345c7718cf61",
+      "fileCount": 229,
+      "bytes": 3059202,
+      "runtimeExecuted": false
+    },
+    "syntaxChecked": 201,
+    "staticRequires": {
+      "unresolved": [
+        {
+          "file": "node_modules/mongodb/lib/bson.js",
+          "spec": "bson-ext"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "kerberos"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "@mongodb-js/zstd"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "@aws-sdk/credential-providers"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "snappy"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "snappy/package.json"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "@mongodb-js/saslprep"
+        },
+        {
+          "file": "node_modules/mongodb/lib/deps.js",
+          "spec": "aws4"
+        },
+        {
+          "file": "node_modules/mongodb/lib/utils.js",
+          "spec": "mongodb-client-encryption"
+        }
+      ],
+      "classification": "Optional driver integrations omitted; no module loading, native bindings, fixture or network executed"
+    },
+    "ownedArtifactsRetained": [
+      "/private/tmp/inventory-wire-w0-bundle-cd980cc9-8370-4663-a641-24a506df1fbf",
+      "/private/tmp/inventory-wire-w0-bundle-b867b9fc-4604-45bb-a381-7b7855054082",
+      "/private/tmp/inventory-wire-w0-bundle-66ff16dc-8416-41fa-ad58-d8976e2a922b"
+    ],
+    "earlierBundles": "Historical pre-freeze copies; not candidate; retained local review assets only"
+  },
+  "actualRuntimeExecuted": false,
+  "nativeBindingsInvoked": false,
+  "resourceQueriesPerformed": false,
+  "dependenciesInstalled": false,
+  "householdOperations": false,
+  "tracking": "context-specific EPERM on bd show; coordinator independently confirms existing in_progress/P1; no tracker repair",
+  "remaining": [
+    "independent frozen source/bundle review",
+    "reviewed native host controller composition",
+    "fresh resource/version/image/socket/ownership preflight",
+    "explicit concrete W0 activation contract; null in this source",
+    "actual pinned-driver/socket/backpressure/handshake/bypass/witness baseline"
+  ],
+  "cleanup": {
+    "runtimeResourcesCreated": 0,
+    "retained": "three owned local read-only bundle roots in ARTIFACTS.json; no automatic cleanup of unknown assets"
+  }
+}
