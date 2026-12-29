@@ -1,0 +1,22 @@
+{
+    "source": "45844a041ad8de4e8cff4955c7699b0f946083d9",
+    "base": "4139bc8d0b8472a58b2993410695814446f5413d",
+    "artifacts": {
+        "README.md": {
+            "bytes": 2597,
+            "sha256": "0355ed60a592448181b977134c2b0338d7a000580f8113835d29ddce82bba3f8"
+        },
+        "harness.mjs": {
+            "bytes": 11051,
+            "sha256": "4f05895be2e2e7caabcb062b512a1bae6902159a043aa5f1221606ecfbe17697"
+        },
+        "combined-scripts.log": {
+            "bytes": 20262,
+            "sha256": "344ceadab032c5146e73bc719b73abea957b14a44db5889dd0f1a9ea3a93aa6e"
+        },
+        "receipt.json": {
+            "bytes": 2285,
+            "sha256": "336eed09e2b636f221757ac7a46ee7ea07e4812f6a59050f4d8c8a609c0b87c2"
+        }
+    }
+}
