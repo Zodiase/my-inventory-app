@@ -14,7 +14,9 @@ import {
     rejectHeld,
     restoreProbe,
     scaleDialog,
+    scrollSaveErrorToEnd,
     seed,
+    setTagSelected,
     stable,
     tagNames,
     target,
@@ -97,7 +99,7 @@ test('A2 actual Edit Cancel/reopen preserves unrelated fields then Save persists
     let dialog = await openEdit(page, factor);
     await dialog.locator('input[name="name"]').fill('Synthetic discarded draft');
     await dialog.getByLabel('Model', { exact: true }).fill('Discarded model');
-    await dialog.getByRole('checkbox', { name: tagNames[0], exact: true }).uncheck();
+    await setTagSelected(dialog, tagNames[0], false);
     await actions(page, info, 'cancel-draft');
     await dialog.getByRole('button', { name: 'Cancel', exact: true }).click();
     await expect(page.getByRole('dialog')).toHaveCount(0);
@@ -223,8 +225,7 @@ test('A4 MODELED non-forwarded apply hold/reject restores bridge before separate
             expect(errorSize.height).toBeGreaterThanOrEqual(48);
             expect(errorSize.height).toBeLessThanOrEqual(120);
             expect(errorSize.total).toBeGreaterThan(errorSize.height);
-            await error.hover();
-            await page.mouse.wheel(0, 100000);
+            await scrollSaveErrorToEnd(page, error, info.project.use.isMobile === true);
             await expect
                 .poll(
                     async () =>

@@ -92,7 +92,7 @@ merge, deployment, issue closure or native W0 permission is implied.
 
 Negative-target unit fixtures use reserved household.invalid and generic nonstandard loopback ports. The accepted four-literal privacy adaptation/sole formatter wrap preserves49 controls/assertions, not a new endpoint/guard rule or App behavior. No raw author paths or receipts are part of this public contract.
 
-On the combined source,49 target controls and actual list-only App selections166/32/32 passed; all12 new behavior slots remain unexecuted. Separate145 phone Storybook cases exercise synthetic compositions, not these real App assertions. Test/helper strict semantic types and focused lint passed with no ambient stub or runtime App import.
+On the combined source,49 target controls and actual list-only App selections166/32/32 passed; at that source-only checkpoint all12 new behavior slots were unexecuted. Separate145 phone Storybook cases exercise synthetic compositions, not these real App assertions. Test/helper strict semantic types and focused lint passed with no ambient stub or runtime App import.
 
 ## Worker marker and local-selection repair
 
@@ -121,3 +121,29 @@ Never copy a supplied hash into the fixture to excuse drift, omit parts of the
 file, or relax runtime context checks. Updating this pin is not evidence of
 actual hosted socket/database ownership. The repaired App journeys remain
 unexecuted until a separately accepted exact-head hosted run.
+
+## Rendered input routes
+
+Published `65c07e0` reached the hosted mobile fixtures, but A1/A2 stopped on
+Grommet's hidden native checkbox input. Its visible associated label is now the
+pointer target, with checked-state assertions before and after desired-state
+selection. Repeating the same requested state does not toggle it again.
+
+Mobile WebKit rejects Playwright wheel input. Only that browser/mobile
+combination uses standard focus and Home/Page Down/End navigation instead.
+Body TOP/END must still clamp within three pixels; the intermediate body
+position must be within 20–80% of its measured scroll range, with unchanged
+form state and readable, hittable footer actions. The existing focusable error
+region uses End and retains its scroll-end, size, text-font and recovery
+checks. Other browser routes retain wheel input. These are automation routes,
+not physical swipe or keyboard evidence.
+
+Eight new fixed-fictional full-manager cases exercise visible-label state,
+offscreen targets, idempotence, local callback payload/recovery and body/error
+navigation. They passed in normal-root Chromium and separately configured
+installed mobile WebKit, with no retries. The resulting Chromium collection
+is665 tests (shards335/330), while the required WebKit collection stays2 and
+hosted App lists stay166/32/32, including all12 new behavior slots. Collection
+is not execution: those hosted App journeys still require a fresh accepted
+exact-head hosted run. No production form, seed, guard, workflow, configuration,
+retry or timeout changes accompany this test-input repair.

@@ -129,6 +129,63 @@ export async function scaleDialog(page: Page, factor: number): Promise<void> {
     await expect(page.locator('input[name="name"]')).toHaveCSS('font-size', factor === 1 ? '16px' : '20px');
 }
 
+/** Standard keyboard automation on a focusable control, not a physical-gesture claim. */
+export async function navigateFormBody(
+    body: Locator,
+    focusControl: Locator,
+    position: 'top' | 'middle' | 'end'
+): Promise<void> {
+    const state = async (): Promise<{ top: number; max: number }> =>
+        await body.evaluate((element) => ({
+            top: element.scrollTop,
+            max: element.scrollHeight - element.clientHeight,
+        }));
+    await focusControl.focus();
+    await expect(focusControl).toBeFocused();
+    await focusControl.press(position === 'end' ? 'End' : 'Home');
+    if (position === 'middle') {
+        await expect.poll(async () => Math.abs((await state()).top)).toBeLessThan(3);
+        for (let page = 0; page < 64; page++) {
+            const before = await state();
+            if (before.top >= before.max * 0.2) break;
+            await focusControl.press('PageDown');
+            await expect.poll(async () => (await state()).top).toBeGreaterThan(before.top);
+        }
+        await expect
+            .poll(async () => {
+                const value = await state();
+                return value.top / value.max;
+            })
+            .toBeGreaterThanOrEqual(0.2);
+        expect((await state()).top / (await state()).max).toBeLessThanOrEqual(0.8);
+    } else {
+        await expect
+            .poll(async () => {
+                const value = await state();
+                return Math.abs(value.top - (position === 'end' ? value.max : 0));
+            })
+            .toBeLessThan(3);
+    }
+}
+
+export function needsKeyboardScroll(page: Page, isMobile: boolean): boolean {
+    return isMobile && page.context().browser()?.browserType().name() === 'webkit';
+}
+
+export async function scrollSaveErrorToEnd(page: Page, error: Locator, isMobile: boolean): Promise<void> {
+    if (needsKeyboardScroll(page, isMobile)) {
+        await error.focus();
+        await expect(error).toBeFocused();
+        await error.press('End');
+    } else {
+        await error.hover();
+        await page.mouse.wheel(0, 100000);
+    }
+    await expect
+        .poll(() => error.evaluate((element) => element.scrollHeight - element.clientHeight - element.scrollTop))
+        .toBeLessThan(3);
+}
+
 export async function actions(page: Page, info: TestInfo, phase: string): Promise<void> {
     const phone = info.project.name !== 'iPad';
     const footer = page.locator('.phone-form-actions');
@@ -138,13 +195,21 @@ export async function actions(page: Page, info: TestInfo, phase: string): Promis
     if (phone) expect(max).toBeGreaterThan(0);
     for (const fraction of phone ? [0, 0.5, 1] : [1]) {
         if (phone) {
-            await body.hover();
-            const current = await body.evaluate((element) => element.scrollTop);
-            const destination = max * fraction;
-            await page.mouse.wheel(0, fraction === 0 ? -100000 : fraction === 1 ? 100000 : destination - current);
-            await expect
-                .poll(async () => Math.abs((await body.evaluate((element) => element.scrollTop)) - destination))
-                .toBeLessThan(3);
+            if (needsKeyboardScroll(page, info.project.use.isMobile === true)) {
+                await navigateFormBody(
+                    body,
+                    page.locator('input[name="isContainer"]'),
+                    fraction === 0 ? 'top' : fraction === 1 ? 'end' : 'middle'
+                );
+            } else {
+                await body.hover();
+                const current = await body.evaluate((element) => element.scrollTop);
+                const destination = max * fraction;
+                await page.mouse.wheel(0, fraction === 0 ? -100000 : fraction === 1 ? 100000 : destination - current);
+                await expect
+                    .poll(async () => Math.abs((await body.evaluate((element) => element.scrollTop)) - destination))
+                    .toBeLessThan(3);
+            }
         }
         const evidence = await footer.evaluate((element) => {
             const r = element.getBoundingClientRect();
@@ -187,11 +252,32 @@ export async function actions(page: Page, info: TestInfo, phase: string): Promis
             expect(button.hit).toBe(true);
         }
         await info.attach(`phone-app-${phase}-${fraction}`, {
-            body: JSON.stringify(evidence),
+            body: JSON.stringify({
+                ...evidence,
+                scroll: await body.evaluate((element) => ({
+                    top: element.scrollTop,
+                    max: element.scrollHeight - element.clientHeight,
+                })),
+                inputRoute: needsKeyboardScroll(page, info.project.use.isMobile === true)
+                    ? 'keyboard-navigation'
+                    : 'wheel',
+            }),
             contentType: 'application/json',
         });
         await page.screenshot({ path: info.outputPath(`phone-app-${phase}-${fraction}.png`) });
     }
+}
+
+/** Use the rendered native label; Grommet's opacity-zero input is not a pointer target. */
+export async function setTagSelected(dialog: Locator, name: string, selected: boolean): Promise<void> {
+    const checkbox = dialog.getByRole('checkbox', { name, exact: true });
+    await expect(checkbox).toHaveCount(1);
+    const target = checkbox.locator('xpath=ancestor::label[1]').locator('[data-testid^="tag-touch-target-"]');
+    await expect(target).toHaveCount(1);
+    await expect(target).toBeVisible();
+    if ((await checkbox.isChecked()) !== selected) await target.click();
+    if (selected) await expect(checkbox).toBeChecked();
+    else await expect(checkbox).not.toBeChecked();
 }
 
 export async function fillCreate(page: Page, name: string): Promise<void> {
@@ -206,7 +292,7 @@ export async function fillCreate(page: Page, name: string): Promise<void> {
         await dialog.getByLabel(`Interface ${index + 1}`, { exact: true }).fill(mac.label);
         await dialog.getByLabel(`MAC address ${index + 1}`, { exact: true }).fill(mac.address);
     }
-    for (const name of tagNames) await dialog.getByRole('checkbox', { name, exact: true }).check();
+    for (const name of tagNames) await setTagSelected(dialog, name, true);
 }
 
 type Apply = (this: unknown, ...args: unknown[]) => unknown;
