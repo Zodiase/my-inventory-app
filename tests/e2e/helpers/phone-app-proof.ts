@@ -202,7 +202,15 @@ export async function actions(page: Page, info: TestInfo, phase: string): Promis
                     fraction === 0 ? 'top' : fraction === 1 ? 'end' : 'middle'
                 );
             } else {
-                await body.hover();
+                // Body padding avoids a nested scrollable textarea at the default center.
+                const point = await body.evaluate((element) => ({ x: 4, y: element.clientHeight / 2 }));
+                await body.hover({ position: point });
+                expect(
+                    await body.evaluate((element, position) => {
+                        const bounds = element.getBoundingClientRect();
+                        return document.elementFromPoint(bounds.x + position.x, bounds.y + position.y) === element;
+                    }, point)
+                ).toBe(true);
                 const current = await body.evaluate((element) => element.scrollTop);
                 const destination = max * fraction;
                 await page.mouse.wheel(0, fraction === 0 ? -100000 : fraction === 1 ? 100000 : destination - current);
