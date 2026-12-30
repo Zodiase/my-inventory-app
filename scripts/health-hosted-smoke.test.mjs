@@ -692,7 +692,7 @@ test('proc cleanup: a known member that vanishes during hydration needs fresh st
             assert.equal(result.live.size, 0);
             assert.equal(result.pending.size, after === undefined ? 0 : 1);
         } else phaseThrows(observe, 'cleanup');
-        assert.equal(statReads, 2);
+        assert.equal(statReads, after === undefined ? 3 : 2);
     }
     phaseThrows(
         () =>
@@ -912,5 +912,45 @@ test('hosted health: fixed listener, snapshot and wire phases distinguish failur
         assert.equal(fake.sends.length, 0);
         assert.equal(fake.logs.at(-2), 'health-wire-phase ' + phase);
         assert.doesNotMatch(fake.logs.join(' '), /canary|health-wire-pass/u);
+    }
+});
+
+test('proc cleanup: a known PID that reappears after one absent stat remains uncertain', () => {
+    const known = new Map([[worker.pid, worker]]);
+    const observations = [worker, undefined, { ...worker, started: '451' }];
+    let statReads = 0;
+    const reads = {
+        ...cleanupReads(known),
+        readStat: () => observations[statReads++],
+        readProcess: () => undefined,
+    };
+    phaseThrows(() => observeCleanupMembers([], root, known, false, reads), 'cleanup');
+    assert.equal(statReads, observations.length);
+});
+
+test('proc cleanup: the final decision requires two absent stats after a hydration miss', async () => {
+    for (const last of [undefined, { ...worker, started: '451' }]) {
+        const known = knownLaunch();
+        // Initial capture sees confirmed absence. The terminal scan sees a known
+        // member again, then hydration misses. Only the second fresh stat decides.
+        const observations = [undefined, undefined, worker, undefined, last];
+        let statReads = 0;
+        const reads = {
+            ...cleanupReads(known),
+            readStat: (/** @type {number} */ pid) => (pid === worker.pid ? observations[statReads++] : undefined),
+            readProcess: () => undefined,
+        };
+        const outcome = terminateOwnedLaunch(root, known, {
+            now: () => 0,
+            pause: async () => assert.fail('unexpected cleanup poll'),
+            exited: () => true,
+            cohort: () => [],
+            tcp: () => [],
+            reads: () => reads,
+            signal: () => assert.fail('unexpected signal'),
+        });
+        if (last) await assert.rejects(outcome, { message: 'cleanup' });
+        else await outcome;
+        assert.equal(statReads, observations.length);
     }
 });

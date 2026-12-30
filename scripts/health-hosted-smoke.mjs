@@ -856,7 +856,7 @@ export function observeCleanupMembers(cohort, root, known, allowNew, reads) {
             if (last) {
                 if (!sameKernelIdentity(last, expected) || last.state !== 'Z') fail('cleanup');
                 pending.set(pid, expected);
-            }
+            } else confirmAbsence(pid, reads);
             continue;
         }
         if (!sameKernelIdentity(process, stat) || process.uid !== uid || (expected && !sameProcess(process, expected)))
