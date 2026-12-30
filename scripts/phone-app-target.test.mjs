@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assertPhoneAppTarget, PHONE_APP_CONFIG_SHA256 } from './phone-app-target.mjs';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import {
+    assertPhoneAppTarget,
+    PHONE_APP_CONFIG_SHA256,
+    shouldIncludeHostedPhoneAppTests,
+} from './phone-app-target.mjs';
 const valid = () => ({
     project: 'chromium',
     baseURL: 'http://localhost:3000',
@@ -13,6 +19,7 @@ const valid = () => ({
     fullyParallel: false,
     forbidOnly: true,
     env: {
+        PLAYWRIGHT_TEST: '1',
         GITHUB_WORKSPACE: '/home/runner/work/my-inventory-app/my-inventory-app',
         CI: 'true',
         GITHUB_ACTIONS: 'true',
@@ -135,4 +142,53 @@ test('unproven or mismatched workspace cannot supply the expected source path', 
         change(p);
         assert.throws(() => assertPhoneAppTarget(p));
     }
+});
+
+for (const marker of [undefined, '', '0', 'true', 'false', '2', '01'])
+    test(`wrong or missing worker marker ${String(marker)} rejects before modeled mutation`, () => {
+        const input = valid();
+        if (marker === undefined) delete input.env.PLAYWRIGHT_TEST;
+        else input.env.PLAYWRIGHT_TEST = marker;
+        let mutations = 0;
+        assert.throws(() => {
+            assertPhoneAppTarget(input);
+            mutations++;
+        }, /^Error: Phone App hosted target rejected before mutation$/u);
+        assert.equal(mutations, 0);
+    });
+
+for (const key of ['PLAYWRIGHT_TEST_MODE', 'PLAYWRIGHT_TESTS', 'PLAYWRIGHT_INTERNAL'])
+    test(`worker marker does not admit another prefix override ${key}`, () => {
+        const input = valid();
+        input.env[key] = '1';
+        assert.throws(() => assertPhoneAppTarget(input));
+    });
+
+test('clean local selection and the internal worker marker alone exclude hosted-only cases', () => {
+    assert.equal(shouldIncludeHostedPhoneAppTests({}), false);
+    assert.equal(shouldIncludeHostedPhoneAppTests({ PLAYWRIGHT_TEST: '1' }), false);
+    assert.equal(shouldIncludeHostedPhoneAppTests({ PLAYWRIGHT_TEST: 'wrong' }), false);
+});
+
+for (const key of ['CI', 'GITHUB_ACTIONS', 'PHONE_APP_TEST_LANE', 'PHONE_APP_TEST_UNKNOWN'])
+    for (const marker of [undefined, '', 'false', 'bad', 'true'])
+        test(`${key} presence ${String(marker)} retains cases; malformed target remains rejected`, () => {
+            const env = { PLAYWRIGHT_TEST: '1', [key]: marker };
+            assert.equal(shouldIncludeHostedPhoneAppTests(env), true);
+            assert.throws(() => assertPhoneAppTarget({ ...valid(), env }));
+        });
+
+test('valid marked lane retains cases and exact worker configuration remains only a candidate', () => {
+    const input = valid();
+    assert.equal(shouldIncludeHostedPhoneAppTests(input.env), true);
+    assert.deepEqual(assertPhoneAppTarget(input), { laneChecked: true, runtimeOwnershipProven: false });
+});
+
+test('malformed selector input never silently drops the guarded cases', () => {
+    for (const input of [null, undefined, false, 0, '']) assert.equal(shouldIncludeHostedPhoneAppTests(input), true);
+});
+
+test('root config integrity pin covers the complete actual file', () => {
+    const bytes = readFileSync(new URL('../playwright.config.js', import.meta.url));
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), PHONE_APP_CONFIG_SHA256);
 });

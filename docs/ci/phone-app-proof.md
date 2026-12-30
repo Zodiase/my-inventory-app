@@ -93,3 +93,31 @@ merge, deployment, issue closure or native W0 permission is implied.
 Negative-target unit fixtures use reserved household.invalid and generic nonstandard loopback ports. The accepted four-literal privacy adaptation/sole formatter wrap preserves49 controls/assertions, not a new endpoint/guard rule or App behavior. No raw author paths or receipts are part of this public contract.
 
 On the combined source,49 target controls and actual list-only App selections166/32/32 passed; all12 new behavior slots remain unexecuted. Separate145 phone Storybook cases exercise synthetic compositions, not these real App assertions. Test/helper strict semantic types and focused lint passed with no ambient stub or runtime App import.
+
+## Worker marker and local-selection repair
+
+The published `50a6a43` mobile attempts rejected all four new cases in the
+before-navigation guard, including their configured retries. Those failures
+are not persistence or phone-journey results. Locked Playwright 1.56.1 sets
+`PLAYWRIGHT_TEST=1` through its test-runner environment utility. The guard now
+requires exactly that value while rejecting every other `PLAYWRIGHT_` override;
+missing, empty or different worker values remain rejected.
+
+Only a clean unmarked local environment excludes the new hosted-only file from
+the three App projects. Presence of `CI`, `GITHUB_ACTIONS` or any
+`PHONE_APP_TEST_` key retains its four cases, even with an empty, false or
+malformed value; their strict runtime guard must reject invalid contexts.
+The internal worker marker alone does not select hosted cases. Selection is
+not permission, ownership or a replacement for the before-mutation checks.
+Preexisting local test identities and the hosted mobile file lists stay intact.
+
+The root configuration intentionally changes only the pure selector import/use
+and that one local-only exclusion. Its complete-file SHA256 pin is recomputed
+from the final formatted `playwright.config.js` bytes. To maintain it, first
+review the entire configuration diff and protected server/project/settings
+parity, format the file, recompute its full SHA256, update the guard constant,
+then run the actual-byte pin regression and local/marked collection checks.
+Never copy a supplied hash into the fixture to excuse drift, omit parts of the
+file, or relax runtime context checks. Updating this pin is not evidence of
+actual hosted socket/database ownership. The repaired App journeys remain
+unexecuted until a separately accepted exact-head hosted run.

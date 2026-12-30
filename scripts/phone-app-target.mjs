@@ -1,5 +1,12 @@
 /** Test-lane configuration guard only. Flags and source pins are not OS ownership proof. */
-export const PHONE_APP_CONFIG_SHA256 = '6b1c3d7bdf8fd7b6dda6f25a701025c8089ab64c3bddea5786a7258f6a5dc82d';
+export const PHONE_APP_CONFIG_SHA256 = 'd411c772c0470947b0835a4d96c99da6301cd7b1cbdd9f0ca2485624b807e5e2';
+/** Selection only: even malformed CI markers retain the guarded cases. */
+export function shouldIncludeHostedPhoneAppTests(env) {
+    if (env === null || typeof env !== 'object') return true;
+    return Object.keys(env).some(
+        (key) => key === 'CI' || key === 'GITHUB_ACTIONS' || key.startsWith('PHONE_APP_TEST_')
+    );
+}
 export function assertPhoneAppTarget(input) {
     const reject = () => {
         throw new Error('Phone App hosted target rejected before mutation');
@@ -27,7 +34,8 @@ export function assertPhoneAppTarget(input) {
         env.CI !== 'true' ||
         env.GITHUB_ACTIONS !== 'true' ||
         env.RUNNER_ENVIRONMENT !== 'github-hosted' ||
-        env.RUNNER_OS !== 'Linux'
+        env.RUNNER_OS !== 'Linux' ||
+        env.PLAYWRIGHT_TEST !== '1'
     )
         reject();
     if (
@@ -61,7 +69,7 @@ export function assertPhoneAppTarget(input) {
     const search = new Set(['INVENTORY_SEARCH_URL', 'INVENTORY_SEARCH_API_KEY', 'INVENTORY_SEARCH_INDEX']);
     for (const key of Object.keys(env)) {
         if (
-            key.startsWith('PLAYWRIGHT_') ||
+            (key.startsWith('PLAYWRIGHT_') && key !== 'PLAYWRIGHT_TEST') ||
             key.startsWith('MONGO') ||
             key.startsWith('NAS_MONGO') ||
             (key.startsWith('INVENTORY_SEARCH_') && !search.has(key))
