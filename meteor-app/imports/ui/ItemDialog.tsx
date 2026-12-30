@@ -11,12 +11,25 @@ interface ItemDialogProps {
     onClose: () => void;
     title: string;
     width?: 'medium' | 'large';
+    /** Opt in to reserved phone form actions; other callers retain the default layout. */
+    phoneFormActions?: boolean;
 }
 
-export const ItemDialog = ({ children, onClose, title, width = 'large' }: ItemDialogProps): ReactElement => {
+export const ItemDialog = ({
+    children,
+    onClose,
+    title,
+    width = 'large',
+    phoneFormActions = false,
+}: ItemDialogProps): ReactElement => {
     return (
         <Layer aria-label={`${title} dialog`} aria-modal="true" onEsc={onClose} onClickOutside={onClose} role="dialog">
-            <Box className="item-dialog-content" pad="medium" gap="medium" width={width}>
+            <Box
+                className={phoneFormActions ? 'item-dialog-content item-dialog-phone-form' : 'item-dialog-content'}
+                pad="medium"
+                gap={phoneFormActions ? undefined : 'medium'}
+                width={width}
+            >
                 <Box className="item-dialog-header" direction="row" justify="between" align="center" gap="small">
                     <Heading className="item-dialog-title" level="3" margin="none">
                         {title}

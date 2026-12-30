@@ -164,6 +164,12 @@ jobs:
             INVENTORY_SEARCH_URL: http://127.0.0.1:7700
             INVENTORY_SEARCH_API_KEY: inventory-search-ci-key-at-least-32-characters
             INVENTORY_SEARCH_INDEX: inventory_app_e2e_${{ matrix.project }}
+            PHONE_APP_TEST_LANE: app-tests-owned-loopback-v1
+            PHONE_APP_TEST_PROJECT: ${{ matrix.project }}
+            PHONE_APP_TEST_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+            PHONE_APP_TEST_REVISION: ${{ github.sha }}
+            PHONE_APP_TEST_RUN: ${{ github.run_id }}
+            PHONE_APP_TEST_ATTEMPT: ${{ github.run_attempt }}
         services:
             meilisearch:
                 image: getmeili/meilisearch:v1.37.0
@@ -189,11 +195,11 @@ jobs:
                     - project: iPad
                       browser: webkit
                       artifact: ipad
-                      tests: tests/e2e/app/touch-optimization.spec.ts tests/e2e/app/ui-stabilization.spec.ts tests/e2e/app/container-own-details.spec.ts tests/e2e/app/item-detail-routing.spec.ts tests/e2e/app/tag-toggle-regression.spec.ts
+                      tests: tests/e2e/app/touch-optimization.spec.ts tests/e2e/app/ui-stabilization.spec.ts tests/e2e/app/container-own-details.spec.ts tests/e2e/app/item-detail-routing.spec.ts tests/e2e/app/tag-toggle-regression.spec.ts tests/e2e/app/phone-form-actions.spec.ts
                     - project: iPhone
                       browser: webkit
                       artifact: iphone
-                      tests: tests/e2e/app/touch-optimization.spec.ts tests/e2e/app/ui-stabilization.spec.ts tests/e2e/app/container-own-details.spec.ts tests/e2e/app/item-detail-routing.spec.ts tests/e2e/app/tag-toggle-regression.spec.ts
+                      tests: tests/e2e/app/touch-optimization.spec.ts tests/e2e/app/ui-stabilization.spec.ts tests/e2e/app/container-own-details.spec.ts tests/e2e/app/item-detail-routing.spec.ts tests/e2e/app/tag-toggle-regression.spec.ts tests/e2e/app/phone-form-actions.spec.ts
         steps:
             - uses: actions/checkout@v7
             - name: Use Node.js 22
@@ -245,11 +251,18 @@ jobs:
                       exit 1
                   fi
 
-    storybook-e2e:
-        name: Storybook E2E
+    storybook-chromium:
+        name: Storybook Chromium (${{ matrix.shard }}/2)
         # Playwright 1.56.1 supports Ubuntu 24.04; keep runner upgrades explicit.
         runs-on: ubuntu-24.04
         timeout-minutes: 20
+        env:
+            CI_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+            CI_REVISION: ${{ github.sha }}
+        strategy:
+            fail-fast: false
+            matrix:
+                shard: [1, 2]
         steps:
             - uses: actions/checkout@v7
             - name: Use Node.js 22
@@ -262,31 +275,132 @@ jobs:
                       meteor-app/package-lock.json
             - run: npm ci --ignore-scripts
             - run: npm ci --ignore-scripts --prefix meteor-app
-            - run: npx playwright install --with-deps chromium webkit
-            - run: npm run test:e2e:storybook -- --project=storybook-chromium --workers=1 --reporter=line
-            - name: Retain Storybook results and failure diagnostics
+            - run: npx playwright install --with-deps chromium
+            - name: Collect exact Chromium selection
+              run: |
+                  mkdir -p .ci-storybook/chromium-${{ matrix.shard }}
+                  PLAYWRIGHT_JSON_OUTPUT_FILE=.ci-storybook/chromium-${{ matrix.shard }}/all.json npx playwright test tests/e2e/storybook/ --project=storybook-chromium --workers=1 --list --reporter=json
+                  PLAYWRIGHT_JSON_OUTPUT_FILE=.ci-storybook/chromium-${{ matrix.shard }}/selected.json npx playwright test tests/e2e/storybook/ --project=storybook-chromium --workers=1 --shard=${{ matrix.shard }}/2 --list --reporter=json
+                  node scripts/storybook-ci-proof.mjs collect chromium-${{ matrix.shard }}
+            - name: Run Chromium shard
+              env:
+                  PLAYWRIGHT_JSON_OUTPUT_FILE: .ci-storybook/chromium-${{ matrix.shard }}/results.json
+              run: npm run test:e2e:storybook -- --project=storybook-chromium --workers=1 --shard=${{ matrix.shard }}/2 --reporter=line,json
+            - name: Seal complete Chromium result
+              if: always()
+              run: node scripts/storybook-ci-proof.mjs seal chromium-${{ matrix.shard }}
+            - name: Retain Chromium coverage proof
               if: always()
               uses: actions/upload-artifact@v6
               with:
-                  name: storybook-e2e-results
-                  path: |
-                      test-results/
-                      playwright-report/
-                  if-no-files-found: warn
+                  name: storybook-chromium-${{ matrix.shard }}-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: .ci-storybook/chromium-${{ matrix.shard }}/
+                  include-hidden-files: true
+                  if-no-files-found: error
                   retention-days: 14
-            - name: Run Storybook WebKit smoke
-              id: storybook-webkit
-              run: npx playwright test tests/e2e/storybook/ToggleRegression.webkit.spec.ts --project=storybook-webkit --workers=1 --reporter=line
-            - name: Retain Storybook WebKit results
-              if: always() && steps.storybook-webkit.outcome != 'skipped'
+            - name: Retain Chromium failure diagnostics
+              if: always()
               uses: actions/upload-artifact@v6
               with:
-                  name: storybook-webkit-results
+                  name: storybook-chromium-${{ matrix.shard }}-diagnostics-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
                   path: |
                       test-results/
                       playwright-report/
                   if-no-files-found: warn
                   retention-days: 14
+
+    storybook-webkit:
+        name: Storybook WebKit
+        # Playwright 1.56.1 supports Ubuntu 24.04; keep runner upgrades explicit.
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        env:
+            CI_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+            CI_REVISION: ${{ github.sha }}
+        steps:
+            - uses: actions/checkout@v7
+            - name: Use Node.js 22
+              uses: actions/setup-node@v6
+              with:
+                  node-version: '22.x'
+                  cache: 'npm'
+                  cache-dependency-path: |
+                      package-lock.json
+                      meteor-app/package-lock.json
+            - run: npm ci --ignore-scripts
+            - run: npm ci --ignore-scripts --prefix meteor-app
+            - run: npx playwright install --with-deps webkit
+            - name: Collect exact WebKit smoke selection
+              run: |
+                  mkdir -p .ci-storybook/webkit
+                  PLAYWRIGHT_JSON_OUTPUT_FILE=.ci-storybook/webkit/all.json npx playwright test tests/e2e/storybook/ToggleRegression.webkit.spec.ts --project=storybook-webkit --workers=1 --list --reporter=json
+                  PLAYWRIGHT_JSON_OUTPUT_FILE=.ci-storybook/webkit/selected.json npx playwright test tests/e2e/storybook/ToggleRegression.webkit.spec.ts --project=storybook-webkit --workers=1 --list --reporter=json
+                  node scripts/storybook-ci-proof.mjs collect webkit
+            - name: Run Storybook WebKit smoke
+              env:
+                  PLAYWRIGHT_JSON_OUTPUT_FILE: .ci-storybook/webkit/results.json
+              run: npx playwright test tests/e2e/storybook/ToggleRegression.webkit.spec.ts --project=storybook-webkit --workers=1 --reporter=line,json
+            - name: Seal complete WebKit result
+              if: always()
+              run: node scripts/storybook-ci-proof.mjs seal webkit
+            - name: Retain WebKit coverage proof
+              if: always()
+              uses: actions/upload-artifact@v6
+              with:
+                  name: storybook-webkit-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: .ci-storybook/webkit/
+                  include-hidden-files: true
+                  if-no-files-found: error
+                  retention-days: 14
+            - name: Retain WebKit failure diagnostics
+              if: always()
+              uses: actions/upload-artifact@v6
+              with:
+                  name: storybook-webkit-diagnostics-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: |
+                      test-results/
+                      playwright-report/
+                  if-no-files-found: warn
+                  retention-days: 14
+
+    storybook-e2e:
+        name: Storybook E2E
+        runs-on: ubuntu-24.04
+        timeout-minutes: 20
+        if: always()
+        needs: [storybook-chromium, storybook-webkit]
+        env:
+            CI_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+            CI_REVISION: ${{ github.sha }}
+            CHROMIUM_RESULT: ${{ needs.storybook-chromium.result }}
+            WEBKIT_RESULT: ${{ needs.storybook-webkit.result }}
+        steps:
+            - uses: actions/checkout@v7
+            - name: Use Node.js 22
+              uses: actions/setup-node@v6
+              with:
+                  node-version: '22.x'
+            - name: Download chromium-1 coverage proof
+              if: always()
+              uses: actions/download-artifact@v8
+              with:
+                  name: storybook-chromium-1-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: .ci-storybook/chromium-1/
+            - name: Download chromium-2 coverage proof
+              if: always()
+              uses: actions/download-artifact@v8
+              with:
+                  name: storybook-chromium-2-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: .ci-storybook/chromium-2/
+            - name: Download webkit coverage proof
+              if: always()
+              uses: actions/download-artifact@v8
+              with:
+                  name: storybook-webkit-${{ env.CI_HEAD }}-${{ github.run_id }}-${{ github.run_attempt }}
+                  path: .ci-storybook/webkit/
+            - name: Verify exact complete Storybook coverage
+              if: always()
+              run: node scripts/storybook-ci-proof.mjs aggregate
 
     agent-acceptance:
         name: Agent search acceptance

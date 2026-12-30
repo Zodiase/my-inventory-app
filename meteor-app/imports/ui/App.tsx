@@ -694,12 +694,14 @@ export const App = (): ReactElement => {
                     {/* Create Item Modal */}
                     {showCreateItem && (
                         <ItemDialog
+                            phoneFormActions
                             title="Create New Item"
                             onClose={() => {
                                 setShowCreateItem(false);
                             }}
                         >
                             <ItemForm
+                                phoneFormActions
                                 availableTags={allTags}
                                 onSubmit={handleCreateItem}
                                 onCancel={() => {

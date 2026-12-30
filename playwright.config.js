@@ -4,6 +4,11 @@
  * trusted tunnel; test behavior and application fixtures belong in the specs.
  */
 import { defineConfig, devices } from '@playwright/test';
+import { shouldIncludeHostedPhoneAppTests } from './scripts/phone-app-target.mjs';
+
+const localPhoneAppTestIgnore = shouldIncludeHostedPhoneAppTests(process.env)
+    ? []
+    : [/tests\/e2e\/app\/phone-form-actions\.spec\.ts$/];
 
 const cliArgs = process.argv.slice(2);
 const cliArgText = cliArgs.join(' ');
@@ -139,12 +144,16 @@ export default defineConfig({
     projects: [
         {
             name: 'chromium',
-            testIgnore: /tests\/e2e\/storybook\/.*\.spec\.ts/,
+            testIgnore: [/tests\/e2e\/storybook\/.*\.spec\.ts/, ...localPhoneAppTestIgnore],
             use: { ...devices['Desktop Chrome'] },
         },
         {
             name: 'iPad',
-            testIgnore: [/tests\/e2e\/storybook\/.*\.spec\.ts/, /tests\/e2e\/app\/import-export\.spec\.ts/],
+            testIgnore: [
+                /tests\/e2e\/storybook\/.*\.spec\.ts/,
+                /tests\/e2e\/app\/import-export\.spec\.ts/,
+                ...localPhoneAppTestIgnore,
+            ],
             use: {
                 ...devices['iPad Pro 11'],
                 hasTouch: true,
@@ -152,7 +161,11 @@ export default defineConfig({
         },
         {
             name: 'iPhone',
-            testIgnore: [/tests\/e2e\/storybook\/.*\.spec\.ts/, /tests\/e2e\/app\/import-export\.spec\.ts/],
+            testIgnore: [
+                /tests\/e2e\/storybook\/.*\.spec\.ts/,
+                /tests\/e2e\/app\/import-export\.spec\.ts/,
+                ...localPhoneAppTestIgnore,
+            ],
             use: {
                 ...devices['iPhone 13'],
                 hasTouch: true,
