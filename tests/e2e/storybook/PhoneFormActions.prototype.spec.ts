@@ -361,6 +361,15 @@ for (const story of stories)
                     await expect(frame.getByPlaceholder('Enter item name', { exact: true })).toHaveValue(
                         story === 'create-empty' ? '' : 'Prototype router'
                     );
+                    await settle(frame);
+                    await textScale(frame, scale);
+                    const reopenedFonts = await frame.locator('form').evaluate((form) => ({
+                        input: parseFloat(getComputedStyle(form.querySelector('input[name=name]')!).fontSize),
+                        button: parseFloat(
+                            getComputedStyle(form.querySelector('.phone-form-actions button')!).fontSize
+                        ),
+                    }));
+                    expect(reopenedFonts).toEqual({ input: 16 * scale, button: 16 * scale });
                     await frame
                         .getByRole('dialog')
                         .getByRole('button', { name: /Close .* dialog/u })

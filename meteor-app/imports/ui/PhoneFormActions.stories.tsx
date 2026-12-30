@@ -74,13 +74,17 @@ const tagsFor = (count: number): TagRecord[] =>
         modifiedAt: new Date('2026-01-01'),
     }));
 
-function Prototype({ scenario }: { scenario: Scenario }): React.ReactElement {
+const NORMAL_DELAY = 150;
+const SLOW_DELAY = 1600;
+function Prototype({ scenario, slowSubmit = false }: { scenario: Scenario; slowSubmit?: boolean }): React.ReactElement {
     const [open, setOpen] = useState(false);
     const [cancelCount, setCancelCount] = useState(0);
     const [submitCount, setSubmitCount] = useState(0);
     const [lastSubmit, setLastSubmit] = useState<unknown>(null);
     const [error, setError] = useState<string | undefined>();
     const attempts = useRef(0);
+    const generation = useRef(0);
+    const [pending, setPending] = useState(false);
     const { hook } = useMemo(() => memoryLocation({ path: '/items' }), []);
     const create = scenario.startsWith('create-');
     const empty = scenario === 'create-empty';
@@ -105,6 +109,8 @@ function Prototype({ scenario }: { scenario: Scenario }): React.ReactElement {
     }, [scenario, create, empty, long, tags]);
     const title = create ? 'Create New Item' : 'Edit Item';
     const close = (): void => {
+        generation.current++;
+        setPending(false);
         setCancelCount((v) => v + 1);
         setOpen(false);
         setError(undefined);
@@ -119,6 +125,9 @@ function Prototype({ scenario }: { scenario: Scenario }): React.ReactElement {
                         <Button
                             label="Open phone form"
                             onClick={() => {
+                                generation.current++;
+                                attempts.current = 0;
+                                setPending(false);
                                 setError(undefined);
                                 setOpen(true);
                             }}
@@ -133,13 +142,19 @@ function Prototype({ scenario }: { scenario: Scenario }): React.ReactElement {
                                     initialValues={initialValues}
                                     availableTags={tags}
                                     onCancel={scenario === 'no-cancel' ? undefined : close}
-                                    isSubmitting={scenario === 'submitting'}
+                                    isSubmitting={scenario === 'submitting' || pending}
                                     error={error}
                                     onSubmit={async (values) => {
-                                        attempts.current++;
+                                        const startedGeneration = generation.current;
+                                        const attempt = ++attempts.current;
+                                        setPending(true);
                                         setSubmitCount((v) => v + 1);
-                                        await new Promise((resolve) => setTimeout(resolve, 150));
-                                        if (scenario === 'error-recovery' && attempts.current === 1) {
+                                        await new Promise((resolve) =>
+                                            setTimeout(resolve, slowSubmit ? SLOW_DELAY : NORMAL_DELAY)
+                                        );
+                                        if (generation.current !== startedGeneration) return;
+                                        setPending(false);
+                                        if (scenario === 'error-recovery' && attempt === 1) {
                                             setError('Synthetic save error. Retry retains this draft.');
                                             return;
                                         }
@@ -197,3 +212,6 @@ export const MaximumMacRows: Story = {
     parameters: { visualReview: { ...(meta.parameters?.visualReview ?? {}), viewports: maximumViews } },
 };
 export const NoCancel: Story = { args: { scenario: 'no-cancel' } };
+
+/** Finite longer-latency fixture, same handler; does not alter default150ms. */
+export const SlowEditItem: Story = { args: { scenario: 'edit-item', slowSubmit: true } };

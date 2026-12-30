@@ -1,7 +1,7 @@
 /** Same caller composition with fixed local callbacks; NOT actual App/Meteor container execution. */
 import type { Meta, StoryObj } from '@storybook/react';
 import { Box, Button, Grommet, Heading, Text } from 'grommet';
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useRef, useState } from 'react';
 import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
 
@@ -43,12 +43,30 @@ const tagsFor = (count: number): TagRecord[] =>
         modifiedAt: new Date('2026-01-01'),
     }));
 
-function Composition({ scenario }: { scenario: Scenario }): React.ReactElement {
+const NORMAL_DELAY = 80;
+const SLOW_DELAY = 1600;
+const LONG_ERROR_LENGTH = 1456;
+const MODERATE_ERROR = 'Synthetic server rejection. The unsaved device draft is retained for a retry.';
+const LONG_ERROR =
+    'Synthetic long server rejection. Please retain this unsaved draft and inspect every part of this fictional message. '
+        .repeat(20)
+        .slice(0, LONG_ERROR_LENGTH);
+function Composition({
+    scenario,
+    slowSubmit = false,
+    longError = false,
+}: {
+    scenario: Scenario;
+    slowSubmit?: boolean;
+    longError?: boolean;
+}): React.ReactElement {
     const [open, setOpen] = useState(false);
     const [error, setError] = useState<string>();
     const [attempts, setAttempts] = useState(0);
     const [lastSubmit, setLastSubmit] = useState<unknown>(null);
     const [pending, setPending] = useState(false);
+    const generation = useRef(0);
+    const generationAttempts = useRef(0);
     const { hook } = useMemo(() => memoryLocation({ path: '/items' }), []);
     const create = scenario === 'create';
     const tags = useMemo(() => tagsFor(60), []);
@@ -68,6 +86,9 @@ function Composition({ scenario }: { scenario: Scenario }): React.ReactElement {
     }, [create, scenario, tags]);
     const title = create ? 'Create New Item' : 'Edit Item';
     const close = (): void => {
+        generation.current++;
+        setPending(false);
+        setError(undefined);
         setOpen(false);
     };
     return (
@@ -80,6 +101,9 @@ function Composition({ scenario }: { scenario: Scenario }): React.ReactElement {
                         <Button
                             label="Open caller form"
                             onClick={() => {
+                                generation.current++;
+                                generationAttempts.current = 0;
+                                setPending(false);
                                 setError(undefined);
                                 setOpen(true);
                             }}
@@ -89,7 +113,17 @@ function Composition({ scenario }: { scenario: Scenario }): React.ReactElement {
                         </output>
                         {open && (
                             <ItemDialog title={title} onClose={close} phoneFormActions>
-                                {!create && error !== undefined && <Text color="status-critical">{error}</Text>}
+                                {!create && error !== undefined && (
+                                    <Text
+                                        className="phone-form-error"
+                                        role="region"
+                                        aria-label="Save error"
+                                        tabIndex={0}
+                                        color="status-critical"
+                                    >
+                                        {error}
+                                    </Text>
+                                )}
                                 <ItemForm
                                     phoneFormActions
                                     initialValues={initialValues}
@@ -97,14 +131,17 @@ function Composition({ scenario }: { scenario: Scenario }): React.ReactElement {
                                     onCancel={close}
                                     isSubmitting={scenario === 'busy' || pending}
                                     onSubmit={async (values) => {
+                                        const startedGeneration = generation.current;
+                                        const attempt = ++generationAttempts.current;
                                         setPending(true);
                                         setError(undefined);
                                         setAttempts((v) => v + 1);
-                                        await new Promise((resolve) => setTimeout(resolve, 80));
-                                        if (scenario === 'external-error' && attempts === 0) {
-                                            setError(
-                                                'Synthetic server rejection. The unsaved device draft is retained for a retry.'
-                                            );
+                                        await new Promise((resolve) =>
+                                            setTimeout(resolve, slowSubmit ? SLOW_DELAY : NORMAL_DELAY)
+                                        );
+                                        if (generation.current !== startedGeneration) return;
+                                        if (scenario === 'external-error' && attempt === 1) {
+                                            setError(longError ? LONG_ERROR : MODERATE_ERROR);
                                         } else {
                                             setLastSubmit(values);
                                             setOpen(false);
@@ -168,3 +205,7 @@ export const EditContainer: Story = {
 export const ExternalError: Story = { args: { scenario: 'external-error' } };
 export const Busy: Story = { args: { scenario: 'busy' } };
 export const InvalidMac: Story = { args: { scenario: 'invalid-mac' } };
+
+/** Finite longer-latency fixture, same handler; no production cancellation semantics. */
+export const SlowEditItem: Story = { args: { scenario: 'edit-item', slowSubmit: true } };
+export const LongExternalError: Story = { args: { scenario: 'external-error', longError: true } };

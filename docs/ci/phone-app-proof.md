@@ -1,0 +1,95 @@
+# Actual-App phone-actions test-source contract
+
+This combined candidate includes accepted test source, not executed App proof. All four behavior
+cases below remain **executed: false** until a separately authorized exact-head
+hosted App Tests run. The App-test delta changes no production App/Form/Dialog/CSS. This combined
+candidate also includes the separately accepted PHONE10 presentation fixes;
+overall payloads, validation and dismissal/error policy remain unchanged. The workflow also includes the separately accepted Storybook CI partition.
+The App delta itself adds only six provenance markers/two mobile-list appends;
+protected workflow regions stay unchanged.
+
+| Case | Future observation                                                                                                                                                                                                                                      | Boundary                                                                                                                                         |
+| ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| A1   | Actual container route → Create; long legal description, six long tags, serial00001234 and two labeled MACs; callback-returned identity, exact `items.getPath` readback and reload; unrelated seeded record unchanged.                                  | Real persistence assertions are source only today. Search is not an existence oracle.                                                            |
+| A2   | Actual Edit draft changes, Cancel, unchanged readback and original values on reopen; one deliberate description save with containment/tags/device/custom fixture property retained through reload.                                                      | No new cancellation or property policy.                                                                                                          |
+| A3   | Invalid MAC focuses the actual field, retains draft, makes zero observed `items.updateItem` calls; correction forwards one call and reads back/reloads the exact result.                                                                                | Client validation, not server rejection.                                                                                                         |
+| A4   | Actual caller with two sequential, explicitly modeled non-forwarded holds: header dismissal/reopen, then long fictional rejection and pending/error recovery; finally restores the exact bridge before a separately observed real Save/readback/reload. | No request is forwarded during either hold. This is not native latency, a real server error, unknown commit or proof that dismissal aborts work. |
+
+The fixture is small and wholly fictional: one parent, one seeded record, six
+long tags, a description below5000 characters, two exact locally administered
+MACs, leading-zero serial, `fixtureType` and unrelated `searchAliases` properties.
+UI Create can enter device fields but has no custom-property input; its new
+record therefore asserts only UI-supported properties. Preservation of the
+custom fixture properties is checked on the seeded record and Edit cases.
+No agent identity/ledger mutation or broad auxiliary cleanup is introduced.
+
+## Expected UI assertions — unexecuted
+
+Four cases are selected in each of Chromium, iPhone and iPad:12 new slots.
+Chromium declares320×568, iPhone390×480 and iPad768×1024, with actual inner
+dimensions asserted. Phone text scaling uses the declared snapshot recipe
+and checks input20px; tablet retains16px. Reopening and newly mounted errors
+are rescaled and measured. Edit error is expected18/22.5px, not16/20px.
+Phone body top/middle/end wheel scrolling must keep two hit-testable actions
+at least44px high; tablet uses ordinary dialog scrolling. Invalid MAC label,
+input and inline error must fit the actual body. Modeled long Edit error must
+be readable in its existing48–120px scroll region with its end reachable.
+These assertions do not constitute observed pixels, physical keyboard/safe
+area proof or guaranteed hosted timing.
+
+## Before-write target guard
+
+The new spec checks its route before navigation/reset and rechecks before
+each seed helper, controlled bridge installation and actual submit. Only
+the normal hosted `App Tests`/`app-e2e` lane is admitted: fixed repository,
+GitHub-hosted Linux metadata, a declared head and matched merge-revision/run/attempt markers,
+normal workspace/config path and pinned root startup configuration, one
+worker/two retries, and `http://localhost:3000`. Current page origin must agree.
+The only admitted external search settings are the existing job-owned
+loopback7700 service, existing public synthetic key and per-project index.
+Skip-server/reuse-routing, app directory/port/base overrides and database or
+other search overrides are rejected, including explicitly empty overrides.
+
+This is a configuration/provenance consistency guard, **not OS ownership or
+authorization proof**. Environment strings can be forged; a config hash does
+not witness which process owns a socket or database. The future execution
+contract must still establish the actual fresh hosted runner/startup and
+review its receipts. No local App execution is authorized by satisfying flags.
+The existing reset helper and server test-helper policy remain unchanged;
+the new guard does not claim to protect every older test or erase agent data.
+
+Test bridge instrumentation uses the actual four-argument namespaced
+`Meteor.apply` boundary, preserving complete arguments/receiver for forwarded
+calls. Only fixed create/update method names are observed or held. Holds keep
+the actual callback without forwarding; cleanup rejects any remaining held
+callback and restores the original function in `finally`, failing if ownership
+changed. No production endpoint, fault switch, arbitrary caller or transport
+origin proof is added. Production Create still logs errors only; Edit still
+uses its existing sibling Text region.
+
+## Source verification and next gate
+
+Actual list-only selection is166 Chromium (162 existing+4),32 iPad (28+4)
+and32 iPhone (28+4). Both mobile allowlists explicitly append this file without
+dropping older paths. The App-test contribution adds only six environment markers and those two
+allowlist entries relative to PHONE10. The separately described CI component
+partitions Storybook; existing App jobs/statuses/assertions/worker1/retries2/
+30-minute budget/artifacts and PR Quality Gate remain unchanged. No browser, Meteor/Meili/Mongo/API/reset/seed operation ran locally.
+
+The initial full Chromium list lacked an installed root `ws`; collection was
+not narrowed or stubbed. An already installed8.22.0 copy matched PHONE10's
+locked version/resolved/integrity and was linked only into an owned dependency
+wrapper. Package/lib hashes are retained before/after. Its import closure and
+the existing diagnostic spec were inspected: constructors/listen calls occur
+only in unexecuted bodies. Optional native addons were disabled only during
+local list collection. Hosted job settings are unchanged. No dependency was
+installed or shared target modified.
+
+Independent exact combined-source review and a separate publication decision
+precede one all-expected hosted run. Actual persistence, reactive rendering, mobile
+browser behavior, bridge compatibility and budget fit remain unproved. No
+merge, deployment, issue closure or native W0 permission is implied.
+
+Negative-target unit fixtures use reserved household.invalid and generic nonstandard loopback ports. The accepted four-literal privacy adaptation/sole formatter wrap preserves49 controls/assertions, not a new endpoint/guard rule or App behavior. No raw author paths or receipts are part of this public contract.
+
+On the combined source,49 target controls and actual list-only App selections166/32/32 passed; all12 new behavior slots remain unexecuted. Separate145 phone Storybook cases exercise synthetic compositions, not these real App assertions. Test/helper strict semantic types and focused lint passed with no ambient stub or runtime App import.

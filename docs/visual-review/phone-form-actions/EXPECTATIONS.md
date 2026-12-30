@@ -29,3 +29,9 @@ The matrix totals68 story/size/text cases. Main long composition exhaustively co
 ## Interactions and evidence
 
 Full-manager ordinary pointer/keyboard self-review must open a phone and desktop representative, scroll body/tag content, focus/validate, cancel or complete local callback and observe recovery, then check visible error overlays/browser errors. Record source head, exact internal URL/loopback-only scope, owned process/port, actual fonts, body/header/action rectangles, scroll extents/owners, target hit-testing and field/error bounds. Screenshot existence is not pixel review. No household/API/backend, LAN exposure change, real mobile keyboard, screen-reader certification or app/device persistence proof.
+
+## Accepted repair additions
+
+SlowEditItem uses the same EditItem fields with a longer fixed fictional delay and inherits the common viewport/text metadata unchanged. Focused generation controls at390x844 compare completion against dismiss/reopen/stale callbacks. The original nine-story68-case matrix is historical; these controls do not claim every inherited story/view/text product separately rendered or production cancellation. Preserve normal-height field/error fit and390x240 diagnostic limits, not a narrowed inherited contract.
+
+Fourteen focused shared/caller repair controls additionally require responsive12px medium gaps at641/768 and16px at769/1280, readable phone Edit error space at least48px, full long-error scroll, synthetic generation behavior and input/button20px after reopening before Save. Existing default3 remain; the normal-root selected phone suite totals145. Inputs16/20px and sibling error18/22.5px are distinct. Source/previous evidence must remain attributed; full combined rendering and actual-App/backend behavior need their own proof.

@@ -278,6 +278,15 @@ for (const story of states)
                         await expect(frame.getByRole('dialog')).toHaveCount(0);
                         await frame.getByRole('button', { name: 'Open caller form' }).click();
                         await expect(name).toHaveValue('Synthetic router');
+                        await settle(frame);
+                        await textScale(frame, scale);
+                        const reopenedFonts = await frame.locator('form').evaluate((form) => ({
+                            input: parseFloat(getComputedStyle(form.querySelector('input[name=name]')!).fontSize),
+                            button: parseFloat(
+                                getComputedStyle(form.querySelector('.phone-form-actions button')!).fontSize
+                            ),
+                        }));
+                        expect(reopenedFonts).toEqual({ input: 16 * scale, button: 16 * scale });
                     }
                     await save.click();
                     await expect(frame.getByRole('dialog')).toHaveCount(0);
@@ -329,16 +338,25 @@ test('actual application callers opt in only Create and Edit; other source bytes
     for (const [file, hash] of Object.entries(expected)) {
         const source = await readFile(path.resolve(file), 'utf8');
         expect(source.match(/^\s+phoneFormActions$/gm)).toHaveLength(2);
-        const original = source.replace(/^\s+phoneFormActions\n/gm, '');
+        let normalized = source;
+        if (file.endsWith('ItemDetailView.tsx')) {
+            const allowedErrorRegion =
+                '{errorMessage !== undefined && (\n                        <Text\n                            className="phone-form-error"\n                            role="region"\n                            aria-label="Save error"\n                            tabIndex={0}\n                            color="status-critical"\n                        >\n                            {errorMessage}\n                        </Text>\n                    )}';
+            expect(source.split(allowedErrorRegion)).toHaveLength(2);
+            normalized = source.replace(
+                allowedErrorRegion,
+                '{errorMessage !== undefined && <Text color="status-critical">{errorMessage}</Text>}'
+            );
+        }
+        const original = normalized.replace(/^\s+phoneFormActions\n/gm, '');
         expect(createHash('sha256').update(original).digest('hex')).toBe(hash);
         if (file.endsWith('ItemDetailView.tsx')) {
             const deleted = source.slice(source.indexOf('{isConfirmingDelete &&'), source.indexOf('{isEditing &&'));
             const moved = source.slice(source.indexOf('{isMoving &&'));
             expect(deleted).not.toContain('phoneFormActions');
             expect(moved).not.toContain('phoneFormActions');
-            expect(source).toContain(
-                '{errorMessage !== undefined && <Text color="status-critical">{errorMessage}</Text>}'
-            );
+            expect(source.match(/className="phone-form-error"/g)).toHaveLength(1);
+            expect(source).toContain('role="region"');
         }
     }
 });

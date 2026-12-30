@@ -325,7 +325,17 @@ export const ItemDetailView: React.FC<RouteItemDetailViewProps> = ({ deleteRetur
                         setIsEditing(false);
                     }}
                 >
-                    {errorMessage !== undefined && <Text color="status-critical">{errorMessage}</Text>}
+                    {errorMessage !== undefined && (
+                        <Text
+                            className="phone-form-error"
+                            role="region"
+                            aria-label="Save error"
+                            tabIndex={0}
+                            color="status-critical"
+                        >
+                            {errorMessage}
+                        </Text>
+                    )}
                     <ItemForm
                         phoneFormActions
                         initialValues={item}

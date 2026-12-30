@@ -411,16 +411,37 @@ a.app-shell-menu-link:focus-visible,
 .item-dialog-phone-form,
 .phone-form-layout,
 .phone-form-actions {
-    gap: 24px;
+    gap: 16px;
 }
 
 .phone-form-layout > .phone-form-body {
     padding: 0;
     flex-shrink: 0;
-    gap: 24px;
+    gap: 16px;
+}
+
+/* Match the existing Grommet medium edge size at its inclusive small breakpoint. */
+@media (max-width: 768px) {
+    .item-dialog-phone-form,
+    .phone-form-layout,
+    .phone-form-actions,
+    .phone-form-layout > .phone-form-body {
+        gap: 12px;
+    }
 }
 
 @media (max-width: 640px) {
+    .item-dialog-phone-form > .phone-form-error {
+        display: block;
+        flex: 0 0 auto;
+        min-height: 0;
+        max-height: min(24vh, 120px);
+        max-height: min(24dvh, 120px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        overflow-wrap: anywhere;
+    }
+
     .item-dialog-phone-form {
         height: calc(100vh - 16px);
         height: calc(100dvh - 16px);
