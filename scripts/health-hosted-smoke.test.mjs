@@ -6,12 +6,14 @@ import {
     cleanupMembers,
     createWireReader,
     fixedChildEnvironment,
+    observeCleanupMembers,
     rawRequest,
     readProcStat,
     readTcpTable,
     revalidateCleanupMember,
     runHostedSmoke,
     selectListeners,
+    terminateOwnedLaunch,
     validateInvocation,
     verifyCheckout,
     verifyConnected,
@@ -385,6 +387,7 @@ function fixture(overrides = {}) {
         async cleanup() {
             cleanups++;
         },
+        release() {},
         remove() {
             removals++;
         },
@@ -610,4 +613,304 @@ test('tcp header: both valid empty tables reach a fake spawn sentinel before any
     assert.equal(fake.counts().connects, 0);
     assert.deepEqual(fake.sends, []);
     assert.equal(fake.logs.at(-1), 'health-wire-fail launch');
+});
+
+/** @typedef {Parameters<typeof observeCleanupMembers>[4]} CleanupReads */
+
+/** @param {Map<number, OwnedProcess>} entries @returns {CleanupReads} */
+function cleanupReads(entries) {
+    return {
+        readStat: (pid) => entries.get(pid),
+        readUid: (pid) => entries.get(pid)?.uid,
+        readProcess: (pid) => entries.get(pid),
+        checkTime() {},
+    };
+}
+
+const knownLaunch = () =>
+    new Map([
+        [root.pid, root],
+        [worker.pid, worker],
+    ]);
+
+test('proc cleanup: neutral zero identifiers parse without weakening active attribution', () => {
+    const fields = ['0', '0', '0', ...Array(15).fill('0'), '9'];
+    assert.deepEqual(readProcStat('2 (synthetic process) S ' + fields.join(' ')), {
+        pid: 2,
+        ppid: 0,
+        group: 0,
+        session: 0,
+        started: '9',
+        state: 'S',
+    });
+    phaseThrows(() => readProcStat('0 (synthetic process) S ' + fields.join(' ')), 'ownership');
+    for (const mutation of [{ group: 0, session: 0 }, { state: 'Z' }]) {
+        phaseThrows(
+            () => selectListeners(snapshot({ processes: [root, { ...worker, ...mutation }] }), root, app, temp),
+            'ownership'
+        );
+    }
+    assert.equal(selectListeners(snapshot(), root, app, temp)?.backend.owner.pid, worker.pid);
+    const unrelated = { ...root, pid: 2, ppid: 0, group: 0, session: 0 };
+    const reads = cleanupReads(new Map([[unrelated.pid, unrelated]]));
+    reads.readUid = () => assert.fail('unrelated process must not be hydrated');
+    assert.equal(observeCleanupMembers([unrelated.pid], root, new Map(), true, reads).pending.size, 0);
+});
+
+test('proc cleanup: a known zombie remains pending until twice-observed absence', () => {
+    const processes = knownLaunch();
+    const reads = cleanupReads(processes);
+    reads.readProcess = () => assert.fail('a zombie is not a signal candidate');
+    processes.set(worker.pid, { ...worker, state: 'Z' });
+    const known = new Map([[worker.pid, worker]]);
+    const zombie = observeCleanupMembers([worker.pid], root, known, false, reads);
+    assert.equal(zombie.live.size, 0);
+    assert.equal(zombie.pending.get(worker.pid), worker);
+    processes.clear();
+    let statReads = 0;
+    const readStat = reads.readStat;
+    reads.readStat = (pid) => {
+        statReads++;
+        return readStat(pid);
+    };
+    assert.equal(observeCleanupMembers([], root, known, false, reads).pending.size, 0);
+    assert.equal(statReads, 2);
+});
+
+test('proc cleanup: a known member that vanishes during hydration needs fresh stat evidence', () => {
+    const known = new Map([[worker.pid, worker]]);
+    for (const after of [undefined, { ...worker, state: 'Z' }, worker, { ...worker, started: '451' }]) {
+        let statReads = 0;
+        const reads = {
+            ...cleanupReads(known),
+            readStat: () => (statReads++ === 0 ? worker : after),
+            readProcess: () => undefined,
+        };
+        const observe = () => observeCleanupMembers([worker.pid], root, known, false, reads);
+        if (after === undefined || after.state === 'Z') {
+            const result = observe();
+            assert.equal(result.live.size, 0);
+            assert.equal(result.pending.size, after === undefined ? 0 : 1);
+        } else phaseThrows(observe, 'cleanup');
+        assert.equal(statReads, 2);
+    }
+    phaseThrows(
+        () =>
+            observeCleanupMembers([worker.pid], root, new Map(), true, {
+                ...cleanupReads(known),
+                readProcess: () => undefined,
+            }),
+        'cleanup'
+    );
+});
+
+test('proc cleanup: an unknown zombie or mismatched and unreadable known identity stays uncertain', () => {
+    const known = new Map([[worker.pid, worker]]);
+    const observe = (/** @type {CleanupReads} */ reads) => observeCleanupMembers([], root, known, false, reads);
+    const zombie = new Map([[worker.pid, { ...worker, state: 'Z' }]]);
+    phaseThrows(() => observeCleanupMembers([worker.pid], root, new Map(), true, cleanupReads(zombie)), 'cleanup');
+    for (const change of [
+        { started: '451' },
+        { pid: 99 },
+        { group: 99, session: 99 },
+        { session: 99 },
+        { uid: 999 },
+        { namespace: 'net:[99]' },
+    ]) {
+        phaseThrows(() => observe(cleanupReads(new Map([[worker.pid, { ...worker, ...change }]]))), 'cleanup');
+    }
+    assert.throws(
+        () =>
+            observe({
+                ...cleanupReads(known),
+                readStat() {
+                    throw new Error('synthetic unreadable stat');
+                },
+            }),
+        { message: 'synthetic unreadable stat' }
+    );
+    phaseThrows(() => observe({ ...cleanupReads(zombie), readUid: () => undefined }), 'cleanup');
+    phaseThrows(() => observeCleanupMembers([worker.pid], root, new Map(), false, cleanupReads(known)), 'cleanup');
+});
+
+/** @param {Map<number, OwnedProcess>} entries @param {() => void} tick
+ * @param {{ cohort?: () => number[], exited?: () => boolean, tcp?: () => Snapshot['tcp'] }} [options]
+ */
+function terminationFixture(entries, tick, options = {}) {
+    const known = knownLaunch();
+    /** @type {number[]} */
+    const signals = [];
+    let time = 0;
+    /** @type {Parameters<typeof terminateOwnedLaunch>[2]} */
+    const ports = {
+        now: () => time,
+        async pause(ms) {
+            time += ms;
+            tick();
+        },
+        exited: options.exited ?? (() => !entries.has(root.pid)),
+        reads: () => cleanupReads(entries),
+        cohort: options.cohort ?? (() => [...entries.keys()]),
+        tcp: options.tcp ?? (() => []),
+        signal(member) {
+            signals.push(member.pid);
+        },
+    };
+    return {
+        run: (/** @type {ReturnType<typeof selectListeners>} */ listener) =>
+            terminateOwnedLaunch(root, known, ports, listener),
+        signals,
+    };
+}
+
+test('proc cleanup: terminal observation requires root exit, reaping and clean wire endpoints', async () => {
+    const entries = knownLaunch();
+    entries.set(worker.pid, { ...worker, state: 'Z' });
+    let ticks = 0;
+    const result = terminationFixture(entries, () => {
+        ticks++;
+        if (ticks === 1) entries.delete(root.pid);
+        if (ticks === 2) entries.delete(worker.pid);
+    });
+    await result.run(undefined);
+    assert.deepEqual(result.signals, [root.pid]);
+    assert.equal(ticks, 2);
+    for (const lingering of [sampleListener, { ...accepted, local: '0100007F:0C84', inode: backend.inode }]) {
+        const blocked = terminationFixture(new Map(), () => assert.fail('unnecessary polling'), {
+            tcp: () => [lingering],
+        });
+        await assert.rejects(blocked.run(selectListeners(snapshot(), root, app, temp)), { message: 'cleanup' });
+        assert.deepEqual(blocked.signals, []);
+    }
+});
+
+test('proc cleanup: empty current cohort cannot hide a known detached or reused PID', async () => {
+    for (const mutation of [{ group: 55, session: 55 }, { started: '451' }, null]) {
+        /** @type {Map<number, OwnedProcess>} */
+        const entries = new Map(mutation ? [[worker.pid, { ...worker, ...mutation }]] : []);
+        const result = terminationFixture(entries, () => assert.fail('no retry on uncertainty'), {
+            cohort: () => [],
+            exited: () => true,
+        });
+        if (mutation) await assert.rejects(result.run(undefined), { message: 'cleanup' });
+        else await result.run(undefined);
+        assert.deepEqual(result.signals, []);
+    }
+    for (const mutation of [{ group: 55, session: 55 }, { started: '451' }, null]) {
+        const entries = knownLaunch();
+        const result = terminationFixture(
+            entries,
+            () => {
+                entries.clear();
+                if (mutation) entries.set(worker.pid, { ...worker, ...mutation });
+            },
+            { cohort: () => (entries.has(root.pid) ? [root.pid, worker.pid] : []) }
+        );
+        if (mutation) await assert.rejects(result.run(undefined), { message: 'cleanup' });
+        else await result.run(undefined);
+        assert.deepEqual(result.signals, [worker.pid, root.pid]);
+    }
+});
+
+test('proc cleanup: live orphan cannot be signaled even when its identity still matches', async () => {
+    const result = terminationFixture(new Map([[worker.pid, worker]]), () => assert.fail('no retry on uncertainty'));
+    await assert.rejects(result.run(undefined), { message: 'cleanup' });
+    assert.deepEqual(result.signals, []);
+});
+
+test('hosted health: failure releases exactly its returned local reference and retains uncertain fixture', async () => {
+    for (const beforeRoot of [true, false]) {
+        const launch = {};
+        /** @type {object[]} */
+        const released = [];
+        const fake = fixture({
+            spawn: () => launch,
+            root() {
+                if (beforeRoot) throw new Error('private-path-canary');
+                return root;
+            },
+            async cleanup(target) {
+                assert.strictEqual(target, launch);
+                throw new Error('private-cause-canary');
+            },
+            release(target) {
+                released.push(target);
+            },
+        });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.equal(fake.counts().removals, 0);
+        assert.equal(fake.sends.length, beforeRoot ? 0 : 7);
+        assert.deepEqual(released, [launch]);
+        assert.strictEqual(released[0], launch);
+        assert.deepEqual(fake.logs.slice(-3), [
+            'health-wire-phase cleanup',
+            'cleanup-failed',
+            beforeRoot ? 'health-wire-fail launch' : 'health-wire-fail cleanup',
+        ]);
+        if (beforeRoot) assert.equal(fake.logs[1], 'health-wire-phase root-capture');
+        assert.doesNotMatch(fake.logs.join(' '), /canary|health-wire-pass/u);
+    }
+});
+
+test('hosted health: local finalizer errors are contained and success or failed spawn never releases', async () => {
+    for (const release of [
+        () => {
+            throw new Error('private-canary');
+        },
+        () => Promise.reject(new Error('private-canary')),
+        () => ({
+            get then() {
+                throw new Error('private-canary');
+            },
+        }),
+    ]) {
+        const fake = fixture({
+            release,
+            async cleanup() {
+                throw new Error('private-canary');
+            },
+        });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.doesNotMatch(fake.logs.join(' '), /canary|health-wire-pass/u);
+    }
+    const release = () => assert.fail('no release expected');
+    const passed = fixture({ release });
+    assert.equal(await runHostedSmoke(invocation(), passed.ports), true);
+    const notSpawned = fixture({
+        release,
+        spawn() {
+            throw new Error('private-canary');
+        },
+    });
+    assert.equal(await runHostedSmoke(invocation(), notSpawned.ports), false);
+});
+
+test('hosted health: fixed listener, snapshot and wire phases distinguish failures without payload leakage', async () => {
+    /** @type {[string, Partial<Ports>][]} */
+    const cases = [
+        ['listener', { snapshot: () => snapshot({ tcp: [] }) }],
+        [
+            'snapshot',
+            {
+                snapshot() {
+                    throw new Error('private-canary');
+                },
+            },
+        ],
+        [
+            'wire',
+            {
+                async connect() {
+                    throw new Error('private-canary');
+                },
+            },
+        ],
+    ];
+    for (const [phase, overrides] of cases) {
+        const fake = fixture(overrides);
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.equal(fake.sends.length, 0);
+        assert.equal(fake.logs.at(-2), 'health-wire-phase ' + phase);
+        assert.doesNotMatch(fake.logs.join(' '), /canary|health-wire-pass/u);
+    }
 });

@@ -38,7 +38,13 @@ import { pathToFileURL } from 'node:url';
  * @typedef {{ add: (chunk: Buffer) => void, finish: () => void }} WireReader
  * @typedef {SocketAddress & { close: () => void, exchange: (request: string, reader: WireReader, deadline: number) => Promise<void> }} WireSocket
  * @typedef {{ root?: OwnedProcess }} Launch
- * @typedef {Launch & { child: import('node:child_process').ChildProcess, exited: boolean, temp: string }} RuntimeLaunch
+ * @typedef {Launch & { child: import('node:child_process').ChildProcess, exited: boolean, failed: boolean,
+ *     temp: string, known: Map<number, OwnedProcess> }} RuntimeLaunch
+ * @typedef {{ readStat: (pid: number) => KernelIdentity | undefined, readUid: (pid: number) => number | undefined,
+ *     readProcess: (pid: number) => OwnedProcess | undefined, checkTime: () => void }} CleanupReads
+ * @typedef {{ now: () => number, pause: (ms: number) => Promise<void>, exited: () => boolean,
+ *     cohort: () => number[], tcp: () => TcpRow[], reads: (limit: number) => CleanupReads,
+ *     signal: (member: OwnedProcess) => void }} CleanupPorts
  */
 
 /**
@@ -47,7 +53,7 @@ import { pathToFileURL } from 'node:url';
  *     tcp: () => TcpRow[], spawn: (temp: string, cwd: string) => L, root: (launch: L) => OwnedProcess | undefined,
  *     record: (temp: string, identity: InvocationIdentity, owner: OwnedProcess) => void, snapshot: (launch: L) => Snapshot,
  *     connect: (limit: number) => Promise<WireSocket>, cleanup: (launch: L, listener?: Listeners) => Promise<void>,
- *     remove: (temp: string) => void, log: (label: string) => void }} Ports
+ *     release: (launch: L) => unknown, remove: (temp: string) => void, log: (label: string) => void }} Ports
  */
 
 const repository = 'Zodiase/my-inventory-app';
@@ -214,8 +220,7 @@ export function readProcStat(text) {
     if (parts.length < 19 || ![fields[1], parts[0], parts[1], parts[2], parts[18]].every((x) => /^\d+$/u.test(x)))
         fail('ownership');
     const [pid, ppid, group, session] = [fields[1], ...parts.slice(0, 3)].map(Number);
-    if (![pid, ppid, group, session].every(Number.isSafeInteger) || pid < 1 || group < 1 || session < 1)
-        fail('ownership');
+    if (![pid, ppid, group, session].every(Number.isSafeInteger) || pid < 1) fail('ownership');
     return { pid, ppid, group, session, started: parts[18], state: fields[2] };
 }
 
@@ -455,14 +460,22 @@ export async function runHostedSmoke(input, ports) {
         // Keep the returned handle before capture or record can fail.
         const launched = ports.spawn(temp, app);
         launch = launched;
+        phase = 'root-capture';
         const root = await observe(ports, limit, () => ports.root(launched));
         launched.root = root;
         ports.record(temp, identity, root);
         phase = 'listener';
         const ownTemp = temp;
-        const listeners = await observe(ports, limit, () =>
-            selectListeners(ports.snapshot(launched), root, app, ownTemp)
-        );
+        /** @param {Listeners} [prior] @param {WireSocket} [socket] */
+        const readOwnership = (prior, socket) => {
+            phase = 'snapshot';
+            const snapshot = ports.snapshot(launched);
+            const pair = selectListeners(snapshot, root, app, ownTemp, prior);
+            const inode = socket && prior ? verifyConnected(snapshot, prior.front, socket) : undefined;
+            phase = prior ? 'wire' : 'listener';
+            return { pair, inode };
+        };
+        const listeners = await observe(ports, limit, () => readOwnership().pair);
         listener = listeners;
         ports.log('listener-owned');
         const wireLimit = ports.now() + wireBudget;
@@ -470,17 +483,14 @@ export async function runHostedSmoke(input, ports) {
         for (const test of wireCases) {
             const exchangeLimit = Math.min(wireLimit, ports.now() + exchangeBudget);
             requireTime(ports, exchangeLimit);
-            selectListeners(ports.snapshot(launched), root, app, ownTemp, listeners);
+            readOwnership(listeners);
             const socket = await ports.connect(exchangeLimit);
             try {
-                const accepted = await observe(ports, exchangeLimit, () => {
-                    const snapshot = ports.snapshot(launched);
-                    selectListeners(snapshot, root, app, ownTemp, listeners);
-                    return verifyConnected(snapshot, listeners.front, socket);
-                });
-                const final = ports.snapshot(launched);
-                selectListeners(final, root, app, ownTemp, listeners);
-                if (verifyConnected(final, listeners.front, socket) !== accepted) fail('ownership');
+                const accepted = await observe(ports, exchangeLimit, () => readOwnership(listeners, socket).inode);
+                if (readOwnership(listeners, socket).inode !== accepted) {
+                    phase = 'snapshot';
+                    fail('ownership');
+                }
                 requireTime(ports, exchangeLimit);
                 const reader = createWireReader(test);
                 await socket.exchange(rawRequest(test), reader, exchangeLimit);
@@ -496,7 +506,10 @@ export async function runHostedSmoke(input, ports) {
             }
         }
     } catch (error) {
-        failure = error instanceof Error && failures.has(error.message) ? error.message : phase;
+        const fallback = phase === 'root-capture' ? 'launch' : phase === 'snapshot' ? 'ownership' : phase;
+        failure = error instanceof Error && failures.has(error.message) ? error.message : fallback;
+        if (phase === 'root-capture' || phase === 'listener' || phase === 'snapshot' || phase === 'wire')
+            ports.log('health-wire-phase ' + phase);
     } finally {
         if (temp !== undefined) {
             try {
@@ -504,7 +517,15 @@ export async function runHostedSmoke(input, ports) {
                 ports.remove(temp);
             } catch {
                 failure = failure ?? 'cleanup';
+                ports.log('health-wire-phase cleanup');
                 ports.log('cleanup-failed');
+            }
+        }
+        if (failure !== undefined && launch !== undefined) {
+            try {
+                void Promise.resolve(ports.release(launch)).catch(() => {});
+            } catch {
+                // The failure is already recorded. Do not replace it with a callback error.
             }
         }
     }
@@ -555,7 +576,7 @@ function processInfo(pid) {
         };
         const last = readProcStat(readBounded(path + '/stat', 8192));
         if (!sameProcess(info, { ...info, ...last }) || last.ppid !== first.ppid) fail('ownership');
-        return info;
+        return { ...info, state: last.state };
     } catch (error) {
         if (vanished(error)) return undefined;
         throw error;
@@ -563,7 +584,7 @@ function processInfo(pid) {
 }
 
 /** @param {RuntimeLaunch} launch @returns {Snapshot} */
-function makeSnapshot(launch, cleaning = false) {
+function makeSnapshot(launch) {
     const root = launch.root;
     if (!root) fail('ownership');
     const limit = now() + scanBudget;
@@ -589,7 +610,7 @@ function makeSnapshot(launch, cleaning = false) {
             if (listed.group === root.group) {
                 if (!sameUid || listed.state === 'Z') fail('ownership');
                 const process = processInfo(Number(name));
-                if (!process || process.started !== listed.started) fail('ownership');
+                if (!process || process.state === 'Z' || process.started !== listed.started) fail('ownership');
                 const args = readBounded(path + '/cmdline', 32768).split('\0');
                 const expectedEntry = join(launch.temp, 'meteor-local', 'build', 'main.js');
                 if (args.filter((arg) => arg === expectedEntry).length === 1 && args.at(-2) === expectedEntry) {
@@ -599,7 +620,7 @@ function makeSnapshot(launch, cleaning = false) {
                 }
                 processes.set(process.pid, process);
             }
-            if (!cleaning && sameUid && candidateInodes.size > 0 && listed.state !== 'Z') {
+            if (sameUid && candidateInodes.size > 0 && listed.state !== 'Z') {
                 for (const fd of readdirSync(path + '/fd')) {
                     if (++descriptors > maxDescriptors || now() >= limit) fail('ownership');
                     const fdPath = path + '/fd/' + fd;
@@ -629,17 +650,23 @@ function makeSnapshot(launch, cleaning = false) {
     }
     const current = processes.get(root.pid);
     if (current && !sameProcess(current, root)) fail('ownership');
-    if (!cleaning && (!current || launch.exited)) fail('ownership');
-    if (!cleaning) {
-        // Confirm each matching FD still points at the same inode at publication time.
-        for (const [inode, ids] of owners) {
-            for (const pid of ids) {
-                const witness = ownedFdLinks.get(`${inode}:${pid}`);
-                if (!witness || readlinkSync(witness) !== `socket:[${inode}]`) fail('ownership');
-            }
+    if (!current || launch.exited || launch.failed) fail('ownership');
+    // Confirm each matching FD still points at the same inode at publication time.
+    for (const [inode, ids] of owners) {
+        for (const pid of ids) {
+            const witness = ownedFdLinks.get(`${inode}:${pid}`);
+            if (!witness || readlinkSync(witness) !== `socket:[${inode}]`) fail('ownership');
         }
     }
     if (now() >= limit) fail('ownership');
+    for (const process of processes.values()) {
+        if (now() >= limit) fail('ownership');
+        if (!inOwnedTree(process, root, processes)) continue;
+        const known = launch.known.get(process.pid);
+        if (known && !sameProcess(known, process)) fail('ownership');
+        if (!known && launch.known.size >= maxProcesses) fail('ownership');
+        launch.known.set(process.pid, process);
+    }
     return { tcp: rows, processes, owners };
 }
 
@@ -713,19 +740,19 @@ function startMeteor(temp, app) {
         stdio: 'ignore',
     });
     /** @type {RuntimeLaunch} */
-    const launch = { child, root: undefined, exited: false, temp };
+    const launch = { child, root: undefined, exited: false, failed: false, temp, known: new Map() };
     child.once('exit', () => {
         launch.exited = true;
     });
-    child.once('error', () => {
-        launch.exited = true;
+    child.on('error', () => {
+        launch.failed = true;
     });
     return launch;
 }
 
 /** @param {RuntimeLaunch} launch */
 function captureRoot(launch) {
-    if (launch.exited) fail('launch');
+    if (launch.exited || launch.failed) fail('launch');
     const pid = launch.child.pid;
     if (pid === undefined) return undefined;
     const info = processInfo(pid);
@@ -740,6 +767,7 @@ function captureRoot(launch) {
         info.state === 'Z'
     )
         fail('launch');
+    launch.known.set(info.pid, info);
     return info;
 }
 
@@ -769,48 +797,182 @@ export function revalidateCleanupMember(member, root, read) {
     return true;
 }
 
-/** @param {RuntimeLaunch} launch @param {Listeners} [listener] */
-async function cleanup(launch, listener) {
-    if (!launch.root) {
-        // An unproven launch may never be signaled or erased.
-        fail('cleanup');
-    }
-    const root = launch.root;
-    const initial = makeSnapshot(launch, true);
-    const members = cleanupMembers(initial, root);
-    const expected = new Map(members.map((member) => [member.pid, member]));
-    // Use a bounded capture rather than signaling a process group by number.
-    // Descendants have already been proven through the still-live root.
-    const limit = now() + exchangeBudget;
-    for (const member of members) {
-        if (now() >= limit) fail('cleanup');
-        if (!revalidateCleanupMember(member, root, processInfo)) continue;
-        if (now() >= limit) fail('cleanup');
-        if (member.pid === root.pid) {
-            if (!launch.child.kill('SIGTERM') && !launch.exited) fail('cleanup');
+/** @param {KernelIdentity} stat @param {KernelIdentity} expected */
+const sameKernelIdentity = (stat, expected) =>
+    stat.pid === expected.pid &&
+    stat.started === expected.started &&
+    stat.group === expected.group &&
+    stat.session === expected.session;
+
+/** @param {number} pid @param {CleanupReads} reads */
+function confirmAbsence(pid, reads) {
+    reads.checkTime();
+    if (reads.readStat(pid) !== undefined) fail('cleanup');
+}
+
+/** @param {number[]} cohort @param {OwnedProcess} root @param {Map<number, OwnedProcess>} known
+ * @param {boolean} allowNew @param {CleanupReads} reads
+ */
+export function observeCleanupMembers(cohort, root, known, allowNew, reads) {
+    /** @type {Map<number, OwnedProcess>} */
+    const pending = new Map();
+    /** @type {Map<number, OwnedProcess>} */
+    const live = new Map();
+    const candidates = new Set([...cohort, ...known.keys()]);
+    if (candidates.size > maxProcesses) fail('cleanup');
+    for (const pid of candidates) {
+        reads.checkTime();
+        const expected = known.get(pid);
+        const stat = reads.readStat(pid);
+        if (!stat) {
+            if (expected) confirmAbsence(pid, reads);
+            continue;
+        }
+        if (stat.pid !== pid || (expected && !sameKernelIdentity(stat, expected))) fail('cleanup');
+        if (!expected && stat.group !== root.group) continue;
+        if (stat.session !== root.session) fail('cleanup');
+
+        const uid = reads.readUid(pid);
+        if (stat.state === 'Z' || uid === undefined) {
+            if (!expected) fail('cleanup');
+            reads.checkTime();
+            const last = reads.readStat(pid);
+            if (!last) {
+                confirmAbsence(pid, reads);
+                continue;
+            }
+            if (uid !== expected.uid || !sameKernelIdentity(last, expected) || last.state !== 'Z') fail('cleanup');
+            pending.set(pid, expected);
+            continue;
+        }
+
+        if (uid !== root.uid || (!expected && !allowNew)) fail('cleanup');
+        reads.checkTime();
+        const process = reads.readProcess(pid);
+        if (!process) {
+            if (!expected) fail('cleanup');
+            reads.checkTime();
+            const last = reads.readStat(pid);
+            if (last) {
+                if (!sameKernelIdentity(last, expected) || last.state !== 'Z') fail('cleanup');
+                pending.set(pid, expected);
+            }
+            continue;
+        }
+        if (!sameKernelIdentity(process, stat) || process.uid !== uid || (expected && !sameProcess(process, expected)))
+            fail('cleanup');
+        if (process.state === 'Z') {
+            if (!expected) fail('cleanup');
         } else {
-            process.kill(member.pid, 'SIGTERM');
+            live.set(pid, process);
         }
+        pending.set(pid, process);
     }
-    let state;
+    reads.checkTime();
+    return { pending, live };
+}
+
+/** @param {OwnedProcess} root @param {Map<number, OwnedProcess>} known @param {CleanupPorts} ports @param {Listeners} [listener] */
+export async function terminateOwnedLaunch(root, known, ports, listener) {
+    const captured = known.get(root.pid);
+    if (!captured || !sameProcess(captured, root)) fail('cleanup');
+    /** @param {boolean} allowNew @param {number} deadline */
+    const observe = (allowNew, deadline) => {
+        const reads = ports.reads(Math.min(deadline, ports.now() + scanBudget));
+        const cohort = ports.cohort();
+        if (cohort.length > maxProcesses) fail('cleanup');
+        const { pending, live } = observeCleanupMembers(cohort, root, known, allowNew, reads);
+        const rows = ports.tcp();
+        reads.checkTime();
+        const members = cleanupMembers({ tcp: rows, owners: new Map(), processes: live }, root);
+        reads.checkTime();
+        return { pending, members, rows };
+    };
+    const { members } = observe(true, Infinity);
+    for (const member of members) known.set(member.pid, member);
+    const limit = ports.now() + exchangeBudget;
+    const reads = ports.reads(limit);
+    for (const member of members) {
+        const expected = new Map([[member.pid, member]]);
+        if (
+            !revalidateCleanupMember(member, root, (pid) => {
+                reads.checkTime();
+                return pid === member.pid
+                    ? observeCleanupMembers([], root, expected, false, reads).live.get(pid)
+                    : reads.readProcess(pid);
+            })
+        )
+            continue;
+        reads.checkTime();
+        ports.signal(member);
+    }
     do {
-        state = makeSnapshot(launch, true);
-        for (const member of state.processes.values()) {
-            const original = expected.get(member.pid);
-            if (!original || !sameProcess(member, original)) fail('cleanup');
-        }
-        if (launch.exited && state.processes.size === 0) {
+        const state = observe(false, limit);
+        if (ports.exited() && state.pending.size === 0) {
             if (
-                state.tcp.some(isLaunchListener) ||
+                state.rows.some(isLaunchListener) ||
                 (listener &&
-                    state.tcp.some((row) => row.inode === listener.front.inode || row.inode === listener.backend.inode))
+                    state.rows.some(
+                        (row) => row.inode === listener.front.inode || row.inode === listener.backend.inode
+                    ))
             )
                 fail('cleanup');
             return;
         }
-        await pause(20);
-    } while (now() < limit);
+        await ports.pause(20);
+    } while (ports.now() < limit);
     fail('cleanup');
+}
+
+/** @template T @param {() => T} read */
+function readIfPresent(read) {
+    try {
+        return read();
+    } catch (error) {
+        if (vanished(error)) return undefined;
+        throw error;
+    }
+}
+
+/** @param {number} limit @returns {CleanupReads} */
+function cleanupReads(limit) {
+    return {
+        readStat: (pid) => readIfPresent(() => readProcStat(readBounded('/proc/' + pid + '/stat', 8192))),
+        readUid: (pid) => readIfPresent(() => statSync('/proc/' + pid).uid),
+        readProcess: processInfo,
+        checkTime() {
+            if (now() >= limit) fail('cleanup');
+        },
+    };
+}
+
+/** @param {RuntimeLaunch} launch @param {Listeners} [listener] */
+async function cleanup(launch, listener) {
+    const root = launch.root;
+    if (!root) fail('cleanup');
+    await terminateOwnedLaunch(
+        root,
+        launch.known,
+        {
+            now,
+            pause,
+            exited: () => launch.exited,
+            reads: cleanupReads,
+            cohort: () =>
+                readdirSync('/proc')
+                    .filter((name) => /^[1-9][0-9]*$/u.test(name))
+                    .map(Number),
+            tcp,
+            signal(member) {
+                if (member.pid === root.pid) {
+                    if (!launch.child.kill('SIGTERM') && !launch.exited) fail('cleanup');
+                } else {
+                    process.kill(member.pid, 'SIGTERM');
+                }
+            },
+        },
+        listener
+    );
 }
 
 /** @param {number} limit @returns {Promise<WireSocket>} */
@@ -895,6 +1057,9 @@ function runtimePorts() {
         tcp,
         connect,
         cleanup,
+        release(launch) {
+            launch.child.unref();
+        },
         checkout: checkoutFacts,
         reserve() {
             if (realpathSync(runnerTemp) !== runnerTemp || statSync(runnerTemp).uid !== process.getuid?.())
