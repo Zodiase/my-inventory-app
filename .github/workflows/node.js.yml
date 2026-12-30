@@ -337,6 +337,50 @@ jobs:
             - run: npx playwright install --with-deps chromium
             - run: npx playwright test --config tests/acceptance/playwright.config.ts --reporter=line
 
+    health-wire-smoke:
+        name: Health wire smoke
+        runs-on: ubuntu-24.04
+        timeout-minutes: 15
+        services:
+            meilisearch:
+                image: getmeili/meilisearch:v1.37.0
+                env:
+                    MEILI_ENV: production
+                    MEILI_NO_ANALYTICS: 'true'
+                    MEILI_MASTER_KEY: inventory-search-ci-key-at-least-32-characters
+                ports:
+                    - 127.0.0.1:7700:7700
+                options: >-
+                    --health-cmd "curl --fail --silent http://localhost:7700/health"
+                    --health-interval 5s
+                    --health-timeout 5s
+                    --health-retries 24
+        steps:
+            - uses: actions/checkout@v7
+            - name: Use Node.js 22
+              uses: actions/setup-node@v6
+              with:
+                  node-version: '22.x'
+                  cache: 'npm'
+                  cache-dependency-path: |
+                      package-lock.json
+                      meteor-app/package-lock.json
+            - name: Install Meteor ${{ env.METEOR_VERSION }}
+              run: |
+                  curl "https://install.meteor.com/?release=${METEOR_VERSION}" | sh
+                  echo "$HOME/.meteor" >> "$GITHUB_PATH"
+                  "$HOME/.meteor/meteor" --version
+            - run: npm ci --ignore-scripts
+            - run: meteor npm ci --ignore-scripts
+              working-directory: meteor-app
+            - name: Verify owned health listener and wire responses
+              env:
+                  HEALTH_SMOKE_LANE: owned-health-wire-v1
+                  HEALTH_SMOKE_HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+                  HEALTH_SMOKE_BASE: ${{ github.event.pull_request.base.sha || '' }}
+                  HEALTH_SMOKE_REVISION: ${{ github.sha }}
+              run: node scripts/health-hosted-smoke.mjs
+
     quality-gate:
         name: PR Quality Gate
         runs-on: ubuntu-latest
@@ -349,6 +393,7 @@ jobs:
             - app-e2e-status
             - storybook-e2e
             - agent-acceptance
+            - health-wire-smoke
         steps:
             - name: Verify required app checks
               env:
@@ -359,6 +404,7 @@ jobs:
                   APP_E2E: ${{ needs.app-e2e-status.result }}
                   STORYBOOK_E2E: ${{ needs.storybook-e2e.result }}
                   AGENT_ACCEPTANCE: ${{ needs.agent-acceptance.result }}
+                  HEALTH_WIRE_SMOKE: ${{ needs.health-wire-smoke.result }}
               run: |
                   failed=0
                   for result in \
@@ -368,7 +414,8 @@ jobs:
                       "Unit tests:${UNIT_TESTS}" \
                       "App E2E:${APP_E2E}" \
                       "Storybook E2E:${STORYBOOK_E2E}" \
-                      "Agent acceptance:${AGENT_ACCEPTANCE}"; do
+                      "Agent acceptance:${AGENT_ACCEPTANCE}" \
+                      "Health wire smoke:${HEALTH_WIRE_SMOKE}"; do
                       name="${result%%:*}"
                       status="${result#*:}"
                       echo "${name}: ${status}"

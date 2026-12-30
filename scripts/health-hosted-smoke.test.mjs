@@ -1,0 +1,548 @@
+import assert from 'node:assert/strict';
+import { Buffer } from 'node:buffer';
+import { test } from 'node:test';
+
+import {
+    cleanupMembers,
+    createWireReader,
+    fixedChildEnvironment,
+    rawRequest,
+    readProcStat,
+    readTcpTable,
+    revalidateCleanupMember,
+    runHostedSmoke,
+    selectListeners,
+    validateInvocation,
+    verifyCheckout,
+    verifyConnected,
+    wireCases,
+} from './health-hosted-smoke.mjs';
+
+/** @typedef {Parameters<typeof verifyCheckout>[1]} Checkout */
+/** @typedef {Parameters<typeof selectListeners>[0]} Snapshot */
+/** @typedef {Parameters<typeof selectListeners>[1]} OwnedProcess */
+/** @typedef {Parameters<typeof rawRequest>[0]} WireCase */
+/** @typedef {Parameters<typeof runHostedSmoke>[1]} Ports */
+const workspace = '/home/runner/work/my-inventory-app/my-inventory-app';
+const app = workspace + '/meteor-app';
+const temp = '/home/runner/work/_temp/synthetic-health-test';
+const head = 'a'.repeat(40);
+const base = 'b'.repeat(40);
+const revision = 'c'.repeat(40);
+/** @param {() => unknown} fn @param {string} phase */
+const phaseThrows = (fn, phase) => assert.throws(fn, { message: phase });
+const identityEnv = () => ({
+    CI: 'true',
+    GITHUB_ACTIONS: 'true',
+    RUNNER_ENVIRONMENT: 'github-hosted',
+    RUNNER_OS: 'Linux',
+    GITHUB_REPOSITORY: 'Zodiase/my-inventory-app',
+    GITHUB_WORKFLOW: 'App Tests',
+    GITHUB_JOB: 'health-wire-smoke',
+    GITHUB_WORKSPACE: workspace,
+    GITHUB_EVENT_NAME: 'pull_request',
+    GITHUB_REF: 'refs/pull/5/merge',
+    GITHUB_SHA: revision,
+    GITHUB_RUN_ID: '104',
+    GITHUB_RUN_ATTEMPT: '1',
+    RUNNER_TEMP: '/home/runner/work/_temp',
+    HOME: '/home/runner',
+    METEOR_VERSION: '3.4.1',
+    HEALTH_SMOKE_LANE: 'owned-health-wire-v1',
+    HEALTH_SMOKE_HEAD: head,
+    HEALTH_SMOKE_BASE: base,
+    HEALTH_SMOKE_REVISION: revision,
+});
+const invocation = () => ({ env: identityEnv(), platform: 'linux', arch: 'x64', argv: [] });
+/** @returns {Checkout} */
+const checkout = () => ({
+    working: workspace,
+    root: workspace,
+    revision,
+    parents: [base, head],
+    tracked: '',
+    other: '',
+    release: 'METEOR@3.4.1\n',
+});
+
+/** @type {OwnedProcess} */
+const root = {
+    pid: 31,
+    ppid: 11,
+    group: 31,
+    session: 31,
+    started: '410',
+    uid: 1001,
+    state: 'S',
+    namespace: 'net:[72]',
+    cwd: app,
+};
+/** @type {OwnedProcess} */
+const worker = { ...root, pid: 32, ppid: 31, started: '450', bundleEntry: temp + '/meteor-local/build/main.js' };
+const sampleListener = {
+    family: 4,
+    local: '0100007F:0BB8',
+    remote: '00000000:0000',
+    state: '0A',
+    uid: 1001,
+    inode: '128',
+};
+const accepted = { ...sampleListener, remote: '0100007F:B798', state: '01', inode: '129' };
+const backend = { ...sampleListener, local: '0100007F:0C83', inode: '131' };
+const connected = { remoteAddress: '127.0.0.1', localAddress: '127.0.0.1', remotePort: 3000, localPort: 47000 };
+/** @param {{ tcp?: Snapshot['tcp'], owners?: [string, number[]][], processes?: OwnedProcess[] }} [input] @returns {Snapshot} */
+const snapshot = ({
+    tcp = [sampleListener, accepted, backend],
+    owners = [
+        ['128', [31]],
+        ['129', [31]],
+        ['131', [32]],
+    ],
+    processes = [root, worker],
+} = {}) => ({
+    tcp,
+    owners: new Map(owners),
+    processes: new Map(processes.map((entry) => [entry.pid, entry])),
+});
+
+test('hosted health: canonical workflow identity and invalid entry before any effect', async () => {
+    const env = identityEnv();
+    assert.deepEqual(validateInvocation(env, 'linux', 'x64', []), {
+        revision,
+        head,
+        base,
+        event: 'pull_request',
+        run: '104',
+        attempt: '1',
+    });
+    const push = {
+        ...env,
+        GITHUB_EVENT_NAME: 'push',
+        GITHUB_REF: 'refs/heads/master',
+        HEALTH_SMOKE_HEAD: revision,
+        HEALTH_SMOKE_BASE: '',
+    };
+    assert.equal(validateInvocation(push, 'linux', 'x64', []).event, 'push');
+    for (const bad of [
+        { GITHUB_RUN_ATTEMPT: '00' },
+        { GITHUB_REF: 'refs/heads/master' },
+        { HEALTH_SMOKE_HEAD: 'A'.repeat(40) },
+        { GITHUB_WORKSPACE: workspace + '/' },
+        { GITHUB_JOB: 'app-e2e' },
+        { GITHUB_EVENT_NAME: 'pull_request_target' },
+        { HEALTH_SMOKE_REVISION: head },
+        { RUNNER_ENVIRONMENT: 'self-hosted' },
+    ])
+        phaseThrows(() => validateInvocation({ ...env, ...bad }, 'linux', 'x64', []), 'invocation');
+    phaseThrows(() => validateInvocation(env, 'linux', 'x64', ['--port=3000']), 'invocation');
+    /** @type {string[]} */
+    const effects = [];
+    assert.equal(
+        await runHostedSmoke(
+            { ...invocation(), platform: 'darwin' },
+            new Proxy(
+                { ...fixture().ports, log: (label) => effects.push(label) },
+                {
+                    get(target, key) {
+                        if (key !== 'log') assert.fail('effect before validated entry');
+                        return target.log;
+                    },
+                }
+            )
+        ),
+        false
+    );
+    assert.deepEqual(effects, ['health-wire-fail invocation']);
+});
+
+test('hosted health: rejects inherited target and sensitive overrides and builds a fixed allowlist', () => {
+    for (const key of [
+        'MONGO_URL',
+        'MONGO_OPLOG_URL',
+        'NAS_MONGO_URL',
+        'HTTP_PROXY',
+        'https_proxy',
+        'METEOR_SETTINGS',
+        'ROOT_URL',
+        'PORT',
+        'BIND_IP',
+        'PLAYWRIGHT_APP_PORT',
+        'NODE_OPTIONS',
+        'INVENTORY_SEARCH_INDEX',
+        'INVENTORY_AGENT_TOKEN',
+        'E2E_RESET_DATABASE',
+        'HEALTH_SMOKE_TARGET',
+    ])
+        phaseThrows(() => validateInvocation({ ...identityEnv(), [key]: '' }, 'linux', 'x64', []), 'invocation');
+    const child = fixedChildEnvironment(temp);
+    assert.deepEqual(Object.keys(child), [
+        'HOME',
+        'PATH',
+        'LANG',
+        'TMPDIR',
+        'METEOR_LOCAL_DIR',
+        'INVENTORY_SEARCH_URL',
+        'INVENTORY_SEARCH_API_KEY',
+        'INVENTORY_SEARCH_INDEX',
+    ]);
+    assert.equal(child.METEOR_LOCAL_DIR, temp + '/meteor-local');
+    assert.equal(child.INVENTORY_SEARCH_URL, 'http://127.0.0.1:7700');
+    assert.equal(child.INVENTORY_SEARCH_INDEX, 'inventory_health_wire_smoke');
+});
+
+test('hosted health: checks real checkout facts and ordered parents before launch', () => {
+    const identity = validateInvocation(identityEnv(), 'linux', 'x64', []);
+    verifyCheckout(identity, checkout());
+    for (const bad of [
+        { working: '/unrelated' },
+        { revision: head },
+        { tracked: ' M synthetic' },
+        { other: 'unknown\n' },
+        { parents: [head, base] },
+        { parents: [base] },
+        { release: 'METEOR@3.5.0\n' },
+    ])
+        phaseThrows(() => verifyCheckout(identity, { ...checkout(), ...bad }), 'checkout');
+});
+
+test('hosted health: parses bounded IPv4 and IPv6 kernel TCP shapes', () => {
+    const header = ' sl local_address rem_address st tx_queue rx_queue tr tm->when retrnsmt uid timeout inode\n';
+    /** @param {string} local @param {string} far @param {string} state */
+    const line = (local, far, state) =>
+        ` 0: ${local} ${far} ${state} 00000000:00000000 00:00000000 00000000 1001 0 128\n`;
+    assert.deepEqual(readTcpTable(header + line(sampleListener.local, sampleListener.remote, '0A'), 4), [
+        sampleListener,
+    ]);
+    const local6 = '00000000000000000000000000000000:0BB8';
+    const remote6 = local6.replace('0BB8', '0000');
+    assert.equal(readTcpTable(header + line(local6, remote6, '0A'), 6)[0].family, 6);
+    phaseThrows(() => readTcpTable(header + line(local6, remote6, '0A'), 4), 'ownership');
+    phaseThrows(() => readTcpTable('unknown header\n', 4), 'ownership');
+    phaseThrows(
+        () => readTcpTable(header + line(sampleListener.local, sampleListener.remote, '0A').repeat(1025), 4),
+        'ownership'
+    );
+});
+
+test('hosted health: process stat uses the final parenthesis and canonical PID identity', () => {
+    const fields = ['11', '31', '31', ...Array(15).fill('0'), '410', '0', '0'];
+    assert.deepEqual(readProcStat('31 (odd ) process) S ' + fields.join(' ')), {
+        pid: 31,
+        ppid: 11,
+        group: 31,
+        session: 31,
+        started: '410',
+        state: 'S',
+    });
+    phaseThrows(() => readProcStat('31 (truncated) S 11'), 'ownership');
+});
+
+test('hosted health: exact listener rejects shared, replaced, wildcard and unowned holders', () => {
+    const prior = selectListeners(snapshot(), root, app, temp);
+    assert.deepEqual(prior, { front: { inode: '128', owner: root }, backend: { inode: '131', owner: worker } });
+    const changed = { ...worker, started: '451' };
+    for (const newer of [
+        snapshot({ owners: [['128', [32, 40]]] }),
+        snapshot({ tcp: [{ ...sampleListener, local: '00000000:0BB8' }] }),
+        snapshot({ processes: [root, { ...worker, ppid: 43 }] }),
+        snapshot({ processes: [root, { ...worker, cwd: '/unrelated' }] }),
+        snapshot({ processes: [root, { ...worker, namespace: 'net:[99]' }] }),
+        snapshot({ processes: [root, changed] }),
+        snapshot({ tcp: [] }),
+    ])
+        phaseThrows(() => selectListeners(newer, root, app, temp, prior), 'ownership');
+    assert.equal(selectListeners(snapshot({ owners: [] }), root, app, temp), undefined);
+});
+
+test('hosted health: socket proof requires exact reversed tuple and same server owner', () => {
+    const listener = selectListeners(snapshot(), root, app, temp);
+    assert.ok(listener);
+    assert.equal(verifyConnected(snapshot(), listener.front, connected), '129');
+    assert.equal(verifyConnected(snapshot({ tcp: [sampleListener] }), listener.front, connected), undefined);
+    assert.equal(verifyConnected(snapshot({ owners: [['128', [31]]] }), listener.front, connected), undefined);
+    phaseThrows(() => verifyConnected(snapshot({ owners: [['129', [32]]] }), listener.front, connected), 'ownership');
+    phaseThrows(
+        () => verifyConnected(snapshot(), listener.front, { ...connected, remoteAddress: '192.0.2.2' }),
+        'ownership'
+    );
+});
+
+/** @param {WireCase} item */
+const frame = (item) =>
+    Buffer.from(
+        `HTTP/1.1 ${item.status} Fixed reason\r\nContent-Type: text/plain; charset=utf-8\r\nCache-Control: no-store\r\nContent-Length: ${Buffer.byteLength(item.body)}\r\n` +
+            (item.status === 405 ? 'Allow: GET, HEAD\r\n' : '') +
+            '\r\n' +
+            (item.method === 'HEAD' ? '' : item.body)
+    );
+
+test('hosted health: all seven raw origin-form and response oracles', () => {
+    assert.deepEqual(
+        wireCases.map((item) => [item.method, item.target, item.status]),
+        [
+            ['GET', '/livez', 200],
+            ['HEAD', '/livez', 200],
+            ['GET', '/readyz', 200],
+            ['HEAD', '/readyz', 200],
+            ['POST', '/readyz', 405],
+            ['POST', '/readyz?probe=1', 404],
+            ['HEAD', '/livez/', 404],
+        ]
+    );
+    for (const item of wireCases) {
+        const request = rawRequest(item);
+        assert.equal(request.startsWith(`${item.method} ${item.target} HTTP/1.1\r\n`), true);
+        assert.match(request, /Host: 127\.0\.0\.1:3000\r\nConnection: close\r\n/u);
+        assert.equal(request.includes('Content-Length: 0'), item.method === 'POST');
+        const reader = createWireReader(item);
+        const bytes = frame(item);
+        for (const byte of bytes) reader.add(Buffer.from([byte]));
+        reader.finish();
+    }
+    phaseThrows(() => rawRequest({ ...wireCases[0], target: '/other' }), 'wire');
+});
+
+test('hosted health: malformed wire, bounded capture and unsolicited HEAD body fail closed', () => {
+    const item = wireCases[0];
+    const normal = frame(item).toString();
+    const cases = [
+        normal.replace('200', '302'),
+        normal.replace('text/plain', 'text/html'),
+        normal.replace('Content-Length: 3', 'Content-Length: 03'),
+        normal.replace('Cache-Control: no-store', 'Cache-Control: no-store\r\nCache-Control: no-store'),
+        normal.replace('Content-Length: 3', 'Content-Length: 3\r\nTransfer-Encoding: chunked'),
+        normal.replace('Content-Length: 3', 'Content-Length: 3\r\nContent-Encoding: gzip'),
+        normal.replace('Content-Length: 3', 'Content-Length: 3\r\nLocation: /other'),
+        normal.replace('Content-Length: 3', 'Content-Length: 3\r\nAllow: GET, HEAD'),
+        normal.slice(0, -1),
+        normal.split('\r\n\r\n')[0],
+        normal + 'x'.repeat(65),
+        'x'.repeat(8196),
+    ];
+    for (const contents of cases) {
+        const reader = createWireReader(item);
+        phaseThrows(() => {
+            reader.add(Buffer.from(contents));
+            reader.finish();
+        }, 'wire');
+    }
+    const headItem = wireCases[1];
+    const unexpected = createWireReader(headItem);
+    unexpected.add(Buffer.concat([frame(headItem), Buffer.from('ok\n')]));
+    phaseThrows(() => unexpected.finish(), 'wire');
+});
+
+/** @param {Partial<Ports>} [overrides] */
+function fixture(overrides = {}) {
+    let time = 0;
+    let launches = 0;
+    let connects = 0;
+    let cleanups = 0;
+    let removals = 0;
+    /** @type {{ request: string, time: number }[]} */
+    const sends = [];
+    /** @type {string[]} */
+    const logs = [];
+    /** @type {Ports} */
+    const ports = {
+        now: () => time,
+        async pause(ms) {
+            time += ms;
+        },
+        checkout,
+        reserve: () => temp,
+        tcp: () => [],
+        spawn(owned, cwd) {
+            assert.equal(owned, temp);
+            assert.equal(cwd, app);
+            launches++;
+            return {};
+        },
+        root: () => root,
+        record(owned, meta, owner) {
+            assert.equal(owned, temp);
+            assert.equal(meta.revision, revision);
+            assert.strictEqual(owner, root);
+        },
+        snapshot: () => snapshot(),
+        async connect() {
+            const index = connects++;
+            return {
+                ...connected,
+                close() {},
+                async exchange(request, reader) {
+                    const item = wireCases[index];
+                    sends.push({ request, time });
+                    assert.equal(request, rawRequest(item));
+                    reader.add(frame(item));
+                    reader.finish();
+                },
+            };
+        },
+        async cleanup() {
+            cleanups++;
+        },
+        remove() {
+            removals++;
+        },
+        log(label) {
+            logs.push(label);
+        },
+        ...overrides,
+    };
+    return {
+        ports,
+        sends,
+        logs,
+        counts: () => ({ launches, connects, cleanups, removals }),
+        /** @param {number} ms */
+        advance(ms) {
+            time += ms;
+        },
+    };
+}
+
+test('hosted health: proxy-only, wrong backend, swapped backend or front owner sends zero bytes', async () => {
+    const badInitial = [
+        snapshot({ tcp: [sampleListener, accepted] }),
+        snapshot({ tcp: [sampleListener, accepted, { ...backend, local: '0100007F:0C84' }] }),
+        snapshot({ tcp: [sampleListener, accepted, { ...backend, local: '00000000:0C83' }] }),
+        snapshot({ processes: [root, { ...worker, bundleEntry: temp + '/other/main.js' }] }),
+        snapshot({
+            owners: [
+                ['128', [32]],
+                ['129', [32]],
+                ['131', [31]],
+            ],
+        }),
+    ];
+    for (const state of badInitial) {
+        const fake = fixture({ snapshot: () => state });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.deepEqual(fake.sends, []);
+        assert.equal(fake.counts().connects, 0);
+    }
+    for (const swapped of [
+        snapshot({ processes: [root, { ...worker, started: '451' }] }),
+        snapshot({ tcp: [sampleListener, accepted] }),
+        snapshot({ tcp: [{ ...sampleListener, inode: '130' }, accepted, backend] }),
+        snapshot({
+            owners: [
+                ['128', [31]],
+                ['129', [32]],
+                ['131', [32]],
+            ],
+        }),
+    ]) {
+        let reads = 0;
+        const fake = fixture({ snapshot: () => (++reads < 3 ? snapshot() : swapped) });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.equal(fake.counts().connects, 1);
+        assert.deepEqual(fake.sends, []);
+    }
+});
+
+test('hosted health: one fake owned launch, seven front exchanges, bounded spacing and cleanup', async () => {
+    const fake = fixture();
+    assert.equal(await runHostedSmoke(invocation(), fake.ports), true);
+    assert.deepEqual(fake.counts(), { launches: 1, connects: 7, cleanups: 1, removals: 1 });
+    assert.deepEqual(
+        fake.sends.map(({ request }) => request),
+        wireCases.map(rawRequest)
+    );
+    assert.equal(fake.sends[3].time - fake.sends[2].time, 1000);
+    assert.deepEqual(fake.logs, [
+        `health-wire-source pull_request ${revision} ${head} 104 1`,
+        'listener-owned',
+        ...wireCases.map((item) => item.label + ' ' + item.status),
+        'health-wire-pass',
+    ]);
+});
+
+test('hosted health: either occupied port, failed launch or listener expiry stops without traffic', async () => {
+    for (const occupied of [sampleListener, backend]) {
+        const fake = fixture({ tcp: () => [occupied] });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.deepEqual(fake.counts(), { launches: 0, connects: 0, cleanups: 0, removals: 1 });
+    }
+    const launchFailure = fixture({
+        spawn() {
+            throw new Error('raw private-path canary');
+        },
+    });
+    assert.equal(await runHostedSmoke(invocation(), launchFailure.ports), false);
+    assert.deepEqual(launchFailure.logs, [
+        `health-wire-source pull_request ${revision} ${head} 104 1`,
+        'health-wire-fail launch',
+    ]);
+    const noListener = fixture({ snapshot: () => snapshot({ tcp: [] }) });
+    assert.equal(await runHostedSmoke(invocation(), noListener.ports), false);
+    assert.deepEqual(noListener.sends, []);
+    assert.equal(noListener.counts().cleanups, 1);
+});
+
+test('hosted health: exact exchange deadline and failed wire do not retry', async () => {
+    const delayed = fixture();
+    delayed.ports.connect = async () => {
+        delayed.advance(3000);
+        return {
+            ...connected,
+            close() {},
+            exchange() {
+                assert.fail('wire after deadline');
+            },
+        };
+    };
+    assert.equal(await runHostedSmoke(invocation(), delayed.ports), false);
+    assert.equal(delayed.logs.at(-1), 'health-wire-fail deadline');
+    const failure = fixture();
+    const connect = failure.ports.connect;
+    failure.ports.connect = async (limit) => {
+        const socket = await connect(limit);
+        return {
+            ...socket,
+            exchange() {
+                throw new Error('synthetic bad response');
+            },
+        };
+    };
+    assert.equal(await runHostedSmoke(invocation(), failure.ports), false);
+    assert.equal(failure.counts().connects, 1);
+    assert.equal(failure.logs.at(-1), 'health-wire-fail wire');
+});
+
+test('hosted health: cleanup needs the same owning root and retains uncertain state', async () => {
+    assert.deepEqual(
+        cleanupMembers(snapshot(), root).map((member) => member.pid),
+        [32, 31]
+    );
+    phaseThrows(() => cleanupMembers(snapshot({ processes: [worker] }), root), 'cleanup');
+    phaseThrows(() => cleanupMembers(snapshot({ processes: [{ ...root, started: '500' }] }), root), 'cleanup');
+    assert.equal(
+        revalidateCleanupMember(worker, root, (pid) => snapshot().processes.get(pid)),
+        true
+    );
+    assert.equal(
+        revalidateCleanupMember(worker, root, () => undefined),
+        false
+    );
+    phaseThrows(
+        () =>
+            revalidateCleanupMember(worker, root, (pid) => (pid === worker.pid ? { ...worker, started: '451' } : root)),
+        'cleanup'
+    );
+    phaseThrows(
+        () =>
+            revalidateCleanupMember(worker, root, (pid) => (pid === worker.pid ? { ...worker, ppid: 12 } : undefined)),
+        'cleanup'
+    );
+    const failed = fixture({
+        async cleanup() {
+            throw new Error('unknown process identity');
+        },
+    });
+    assert.equal(await runHostedSmoke(invocation(), failed.ports), false);
+    assert.equal(failed.sends.length, 7);
+    assert.equal(failed.counts().removals, 0);
+    assert.deepEqual(failed.logs.slice(-2), ['cleanup-failed', 'health-wire-fail cleanup']);
+});
