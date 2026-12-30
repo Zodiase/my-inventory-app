@@ -76,10 +76,68 @@ const maxDescriptors = 4096;
 const maxHeader = 8192;
 const maxBody = 64;
 
+// Attach diagnostic labels only to exact internally observed thrown values.
+const guardSites = Object.freeze({
+    tcpFamily: 'tcp-family',
+    tcpRowCap: 'tcp-row-cap',
+    tcpHeader: 'tcp-header',
+    tcpRow: 'tcp-row',
+    tcp4Read: 'tcp4-read',
+    tcp6Read: 'tcp6-read',
+    inputByteCap: 'input-byte-cap',
+    procStatFormat: 'proc-stat-format',
+    procStatIdentity: 'proc-stat-identity',
+    cohortRead: 'cohort-read',
+    cohortCap: 'cohort-cap',
+    cohortStat: 'cohort-stat',
+    cohortUid: 'cohort-uid',
+    cohortMemberIdentity: 'cohort-member-identity',
+    cohortMemberChanged: 'cohort-member-changed',
+    hydrationRead: 'hydration-read',
+    hydrationIdentity: 'hydration-identity',
+    entryRead: 'entry-read',
+    entryBinding: 'entry-binding',
+    scanDeadline: 'scan-deadline',
+    descriptorCap: 'descriptor-cap',
+    descriptorRead: 'descriptor-read',
+    descriptorDrift: 'descriptor-drift',
+    attributedProcessVanished: 'attributed-process-vanished',
+    rootIdentity: 'root-identity',
+    knownIdentity: 'known-identity',
+    knownCap: 'known-cap',
+    frontShape: 'front-shape',
+    backendShape: 'backend-shape',
+    listenerOwnerCount: 'listener-owner-count',
+    listenerOwnerTree: 'listener-owner-tree',
+    frontRole: 'front-role',
+    backendRole: 'backend-role',
+    listenerPair: 'listener-pair',
+});
+/** @typedef {(typeof guardSites)[keyof typeof guardSites]} GuardSite */
+/** @type {WeakMap<object, GuardSite>} */
+const observedGuardSites = new WeakMap();
+
+/** @template T @param {GuardSite} site @param {() => T} read @returns {T} */
+function guardRead(site, read) {
+    try {
+        return read();
+    } catch (error) {
+        if (typeof error === 'object' && error !== null && !observedGuardSites.has(error))
+            observedGuardSites.set(error, site);
+        throw error;
+    }
+}
+
 const failures = new Set(['invocation', 'checkout', 'launch', 'listener', 'ownership', 'deadline', 'wire', 'cleanup']);
-/** @param {string} phase @returns {never} */
-function fail(phase) {
-    throw new Error(phase);
+/**
+ * @param {string} phase
+ * @param {GuardSite} [site]
+ * @returns {never}
+ */
+function fail(phase, site) {
+    const error = new Error(phase);
+    if (site !== undefined) observedGuardSites.set(error, site);
+    throw error;
 }
 
 /** @param {Environment} env @param {string} platform @param {string} arch @param {string[]} argv @returns {InvocationIdentity} */
@@ -191,10 +249,11 @@ export function fixedChildEnvironment(temp) {
 /** @param {string} text @param {number} family @returns {TcpRow[]} */
 export function readTcpTable(text, family) {
     const [header, ...lines] = text.trim().split('\n');
-    if ((family !== 4 && family !== 6) || lines.length > maxProcesses * 2) fail('ownership');
+    if (family !== 4 && family !== 6) fail('ownership', guardSites.tcpFamily);
+    if (lines.length > maxProcesses * 2) fail('ownership', guardSites.tcpRowCap);
     const shape =
         family === 4 ? /^sl\s+local_address\s+rem_address\s+st\s/u : /^sl\s+local_address\s+remote_address\s+st\s/u;
-    if (!shape.test(header.trim())) fail('ownership');
+    if (!shape.test(header.trim())) fail('ownership', guardSites.tcpHeader);
     const address = family === 4 ? /^[0-9A-F]{8}:[0-9A-F]{4}$/u : /^[0-9A-F]{32}:[0-9A-F]{4}$/u;
     return lines.map((line) => {
         const fields = line.trim().split(/\s+/u);
@@ -207,7 +266,7 @@ export function readTcpTable(text, family) {
             !/^\d+$/u.test(uid) ||
             !/^\d+$/u.test(inode)
         )
-            fail('ownership');
+            fail('ownership', guardSites.tcpRow);
         return { family, local, remote, state, uid: Number(uid), inode };
     });
 }
@@ -215,12 +274,13 @@ export function readTcpTable(text, family) {
 /** @param {string} text @returns {KernelIdentity} */
 export function readProcStat(text) {
     const fields = /^(\d+) \([\s\S]*\) ([A-Z]) (.+)$/u.exec(text.trim());
-    if (!fields) fail('ownership');
+    if (!fields) fail('ownership', guardSites.procStatFormat);
     const parts = fields[3].split(' ');
     if (parts.length < 19 || ![fields[1], parts[0], parts[1], parts[2], parts[18]].every((x) => /^\d+$/u.test(x)))
-        fail('ownership');
+        fail('ownership', guardSites.procStatFormat);
     const [pid, ppid, group, session] = [fields[1], ...parts.slice(0, 3)].map(Number);
-    if (![pid, ppid, group, session].every(Number.isSafeInteger) || pid < 1) fail('ownership');
+    if (![pid, ppid, group, session].every(Number.isSafeInteger) || pid < 1)
+        fail('ownership', guardSites.procStatIdentity);
     return { pid, ppid, group, session, started: parts[18], state: fields[2] };
 }
 
@@ -277,23 +337,25 @@ function selectListener(snapshot, root, app, temp, role, prior) {
         listeners[0].uid !== root.uid ||
         listeners[0].inode === '0'
     )
-        fail('ownership');
+        fail('ownership', role === 'front' ? guardSites.frontShape : guardSites.backendShape);
     const listener = listeners[0];
     const owners = snapshot.owners.get(listener.inode) ?? [];
     if (owners.length !== 1) {
         if (!owners.length && !prior) return undefined;
-        fail('ownership');
+        fail('ownership', guardSites.listenerOwnerCount);
     }
     const owner = snapshot.processes.get(owners[0]);
-    if (!owner || owner.cwd !== app || !inOwnedTree(owner, root, snapshot.processes)) fail('ownership');
-    if (role === 'front' && owner.pid !== root.pid) fail('ownership');
+    const expectedCwd = role === 'front' ? app : join(temp, 'meteor-local', 'build', 'programs', 'server');
+    if (!owner || owner.cwd !== expectedCwd || !inOwnedTree(owner, root, snapshot.processes))
+        fail('ownership', guardSites.listenerOwnerTree);
+    if (role === 'front' && owner.pid !== root.pid) fail('ownership', guardSites.frontRole);
     if (
         role === 'backend' &&
         (owner.pid === root.pid ||
             owner.ppid !== root.pid ||
             owner.bundleEntry !== join(temp, 'meteor-local', 'build', 'main.js'))
     )
-        fail('ownership');
+        fail('ownership', guardSites.backendRole);
     if (prior && (prior.inode !== listener.inode || !sameProcess(prior.owner, owner))) fail('ownership');
     return { inode: listener.inode, owner };
 }
@@ -303,7 +365,8 @@ export function selectListeners(snapshot, root, app, temp, prior) {
     const front = selectListener(snapshot, root, app, temp, 'front', prior?.front);
     const backend = selectListener(snapshot, root, app, temp, 'backend', prior?.backend);
     if (!front || !backend) return undefined;
-    if (front.owner.pid === backend.owner.pid || front.inode === backend.inode) fail('ownership');
+    if (front.owner.pid === backend.owner.pid || front.inode === backend.inode)
+        fail('ownership', guardSites.listenerPair);
     return { front, backend };
 }
 
@@ -510,6 +573,10 @@ export async function runHostedSmoke(input, ports) {
         failure = error instanceof Error && failures.has(error.message) ? error.message : fallback;
         if (phase === 'root-capture' || phase === 'listener' || phase === 'snapshot' || phase === 'wire')
             ports.log('health-wire-phase ' + phase);
+        if (phase === 'snapshot' && listener === undefined) {
+            const site = typeof error === 'object' && error !== null ? observedGuardSites.get(error) : undefined;
+            ports.log('health-wire-guard ' + (site ?? 'unknown'));
+        }
     } finally {
         if (temp !== undefined) {
             try {
@@ -544,7 +611,7 @@ function readBounded(path, maximum = maxTable) {
             if (!read) break;
             size += read;
         }
-        if (size > maximum) fail('ownership');
+        if (size > maximum) fail('ownership', guardSites.inputByteCap);
         return storage.subarray(0, size).toString('utf8');
     } finally {
         closeSync(fd);
@@ -554,7 +621,16 @@ function readBounded(path, maximum = maxTable) {
 /** @param {number} ms @returns {Promise<void>} */
 const pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const now = () => performance.now();
-const tcp = () => [...readTcpTable(readBounded('/proc/net/tcp'), 4), ...readTcpTable(readBounded('/proc/net/tcp6'), 6)];
+const tcp = () => [
+    ...readTcpTable(
+        guardRead(guardSites.tcp4Read, () => readBounded('/proc/net/tcp')),
+        4
+    ),
+    ...readTcpTable(
+        guardRead(guardSites.tcp6Read, () => readBounded('/proc/net/tcp6')),
+        6
+    ),
+];
 
 /** @param {unknown} error */
 const vanished = (error) =>
@@ -565,9 +641,10 @@ function processInfo(pid) {
     try {
         const path = '/proc/' + pid;
         const first = readProcStat(readBounded(path + '/stat', 8192));
-        if (first.pid !== pid) fail('ownership');
+        if (first.pid !== pid) fail('ownership', guardSites.hydrationIdentity);
         const status = /^Uid:\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/mu.exec(readBounded(path + '/status', 32768));
-        if (!status || !status.slice(1).every((id) => id === status[1])) fail('ownership');
+        if (!status || !status.slice(1).every((id) => id === status[1]))
+            fail('ownership', guardSites.hydrationIdentity);
         const info = {
             ...first,
             uid: Number(status[1]),
@@ -575,7 +652,8 @@ function processInfo(pid) {
             namespace: readlinkSync(path + '/ns/net'),
         };
         const last = readProcStat(readBounded(path + '/stat', 8192));
-        if (!sameProcess(info, { ...info, ...last }) || last.ppid !== first.ppid) fail('ownership');
+        if (!sameProcess(info, { ...info, ...last }) || last.ppid !== first.ppid)
+            fail('ownership', guardSites.hydrationIdentity);
         return { ...info, state: last.state };
     } catch (error) {
         if (vanished(error)) return undefined;
@@ -586,10 +664,12 @@ function processInfo(pid) {
 /** @param {RuntimeLaunch} launch @returns {Snapshot} */
 function makeSnapshot(launch) {
     const root = launch.root;
-    if (!root) fail('ownership');
+    if (!root) fail('ownership', guardSites.rootIdentity);
     const limit = now() + scanBudget;
-    const entries = readdirSync('/proc').filter((name) => /^[1-9][0-9]*$/u.test(name));
-    if (entries.length > maxProcesses) fail('ownership');
+    const entries = guardRead(guardSites.cohortRead, () => readdirSync('/proc')).filter((name) =>
+        /^[1-9][0-9]*$/u.test(name)
+    );
+    if (entries.length > maxProcesses) fail('ownership', guardSites.cohortCap);
     const rows = tcp();
     const candidateInodes = new Set(
         rows.filter((row) => row.local === boundAddress || row.local === backendAddress).map((row) => row.inode)
@@ -600,33 +680,38 @@ function makeSnapshot(launch) {
     const ownedFdLinks = new Map();
     let descriptors = 0;
     for (const name of entries) {
-        if (now() >= limit) fail('ownership');
+        if (now() >= limit) fail('ownership', guardSites.scanDeadline);
         const path = '/proc/' + name;
         try {
             // Group membership is read before cwd/netns/FDs. Those can be inaccessible on
             // unrelated or exiting processes, and are required only for this launch's proof.
-            const listed = readProcStat(readBounded(path + '/stat', 8192));
-            const sameUid = statSync(path).uid === root.uid;
+            const listed = readProcStat(guardRead(guardSites.cohortStat, () => readBounded(path + '/stat', 8192)));
+            const sameUid = guardRead(guardSites.cohortUid, () => statSync(path)).uid === root.uid;
             if (listed.group === root.group) {
-                if (!sameUid || listed.state === 'Z') fail('ownership');
-                const process = processInfo(Number(name));
-                if (!process || process.state === 'Z' || process.started !== listed.started) fail('ownership');
-                const args = readBounded(path + '/cmdline', 32768).split('\0');
+                if (!sameUid || listed.state === 'Z') fail('ownership', guardSites.cohortMemberIdentity);
+                const process = guardRead(guardSites.hydrationRead, () => processInfo(Number(name)));
+                if (!process || process.state === 'Z' || process.started !== listed.started)
+                    fail('ownership', guardSites.cohortMemberChanged);
+                const args = guardRead(guardSites.entryRead, () => readBounded(path + '/cmdline', 32768)).split('\0');
                 const expectedEntry = join(launch.temp, 'meteor-local', 'build', 'main.js');
                 if (args.filter((arg) => arg === expectedEntry).length === 1 && args.at(-2) === expectedEntry) {
-                    if (realpathSync(expectedEntry) !== expectedEntry || !statSync(expectedEntry).isFile())
-                        fail('ownership');
+                    if (
+                        guardRead(guardSites.entryRead, () => realpathSync(expectedEntry)) !== expectedEntry ||
+                        !guardRead(guardSites.entryRead, () => statSync(expectedEntry)).isFile()
+                    )
+                        fail('ownership', guardSites.entryBinding);
                     process.bundleEntry = expectedEntry;
                 }
                 processes.set(process.pid, process);
             }
             if (sameUid && candidateInodes.size > 0 && listed.state !== 'Z') {
-                for (const fd of readdirSync(path + '/fd')) {
-                    if (++descriptors > maxDescriptors || now() >= limit) fail('ownership');
+                for (const fd of guardRead(guardSites.descriptorRead, () => readdirSync(path + '/fd'))) {
+                    if (++descriptors > maxDescriptors) fail('ownership', guardSites.descriptorCap);
+                    if (now() >= limit) fail('ownership', guardSites.scanDeadline);
                     const fdPath = path + '/fd/' + fd;
                     let link;
                     try {
-                        link = readlinkSync(fdPath);
+                        link = guardRead(guardSites.descriptorRead, () => readlinkSync(fdPath));
                     } catch (error) {
                         if (vanished(error)) continue;
                         throw error;
@@ -639,32 +724,35 @@ function makeSnapshot(launch) {
                         ownedFdLinks.set(`${match[1]}:${name}`, fdPath);
                     }
                 }
-                const checked = readProcStat(readBounded(path + '/stat', 8192));
-                if (checked.started !== listed.started) fail('ownership');
+                const checked = readProcStat(
+                    guardRead(guardSites.descriptorRead, () => readBounded(path + '/stat', 8192))
+                );
+                if (checked.started !== listed.started) fail('ownership', guardSites.descriptorDrift);
             }
         } catch (error) {
             if (!vanished(error)) throw error;
             if (processes.has(Number(name)) || [...owners.values()].some((ids) => ids.includes(Number(name))))
-                fail('ownership');
+                fail('ownership', guardSites.attributedProcessVanished);
         }
     }
     const current = processes.get(root.pid);
-    if (current && !sameProcess(current, root)) fail('ownership');
-    if (!current || launch.exited || launch.failed) fail('ownership');
+    if (current && !sameProcess(current, root)) fail('ownership', guardSites.rootIdentity);
+    if (!current || launch.exited || launch.failed) fail('ownership', guardSites.rootIdentity);
     // Confirm each matching FD still points at the same inode at publication time.
     for (const [inode, ids] of owners) {
         for (const pid of ids) {
             const witness = ownedFdLinks.get(`${inode}:${pid}`);
-            if (!witness || readlinkSync(witness) !== `socket:[${inode}]`) fail('ownership');
+            if (!witness || guardRead(guardSites.descriptorRead, () => readlinkSync(witness)) !== `socket:[${inode}]`)
+                fail('ownership', guardSites.descriptorDrift);
         }
     }
-    if (now() >= limit) fail('ownership');
+    if (now() >= limit) fail('ownership', guardSites.scanDeadline);
     for (const process of processes.values()) {
-        if (now() >= limit) fail('ownership');
+        if (now() >= limit) fail('ownership', guardSites.scanDeadline);
         if (!inOwnedTree(process, root, processes)) continue;
         const known = launch.known.get(process.pid);
-        if (known && !sameProcess(known, process)) fail('ownership');
-        if (!known && launch.known.size >= maxProcesses) fail('ownership');
+        if (known && !sameProcess(known, process)) fail('ownership', guardSites.knownIdentity);
+        if (!known && launch.known.size >= maxProcesses) fail('ownership', guardSites.knownCap);
         launch.known.set(process.pid, process);
     }
     return { tcp: rows, processes, owners };

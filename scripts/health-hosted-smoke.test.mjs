@@ -80,7 +80,14 @@ const root = {
     cwd: app,
 };
 /** @type {OwnedProcess} */
-const worker = { ...root, pid: 32, ppid: 31, started: '450', bundleEntry: temp + '/meteor-local/build/main.js' };
+const worker = {
+    ...root,
+    pid: 32,
+    ppid: 31,
+    started: '450',
+    bundleEntry: temp + '/meteor-local/build/main.js',
+    cwd: temp + '/meteor-local/build/programs/server',
+};
 const sampleListener = {
     family: 4,
     local: '0100007F:0BB8',
@@ -910,7 +917,7 @@ test('hosted health: fixed listener, snapshot and wire phases distinguish failur
         const fake = fixture(overrides);
         assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
         assert.equal(fake.sends.length, 0);
-        assert.equal(fake.logs.at(-2), 'health-wire-phase ' + phase);
+        assert.equal(fake.logs.at(phase === 'snapshot' ? -3 : -2), 'health-wire-phase ' + phase);
         assert.doesNotMatch(fake.logs.join(' '), /canary|health-wire-pass/u);
     }
 });
@@ -953,4 +960,146 @@ test('proc cleanup: the final decision requires two absent stats after a hydrati
         else await outcome;
         assert.equal(statReads, observations.length);
     }
+});
+
+/** @param {Partial<Ports>} overrides @param {string} site */
+async function assertInitialGuard(overrides, site) {
+    const fake = fixture(overrides);
+    assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+    assert.deepEqual(fake.logs, [
+        `health-wire-source pull_request ${revision} ${head} 104 1`,
+        'health-wire-phase snapshot',
+        'health-wire-guard ' + site,
+        'health-wire-fail ownership',
+    ]);
+    assert.deepEqual(fake.counts(), { launches: 1, connects: 0, cleanups: 1, removals: 1 });
+    assert.deepEqual(fake.sends, []);
+}
+
+test('initial guard: front and backend listener shape failures give distinct fixed labels', async () => {
+    await assertInitialGuard(
+        { snapshot: () => snapshot({ tcp: [{ ...sampleListener, local: '00000000:0BB8' }, backend] }) },
+        'front-shape'
+    );
+    await assertInitialGuard(
+        { snapshot: () => snapshot({ tcp: [sampleListener, { ...backend, local: '00000000:0C83' }] }) },
+        'backend-shape'
+    );
+});
+
+test('initial guard: owner count, lineage and role checks emit exact site labels', async () => {
+    const selected = selectListeners(snapshot(), root, app, temp);
+    assert.equal(selected?.front.owner.cwd, app);
+    assert.equal(selected?.backend.owner.cwd, temp + '/meteor-local/build/programs/server');
+    await assertInitialGuard({ snapshot: () => snapshot({ owners: [['128', [31, 32]]] }) }, 'listener-owner-count');
+    await assertInitialGuard(
+        { snapshot: () => snapshot({ processes: [root, { ...worker, namespace: 'net:[123]' }] }) },
+        'listener-owner-tree'
+    );
+    await assertInitialGuard(
+        {
+            snapshot: () =>
+                snapshot({
+                    processes: [root, { ...worker, cwd: app }],
+                    owners: [
+                        ['128', [32]],
+                        ['131', [31]],
+                    ],
+                }),
+        },
+        'front-role'
+    );
+    for (const cwd of [app, '/synthetic/foreign', temp + '/other/meteor-local/build/programs/server']) {
+        await assertInitialGuard(
+            { snapshot: () => snapshot({ processes: [root, { ...worker, cwd }] }) },
+            'listener-owner-tree'
+        );
+    }
+    await assertInitialGuard(
+        { snapshot: () => snapshot({ processes: [root, { ...worker, bundleEntry: undefined }] }) },
+        'backend-role'
+    );
+});
+
+test('initial guard: parser format, row cap and process identity remain distinguishable', async () => {
+    /** @type {[() => unknown, string][]} */
+    const cases = [
+        [() => readTcpTable(tcp4Header, 6), 'tcp-header'],
+        [() => readTcpTable(tcp4Header + '\n'.repeat(1025) + '0', 4), 'tcp-row-cap'],
+        [() => readTcpTable(tcp4Header + 'malformed', 4), 'tcp-row'],
+        [() => readProcStat('bad stat'), 'proc-stat-format'],
+        [() => readProcStat('0 (synthetic) S ' + Array(19).fill('0').join(' ')), 'proc-stat-identity'],
+    ];
+    for (const [run, site] of cases) {
+        await assertInitialGuard(
+            {
+                snapshot() {
+                    run();
+                    return snapshot();
+                },
+            },
+            site
+        );
+    }
+});
+
+test('initial guard: throwing lookalikes, getters and primitive values cannot forge a tag', async () => {
+    for (const error of [
+        Object.assign(new Error('ownership'), { site: 'tcp-header', guardSite: 'front-shape', code: 'ENOENT' }),
+        Object.assign(new Error('private canary'), { tag: 'front-shape' }),
+        {
+            get site() {
+                throw new Error('caller tag getter was read');
+            },
+            get guardSite() {
+                throw new Error('caller guard getter was read');
+            },
+        },
+        'health-wire-guard tcp-header\nprivate canary',
+        null,
+    ]) {
+        await assertInitialGuard(
+            {
+                snapshot() {
+                    throw error;
+                },
+            },
+            'unknown'
+        );
+    }
+});
+
+test('initial guard: incomplete listener observations reach the existing deadline without a guard label', async () => {
+    for (const state of [snapshot({ tcp: [sampleListener] }), snapshot({ owners: [['128', [31]]] })]) {
+        const fake = fixture({ snapshot: () => state });
+        assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+        assert.equal(fake.ports.now(), 120_000);
+        assert.deepEqual(fake.logs, [
+            `health-wire-source pull_request ${revision} ${head} 104 1`,
+            'health-wire-phase listener',
+            'health-wire-fail deadline',
+        ]);
+        assert.equal(fake.counts().connects, 0);
+    }
+});
+
+test('initial guard: already-attributed ownership failures and successful runs add no guard label', async () => {
+    const passed = fixture();
+    assert.equal(await runHostedSmoke(invocation(), passed.ports), true);
+    assert.equal(passed.sends.length, wireCases.length);
+    assert.ok(!passed.logs.some((line) => line.startsWith('health-wire-guard ')));
+    let reads = 0;
+    const afterOwnership = fixture({
+        snapshot() {
+            if (++reads === 1) return snapshot();
+            return snapshot({ processes: [root, { ...worker, bundleEntry: undefined }] });
+        },
+    });
+    assert.equal(await runHostedSmoke(invocation(), afterOwnership.ports), false);
+    assert.deepEqual(afterOwnership.logs.slice(-3), [
+        'listener-owned',
+        'health-wire-phase snapshot',
+        'health-wire-fail ownership',
+    ]);
+    assert.deepEqual(afterOwnership.sends, []);
 });
