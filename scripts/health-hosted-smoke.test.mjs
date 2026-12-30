@@ -215,7 +215,10 @@ test('hosted health: parses bounded IPv4 and IPv6 kernel TCP shapes', () => {
     ]);
     const local6 = '00000000000000000000000000000000:0BB8';
     const remote6 = local6.replace('0BB8', '0000');
-    assert.equal(readTcpTable(header + line(local6, remote6, '0A'), 6)[0].family, 6);
+    assert.equal(
+        readTcpTable(header.replace('rem_address', 'remote_address') + line(local6, remote6, '0A'), 6)[0].family,
+        6
+    );
     phaseThrows(() => readTcpTable(header + line(local6, remote6, '0A'), 4), 'ownership');
     phaseThrows(() => readTcpTable('unknown header\n', 4), 'ownership');
     phaseThrows(
@@ -545,4 +548,66 @@ test('hosted health: cleanup needs the same owning root and retains uncertain st
     assert.equal(failed.sends.length, 7);
     assert.equal(failed.counts().removals, 0);
     assert.deepEqual(failed.logs.slice(-2), ['cleanup-failed', 'health-wire-fail cleanup']);
+});
+
+const tcp4Header = '  sl  local_address rem_address   st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode\n';
+const tcp6Header =
+    '  sl  local_address                         remote_address                        st tx_queue rx_queue tr tm->when retrnsmt   uid  timeout inode\n';
+
+test('tcp header: valid kernel spellings parse empty IPv4 and IPv6 tables', () => {
+    assert.deepEqual(readTcpTable(tcp4Header, 4), []);
+    assert.deepEqual(readTcpTable(tcp6Header, 6), []);
+});
+
+test('tcp header: valid IPv6 established rows preserve parsed values', () => {
+    const local = '0000000000000000FFFF00000100007F:0BB8';
+    const peer = '0000000000000000FFFF00000100007F:B798';
+    const row = ` 0: ${local} ${peer} 01 00000000:00000000 00:00000000 00000000 1001 0 129\n`;
+    const parsed = readTcpTable(tcp6Header + row, 6);
+    assert.deepEqual(parsed, [{ family: 6, local, remote: peer, state: '01', uid: 1001, inode: '129' }]);
+    phaseThrows(() => readTcpTable(tcp6Header + row.replace('1001', 'unknown'), 6), 'ownership');
+    phaseThrows(() => readTcpTable(tcp6Header + row.repeat(1025), 6), 'ownership');
+});
+
+test('tcp header: cross-family, malformed and unknown headers fail closed', () => {
+    for (const [header, family] of [
+        /** @type {[string, number]} */ ([tcp4Header, 6]),
+        /** @type {[string, number]} */ ([tcp6Header, 4]),
+        /** @type {[string, number]} */ ([tcp6Header.replace('remote_address', 'remote_unknown'), 6]),
+        /** @type {[string, number]} */ ([tcp4Header.replace('local_address', 'other'), 4]),
+        /** @type {[string, number]} */ ([tcp4Header, 5]),
+    ]) {
+        phaseThrows(() => readTcpTable(header, family), 'ownership');
+    }
+});
+
+test('tcp header: parsed IPv6 wildcard and mapped occupied ports block pre-launch', async () => {
+    const wildcard = '00000000000000000000000000000000';
+    const mapped = '0000000000000000FFFF00000100007F';
+    for (const ip of [wildcard, mapped]) {
+        for (const target of ['0BB8', '0C83']) {
+            const row = ` 0: ${ip}:${target} ${wildcard}:0000 0A 00000000:00000000 00:00000000 00000000 1001 0 128\n`;
+            const fake = fixture({ tcp: () => [...readTcpTable(tcp4Header, 4), ...readTcpTable(tcp6Header + row, 6)] });
+            assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+            assert.deepEqual(fake.counts(), { launches: 0, connects: 0, cleanups: 0, removals: 1 });
+            assert.deepEqual(fake.sends, []);
+            assert.equal(fake.logs.at(-1), 'health-wire-fail listener');
+        }
+    }
+});
+
+test('tcp header: both valid empty tables reach a fake spawn sentinel before any connection', async () => {
+    let launches = 0;
+    const fake = fixture({
+        tcp: () => [...readTcpTable(tcp4Header, 4), ...readTcpTable(tcp6Header, 6)],
+        spawn() {
+            launches++;
+            throw new Error('synthetic pre-connection stop');
+        },
+    });
+    assert.equal(await runHostedSmoke(invocation(), fake.ports), false);
+    assert.equal(launches, 1);
+    assert.equal(fake.counts().connects, 0);
+    assert.deepEqual(fake.sends, []);
+    assert.equal(fake.logs.at(-1), 'health-wire-fail launch');
 });

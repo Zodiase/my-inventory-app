@@ -185,12 +185,10 @@ export function fixedChildEnvironment(temp) {
 /** @param {string} text @param {number} family @returns {TcpRow[]} */
 export function readTcpTable(text, family) {
     const [header, ...lines] = text.trim().split('\n');
-    if (
-        !/^sl\s+local_address\s+rem_address\s+st\s/u.test(header.trim()) ||
-        (family !== 4 && family !== 6) ||
-        lines.length > maxProcesses * 2
-    )
-        fail('ownership');
+    if ((family !== 4 && family !== 6) || lines.length > maxProcesses * 2) fail('ownership');
+    const shape =
+        family === 4 ? /^sl\s+local_address\s+rem_address\s+st\s/u : /^sl\s+local_address\s+remote_address\s+st\s/u;
+    if (!shape.test(header.trim())) fail('ownership');
     const address = family === 4 ? /^[0-9A-F]{8}:[0-9A-F]{4}$/u : /^[0-9A-F]{32}:[0-9A-F]{4}$/u;
     return lines.map((line) => {
         const fields = line.trim().split(/\s+/u);
