@@ -3,6 +3,7 @@
  * Sample fixtures can be disabled for a persistent household runtime.
  */
 import { Meteor } from 'meteor/meteor';
+import { WebApp } from 'meteor/webapp';
 
 import { Attachments } from '/imports/api/attachments';
 // Import specific exports AND register methods via side-effect imports
@@ -17,6 +18,7 @@ import {
     watchAndFixMissingPath,
     // Side-effect: registers createTag, updateTag, deleteTag, etc.
 } from '/imports/api/tags';
+import { createHealthEndpoints } from '/imports/server/health/health-endpoints.mjs';
 import createLogger from '/imports/utility/Logger';
 
 import { agentRequestEvents } from './agent/journal';
@@ -29,6 +31,32 @@ import './agent';
 import './test-helpers'; // Test helper methods for E2E testing
 
 const logger = createLogger(module);
+const health = createHealthEndpoints({
+    now: () => performance.now(),
+    schedule(deadline, onDeadline) {
+        const check = (): void => {
+            const remaining = deadline - performance.now();
+            if (remaining > 0) timer = setTimeout(check, Math.ceil(remaining));
+            else onDeadline();
+        };
+        let timer = setTimeout(check, Math.ceil(deadline - performance.now()));
+        return () => {
+            clearTimeout(timer);
+        };
+    },
+    budget: 1000,
+    waiterLimit: 8,
+    minStartSpacingMs: 1000,
+    isListening: () => WebApp.httpServer.listening,
+    rawItems: () => InventoryItemsCollection.rawCollection(),
+});
+WebApp.rawHandlers.use(health.handle);
+WebApp.onListening(() => {
+    health.markListening();
+});
+WebApp.httpServer.on('close', () => {
+    health.markClosed();
+});
 
 Meteor.startup(async () => {
     Meteor.settings.fixPath = true;
@@ -160,4 +188,5 @@ Meteor.startup(async () => {
     watchAndFixMissingPath().catch((reason: unknown) => {
         logger.warn('Error starting watching for tags without path.', reason);
     });
+    health.markInitialized();
 });
