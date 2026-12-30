@@ -258,9 +258,11 @@ export async function actions(page: Page, info: TestInfo, phase: string): Promis
                     top: element.scrollTop,
                     max: element.scrollHeight - element.clientHeight,
                 })),
-                inputRoute: needsKeyboardScroll(page, info.project.use.isMobile === true)
-                    ? 'keyboard-navigation'
-                    : 'wheel',
+                inputRoute: !phone
+                    ? 'scroll-into-view'
+                    : needsKeyboardScroll(page, info.project.use.isMobile === true)
+                      ? 'keyboard-navigation'
+                      : 'wheel',
             }),
             contentType: 'application/json',
         });
